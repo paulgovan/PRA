@@ -1,3 +1,18 @@
+# Internal: validate a sample count for the network simulation functions.
+check_num_samples <- function(num_samples) {
+  if (!is.numeric(num_samples) || length(num_samples) != 1) {
+    stop("num_samples must be a single number")
+  }
+  if (is.nan(num_samples)) stop("num_samples must not be NaN")
+  if (is.na(num_samples)) stop("num_samples must not be NA")
+  if (is.infinite(num_samples)) stop("num_samples must not be infinite")
+  if (num_samples < 1 || num_samples != round(num_samples)) {
+    stop("num_samples must be a positive whole number")
+  }
+  invisible(TRUE)
+}
+
+
 # Internal: derive each node's declared parents from the distribution list.
 # A conditional node depends on its `condition`; an aggregate node depends on
 # every node it sums. Any other node type declares no parents.
@@ -312,6 +327,7 @@ prob_net_sim <- function(network, num_samples = 1000) {
   if (!inherits(network, "prob_net")) {
     stop("The network must be a prob_net object.")
   }
+  check_num_samples(num_samples)
 
   nodes <- network$nodes
   distributions <- network$distributions
@@ -327,7 +343,10 @@ prob_net_sim <- function(network, num_samples = 1000) {
     } else if (dist$type == "lognormal") {
       return(rlnorm(n, meanlog = dist$meanlog, sdlog = dist$sdlog))
     } else if (dist$type == "discrete") {
-      return(sample(dist$values, size = n, replace = TRUE, prob = dist$probs))
+      # Sample positions rather than values: sample(500, ...) would draw from
+      # 1:500 instead of returning the single value 500.
+      idx <- sample.int(length(dist$values), size = n, replace = TRUE, prob = dist$probs)
+      return(dist$values[idx])
     } else {
       stop(paste("Unsupported distribution type:", dist$type))
     }
@@ -357,7 +376,12 @@ prob_net_sim <- function(network, num_samples = 1000) {
         if (length(dist$nodes) == 0) {
           samples[[node]] <- rep(0, num_samples)
         } else {
-          component_samples <- sapply(dist$nodes, function(p) samples[[p]])
+          # Built explicitly as a matrix, since sapply() drops to a vector when
+          # num_samples is 1.
+          component_samples <- matrix(
+            unlist(lapply(dist$nodes, function(p) samples[[p]])),
+            nrow = num_samples
+          )
           samples[[node]] <- rowSums(component_samples)
         }
       } else {
@@ -445,6 +469,7 @@ prob_net_learn <- function(network, observations = list(), num_samples = 1000) {
   if (!inherits(network, "prob_net")) {
     stop("The network must be a prob_net object.")
   }
+  check_num_samples(num_samples)
 
   nodes <- network$nodes
   distributions <- network$distributions

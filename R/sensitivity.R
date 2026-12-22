@@ -40,7 +40,7 @@
 #' # Set the task distributions for a toy project.
 #' task_dists <- list(
 #'   list(type = "normal", mean = 10, sd = 2), # Task A: Normal distribution
-#'   list(type = "triangular", a = 5, b = 15, c = 10), # Task B: Triangular distribution
+#'   list(type = "triangular", a = 5, b = 10, c = 15), # Task B: Triangular distribution
 #'   list(type = "uniform", min = 8, max = 12) # Task C: Uniform distribution
 #' )
 #'
@@ -93,6 +93,25 @@ sensitivity <- function(task_dists, cor_mat = NULL) {
     stop("task_dists must be a non-empty list")
   }
 
+  # The triangular variance is symmetric in (a, b, c), so parameters in another
+  # order, such as (min, max, mode), still give correct indices here. mcs()
+  # rejects them, so warn, but keep code that relies on this working.
+  for (i in seq_along(task_dists)) {
+    dist <- task_dists[[i]]
+    if (is.list(dist) && identical(dist$type, "triangular")) {
+      abc <- unlist(dist[c("a", "b", "c")])
+      if (is.numeric(abc) && length(abc) == 3 && !anyNA(abc) && is.unsorted(abc)) {
+        warning(
+          "task_dists[[", i, "]] (triangular) does not satisfy a <= b <= c ",
+          "(min, mode, max). The indices do not depend on the order, but ",
+          "mcs() requires it."
+        )
+        task_dists[[i]][c("a", "b", "c")] <- as.list(sort(abc))
+      }
+    }
+  }
+  validate_task_specs(task_dists)
+
   num_tasks <- length(task_dists)
 
   # Extract variances from task distributions
@@ -119,11 +138,22 @@ sensitivity <- function(task_dists, cor_mat = NULL) {
       }
     }
   } else {
-    cov_matrix <- diag(task_variances)
+    # nrow is needed because diag() reads a single number as a dimension.
+    cov_matrix <- diag(task_variances, nrow = num_tasks)
   }
 
   # Calculate the total variance of the project cost
   total_variance <- sum(task_variances) + sum(cov_matrix[upper.tri(cov_matrix)] * 2)
+
+  # Shares of a zero total are undefined. The relative tolerance also catches
+  # perfect negative correlation, which cancels only to rounding error.
+  if (total_variance <= sum(task_variances) * 1e-12) {
+    stop(
+      "The total project variance is zero, so sensitivity indices are ",
+      "undefined. Either every task is constant or the correlations cancel ",
+      "all uncertainty."
+    )
+  }
 
   # Initialize sensitivity vector
   sensitivity <- numeric(num_tasks)

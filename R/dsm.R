@@ -197,6 +197,10 @@ grandparent_dsm <- function(S, R) {
 #' @param x A `dsm` object returned by [parent_dsm()] or [grandparent_dsm()].
 #' @param ... Additional arguments passed to [print.default()].
 #' @return Invisibly returns `x`.
+#' @examples
+#' S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
+#' colnames(S) <- c("Design", "Build", "Test")
+#' print(parent_dsm(S))
 #' @export
 #' @method print dsm
 print.dsm <- function(x, ...) {
@@ -227,6 +231,10 @@ print.dsm <- function(x, ...) {
 #' @return Invisibly returns `x`.
 #' @importFrom graphics image axis
 #' @importFrom grDevices heat.colors
+#' @examples
+#' S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
+#' colnames(S) <- c("Design", "Build", "Test")
+#' plot(parent_dsm(S))
 #' @export
 #' @method plot dsm
 plot.dsm <- function(x, main = NULL, col = NULL, ...) {

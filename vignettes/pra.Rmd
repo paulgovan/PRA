@@ -943,7 +943,7 @@ resource to at least one of the three tasks.
 **PRA** exposes its core analytical functions as tools callable
 by large-language-model (LLM) agents through the Model Context Protocol (MCP)
 [@MCP2024]. `pra_mcp_server()` starts a server that advertises
-fourteen tools spanning Monte Carlo simulation, the second moment method,
+fifteen tools spanning Monte Carlo simulation, the second moment method,
 critical path and schedule risk analysis, contingency and sensitivity analysis, EVM, noisy-OR risk inference and
 updating, cost distributions, learning curves, and DSM, so that
 MCP-compatible clients can invoke them as native tools. The

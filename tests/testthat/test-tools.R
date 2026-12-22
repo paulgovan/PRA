@@ -361,7 +361,7 @@ test_that("risk_post_prob_tool with all causes observed", {
 test_that("sensitivity_tool returns variance-proportional values for independent tasks", {
   skip_if_not_installed("jsonlite")
   # For independent tasks, sensitivity[i] = task_variances[i] / total_variance
-  task_json <- '[{"type":"normal","mean":10,"sd":2},{"type":"triangular","a":5,"b":15,"c":10},{"type":"uniform","min":8,"max":12}]'
+  task_json <- '[{"type":"normal","mean":10,"sd":2},{"type":"triangular","a":5,"b":10,"c":15},{"type":"uniform","min":8,"max":12}]'
   result <- PRA:::sensitivity_tool(task_json)
   text <- tool_text(result)
   expect_true(grepl("Task 1", text))
@@ -639,7 +639,7 @@ test_that("pipeline: LLM sends R lists for sensitivity", {
   result <- PRA:::sensitivity_tool(
     task_dists_json = list(
       list(type = "normal", mean = 10, sd = 2),
-      list(type = "triangular", a = 5, b = 15, c = 10)
+      list(type = "triangular", a = 5, b = 10, c = 15)
     )
   )
   text <- tool_text(result)
@@ -989,5 +989,28 @@ test_that("sra_tool runs, ranks risks and feeds contingency_tool", {
 test_that("pra_tools registers the schedule tools", {
   skip_if_not_installed("ellmer")
   nms <- vapply(pra_tools(), function(t) t@name, character(1))
-  expect_true(all(c("cpm_tool", "sra_tool") %in% nms))
+  expect_true(all(c("cpm_tool", "sra_tool", "joint_confidence_tool") %in% nms))
+})
+
+test_that("joint_confidence_tool uses the last schedule risk analysis", {
+  skip_if_not_installed("jsonlite")
+  PRA:::mcs_tool(100, '[{"type":"normal","mean":10,"sd":2}]')
+  expect_match(PRA:::joint_confidence_tool(), "Run sra_tool first")
+  PRA:::sra_tool(100, '[{"id":"A","duration":3}]')
+  expect_match(PRA:::joint_confidence_tool(), "carries no cost")
+
+  set.seed(10)
+  PRA:::sra_tool(1000, sched_json$activities, sched_json$links,
+    sched_json$resources, sched_json$assignments, sched_json$risks, time_unit = "days"
+  )
+  last <- PRA:::.pra_agent_env$last_mcs
+  text <- tool_text(PRA:::joint_confidence_tool())
+  expect_match(text, "P(meet both)", fixed = TRUE)
+  expect_match(text, sprintf("%.1f%%", 100 * joint_confidence(last)$prob_joint), fixed = TRUE)
+  expect_match(text, "Finish for 70% joint confidence", fixed = TRUE)
+  custom <- tool_text(PRA:::joint_confidence_tool(finish = 13, cost = "900", confidence = 0.8))
+  expect_match(custom, "13 days")
+  expect_match(custom, "Cost for 80% joint confidence", fixed = TRUE)
+  # contingency_tool still works on the same result afterwards.
+  expect_match(tool_text(PRA:::contingency_tool(0.8, 0.5)), "Contingency Reserve")
 })

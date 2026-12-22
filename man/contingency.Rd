@@ -7,8 +7,8 @@
 contingency(sims, phigh = 0.95, pbase = 0.5)
 }
 \arguments{
-\item{sims}{List of results from a Monte Carlo simulation containing the total
-project duration distribution.}
+\item{sims}{Results of a Monte Carlo simulation from \code{\link[=mcs]{mcs()}} or \code{\link[=sra]{sra()}}, or any
+list with a numeric \code{total_distribution} component holding the simulated totals.}
 
 \item{phigh}{Percentile level for contingency calculation. Default is 0.95 (95th percentile).}
 

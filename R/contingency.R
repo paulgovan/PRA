@@ -17,8 +17,8 @@
 #' @srrstats {G2.16} *Implements checks for Inf/-Inf values via is.infinite() prior to processing.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
 #'
-#' @param sims List of results from a Monte Carlo simulation containing the total
-#' project duration distribution.
+#' @param sims Results of a Monte Carlo simulation from [mcs()] or [sra()], or any
+#' list with a numeric `total_distribution` component holding the simulated totals.
 #' @param phigh Percentile level for contingency calculation. Default is 0.95 (95th percentile).
 #' @param pbase Base level for contingency calculation. Default is 0.5 (50th percentile).
 #' @return The function returns the value of calculated contingency based on the
@@ -76,6 +76,33 @@
 #' @importFrom stats quantile
 #' @export
 contingency <- function(sims, phigh = 0.95, pbase = 0.50) {
+  # Check the simulation results. quantile(NULL) is NA, so a list without the
+  # expected component would otherwise return a missing contingency silently.
+  if (!is.list(sims)) {
+    stop("sims must be a list of simulation results, as returned by mcs() or sra()")
+  }
+  totals <- sims[["total_distribution"]]
+  if (is.null(totals)) {
+    stop("sims must contain a 'total_distribution' component")
+  }
+  if (!is.numeric(totals) || length(totals) == 0) {
+    stop("sims$total_distribution must be a non-empty numeric vector")
+  }
+  if (any(is.nan(totals))) {
+    stop("sims$total_distribution must not contain NaN values")
+  }
+  if (anyNA(totals)) {
+    stop("sims$total_distribution must not contain NA values")
+  }
+  if (any(is.infinite(totals))) {
+    stop("sims$total_distribution must not contain infinite values")
+  }
+  if (length(phigh) != 1) {
+    stop("phigh must be a single value")
+  }
+  if (length(pbase) != 1) {
+    stop("pbase must be a single value")
+  }
   # Check for NaN, NA, and Inf values
   if (is.numeric(phigh) && is.nan(phigh)) {
     stop("phigh must not be NaN")
@@ -106,11 +133,9 @@ contingency <- function(sims, phigh = 0.95, pbase = 0.50) {
     stop("phigh must be greater than pbase.")
   }
 
-
-
   # Extract the relevant percentiles from the simulation results
-  phigh_value <- stats::quantile(sims$total_distribution, probs = phigh)
-  pbase_value <- stats::quantile(sims$total_distribution, probs = pbase)
+  phigh_value <- stats::quantile(totals, probs = phigh)
+  pbase_value <- stats::quantile(totals, probs = pbase)
 
   # Calculate the contingency
   contingency <- phigh_value - pbase_value

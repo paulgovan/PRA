@@ -217,7 +217,7 @@ pra_tools <- function() {
     # ---- Schedule Risk Analysis ----
     ellmer::tool(
       sra_tool,
-      "Run a Monte Carlo schedule risk analysis on a project network (CPM with uncertain durations, resource productivity and discrete risk events). Use instead of mcs_tool whenever the user has precedence logic between activities, parallel paths, resources, or a risk register. Returns finish and cost percentiles, the probability of meeting the deterministic finish, criticality/cruciality per activity, and risk rankings. Follow up with contingency_tool for a schedule reserve.",
+      "Run a Monte Carlo schedule risk analysis on a project network (CPM with uncertain durations, resource productivity and discrete risk events). Use instead of mcs_tool whenever the user has precedence logic between activities, parallel paths, resources, or a risk register. Returns finish and cost percentiles, the probability of meeting the deterministic finish, criticality/cruciality per activity, and risk rankings. Follow up with contingency_tool for a schedule reserve and, when the schedule has costs, joint_confidence_tool.",
       arguments = list(
         num_sims = ellmer::type_integer("Number of iterations, typically 10000 (fewer, e.g. 2000, when level = 'true')."),
         activities_json = ellmer::type_string("JSON array of activities, as in cpm_tool. Give uncertain activities a 'dist'."),
@@ -232,6 +232,18 @@ pra_tools <- function() {
         time_unit = ellmer::type_string("Label for the time unit, e.g. 'days' or 'weeks'. Default 'periods'.")
       ),
       annotations = ellmer::tool_annotations(title = "Schedule Risk Analysis")
+    ),
+
+    # ---- Joint Cost and Schedule Confidence ----
+    ellmer::tool(
+      joint_confidence_tool,
+      "Calculate the probability of meeting a finish date AND a budget together (joint confidence level, JCL), and the finish and cost needed for a chosen joint confidence. MUST be called after sra_tool on a schedule with costs (resource rates, fixed costs or risk cost impacts). Use whenever the user asks about being both on time and on budget: separate finish and cost percentiles overstate it.",
+      arguments = list(
+        finish = ellmer::type_number("Target finish in the schedule's time unit. Omit to use the deterministic finish.", required = FALSE),
+        cost = ellmer::type_number("Target cost. Omit to use the deterministic cost.", required = FALSE),
+        confidence = ellmer::type_number("Joint confidence level to plan for, between 0 and 1 (default 0.70).", required = FALSE)
+      ),
+      annotations = ellmer::tool_annotations(title = "Joint Cost and Schedule Confidence")
     )
   )
 }
@@ -1358,4 +1370,44 @@ sra_tool <- function(num_sims, activities_json, links_json = "null",
   )
 
   tool_result(text, title = "Schedule Risk Analysis", html = html)
+}
+
+# ---- Joint cost and schedule confidence ----
+#' @keywords internal
+joint_confidence_tool <- function(finish = NULL, cost = NULL, confidence = 0.70) {
+  last <- .pra_agent_env$last_mcs
+  if (!inherits(last, "sra")) {
+    return("Error: Run sra_tool first. Joint confidence requires schedule risk analysis results.")
+  }
+  if (all(last$cost_distribution == 0)) {
+    return(paste(
+      "Error: The last schedule carries no cost. Re-run sra_tool with resource",
+      "rates, fixed costs or risk cost impacts."
+    ))
+  }
+  num <- function(v) if (is.null(v)) NULL else as.numeric(unlist(v))
+  if (is.null(confidence)) confidence <- 0.70
+  result <- joint_confidence(last, finish = num(finish), cost = num(cost),
+                             confidence = num(confidence))
+
+  tu <- result$time_unit
+  lvl <- sprintf("%g%%", 100 * result$confidence)
+  pairs <- list(
+    `Target Finish` = paste(format(round(result$finish_target, 3)), tu),
+    `Target Cost` = result$cost_target,
+    `P(meet finish)` = sprintf("%.1f%%", 100 * result$prob_finish),
+    `P(meet cost)` = sprintf("%.1f%%", 100 * result$prob_cost),
+    `P(meet both)` = sprintf("%.1f%%", 100 * result$prob_joint)
+  )
+  pairs[[paste("Finish for", lvl, "joint confidence")]] <-
+    paste(format(round(result$pair$finish, 3)), tu)
+  pairs[[paste("Cost for", lvl, "joint confidence")]] <- result$pair$cost
+
+  text <- paste0("Joint Cost and Schedule Confidence:\n\n",
+                 do.call(format_result_table, pairs))
+  html <- tryCatch(
+    paste0(do.call(html_result_table, pairs), plot_to_html(function() plot(result))),
+    error = function(e) NULL
+  )
+  tool_result(text, title = "Joint Cost and Schedule Confidence", html = html)
 }

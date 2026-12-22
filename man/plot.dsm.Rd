@@ -23,3 +23,8 @@ Displays the Design Structure Matrix as a heatmap where color intensity
 represents the number of shared resources (parent) or risks (grandparent)
 between task pairs.
 }
+\examples{
+S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
+colnames(S) <- c("Design", "Build", "Test")
+plot(parent_dsm(S))
+}

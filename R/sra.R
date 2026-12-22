@@ -221,7 +221,9 @@ sra_sample <- function(x, num_sims) {
 #' fewer iterations.
 #'
 #' The returned object carries `total_distribution`, so [contingency()]
-#' applies directly to schedule contingency.
+#' applies directly to schedule contingency. Finish and cost are simulated
+#' together, so [joint_confidence()] gives the probability of meeting both a
+#' date and a budget.
 #'
 #' @param x A `"pra_schedule"` object from [project_schedule()].
 #' @param num_sims Number of Monte Carlo iterations. Default 10000.
@@ -496,10 +498,10 @@ print.sra <- function(x, ...) {
   tu <- x$project$time_unit
   cat("Schedule Risk Analysis", if (x$leveled) "(resource-leveled)", "\n")
   cat("Iterations:", format(x$num_sims, big.mark = ",", scientific = FALSE), "\n")
-  cat("Deterministic finish:", format(signif(x$deterministic$finish, 4)), tu,
+  cat("Deterministic finish:", format(signif(x$deterministic$finish, 4), scientific = FALSE), tu,
       sprintf("(P%.0f)", 100 * x$prob_deterministic), "\n")
-  cat("Mean finish:", format(signif(x$total_mean, 4)), tu,
-      "  SD:", format(signif(x$total_sd, 4)), "\n")
+  cat("Mean finish:", format(signif(x$total_mean, 4), scientific = FALSE), tu,
+      "  SD:", format(signif(x$total_sd, 4), scientific = FALSE), "\n")
   cat("Finish percentiles:\n")
   print(signif(x$percentiles, 4))
   if (any(x$cost_distribution != 0)) {
@@ -525,7 +527,7 @@ print.sra <- function(x, ...) {
 #' @return An object of class `"summary.sra"`, a list with the finish and cost
 #'   distribution summaries (mean, standard deviation, coefficient of
 #'   variation and P5-P95 percentiles), the deterministic finish and cost and
-#'   the probability of meeting them, the activity table ordered by
+#'   the probability of meeting each and both (see [joint_confidence()]), the activity table ordered by
 #'   cruciality, the risk table ordered by rank, and the risk-network node
 #'   table ordered by rank (`NULL` without a risk network).
 #' @examples
@@ -559,6 +561,12 @@ summary.sra <- function(object, ...) {
     prob_deterministic = object$prob_deterministic,
     prob_deterministic_cost = mean(object$cost_distribution <=
       object$deterministic$cost + sched_tol(object$deterministic$cost)),
+    prob_deterministic_joint = mean(
+      object$total_distribution <= object$deterministic$finish +
+        sched_tol(object$deterministic$finish) &
+      object$cost_distribution <= object$deterministic$cost +
+        sched_tol(object$deterministic$cost)
+    ),
     activities = act[ord, c("id", "mean_duration", "mean_finish", "finish_p90",
                             "criticality", "sensitivity", "cruciality", "ssi")],
     risks = object$risk_stats[order(object$risk_stats$rank), ],
@@ -592,18 +600,20 @@ print.summary.sra <- function(x, ...) {
   cat("------------------------------\n")
   cat("Iterations:", format(x$num_sims, big.mark = ",", scientific = FALSE), "\n\n")
   cat("Finish (", tu, ")\n", sep = "")
-  cat("  Deterministic:", format(signif(x$deterministic_finish, 4)),
+  cat("  Deterministic:", format(signif(x$deterministic_finish, 4), scientific = FALSE),
       sprintf(" (probability of meeting it: %.1f%%)", 100 * x$prob_deterministic), "\n")
-  cat("  Mean:", format(signif(x$finish$mean, 4)), "  SD:", format(signif(x$finish$sd, 4)),
+  cat("  Mean:", format(signif(x$finish$mean, 4), scientific = FALSE), "  SD:", format(signif(x$finish$sd, 4), scientific = FALSE),
       "  CV:", format(round(x$finish$cv, 4)), "\n")
   print(signif(x$finish$percentiles, 4))
   if (x$cost$mean != 0 || x$deterministic_cost != 0) {
     cat("\nCost\n")
-    cat("  Deterministic:", format(signif(x$deterministic_cost, 6), big.mark = ","),
+    cat("  Deterministic:", format(signif(x$deterministic_cost, 6), big.mark = ",", scientific = FALSE),
         sprintf(" (probability of meeting it: %.1f%%)", 100 * x$prob_deterministic_cost), "\n")
-    cat("  Mean:", format(signif(x$cost$mean, 6), big.mark = ","),
-        "  SD:", format(signif(x$cost$sd, 6), big.mark = ","), "\n")
+    cat("  Mean:", format(signif(x$cost$mean, 6), big.mark = ",", scientific = FALSE),
+        "  SD:", format(signif(x$cost$sd, 6), big.mark = ",", scientific = FALSE), "\n")
     print(signif(x$cost$percentiles, 6))
+    cat(sprintf("\nProbability of meeting both deterministic finish and cost: %.1f%%\n",
+                100 * x$prob_deterministic_joint))
   }
   cat("\nActivities (by cruciality)\n")
   act <- x$activities

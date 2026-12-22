@@ -147,7 +147,7 @@ cpm <- function(x, level = FALSE) {
 #' @method print cpm
 print.cpm <- function(x, digits = 4, ...) {
   cat("Critical Path Method", if (x$leveled) "(resource-leveled)", "\n")
-  cat("Project finish:", format(signif(x$finish, digits)), x$project$time_unit, "\n")
+  cat("Project finish:", format(signif(x$finish, digits), scientific = FALSE), x$project$time_unit, "\n")
   cat("Critical path:", paste(x$critical_path, collapse = " -> "), "\n\n")
   tab <- x$activities
   tab$name <- NULL

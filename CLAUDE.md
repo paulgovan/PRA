@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Package Overview
 
-PRA (Project Risk Analysis) is an R package for quantitative project risk analysis. It provides methods for schedule/cost uncertainty analysis, earned value management, learning curves, Bayesian risk inference, and dependency structure matrices. Published on CRAN (v0.3.0).
+PRA (Project Risk Analysis) is an R package for quantitative project risk analysis. It provides methods for schedule/cost uncertainty analysis, earned value management, learning curves, Bayesian risk inference, and dependency structure matrices. Published on CRAN.
 
 ## Build & Development Commands
 
@@ -47,6 +47,7 @@ Each analytical method lives in its own file under `R/` with a corresponding tes
 | Project Schedule | `schedule.R` | `project_schedule()` |
 | Critical Path Method | `cpm.R` | `cpm()` |
 | Schedule Risk Analysis | `sra.R` | `sra()` |
+| Joint Confidence | `joint.R` | `joint_confidence()` |
 
 Schedule internals: `schedule-engine.R` (vectorized CPM passes, serial-SGS leveling, driving-path trace, time-phasing), `dists.R` (distribution specs shared with `mcs()`), `schedule-plot.R` (plot methods; drawing primitives in `plot-utils.R`).
 

@@ -36,7 +36,7 @@ is provided.
 # Set the task distributions for a toy project.
 task_dists <- list(
   list(type = "normal", mean = 10, sd = 2), # Task A: Normal distribution
-  list(type = "triangular", a = 5, b = 15, c = 10), # Task B: Triangular distribution
+  list(type = "triangular", a = 5, b = 10, c = 15), # Task B: Triangular distribution
   list(type = "uniform", min = 8, max = 12) # Task C: Uniform distribution
 )
 

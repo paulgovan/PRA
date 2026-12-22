@@ -6,7 +6,8 @@ description: >
   precedence logic (finish-to-start, start-to-start, finish-to-finish,
   start-to-finish, lags), parallel paths, resources with limited capacity or
   cost rates, uncertain durations or productivity, or a risk register, and
-  wants the finish-date range, the probability of meeting a date, the
+  wants the finish-date range, the probability of meeting a date or of
+  meeting a date and a budget together (joint confidence level, JCL), the
   critical path, criticality indices or a cost S-curve.
 ---
 
@@ -34,6 +35,10 @@ description: >
   large network).
 - `contingency_tool(phigh, pbase)` after `sra_tool` gives the schedule
   reserve, for example P80 minus P50.
+- `joint_confidence_tool(finish, cost, confidence)` after `sra_tool` gives the
+  probability of meeting a finish date and a budget together, and the finish
+  and cost needed for a joint confidence level (default 0.70). The schedule
+  must carry cost. Omit `finish` and `cost` to test the deterministic plan.
 
 ## Argument formats
 
@@ -92,6 +97,9 @@ they appear in `activities_json`.
   is. A plan at P10 to P30 is common, and that is the point of the analysis.
 - **P50 and P80 finish**: typical target and commitment dates. The gap is the
   schedule contingency.
+- **Joint confidence**: use it whenever the user cares about being on time *and*
+  on budget. It is never higher than the lower of the two separate
+  probabilities, so do not quote a P70 finish and a P70 cost as a 70% plan.
 - **Criticality index**: the share of iterations in which the activity is on
   the critical path.
 - **Cruciality** (criticality × rank correlation with finish): how much the
@@ -114,7 +122,10 @@ they appear in `activities_json`.
 # References
 
 - AACE International Recommended Practice 57R-09, Integrated Cost and
-  Schedule Risk Analysis Using Monte Carlo Simulation of a CPM Model.
+  Schedule Risk Analysis Using Risk Drivers and Monte Carlo Simulation of a CPM
+  Model.
+- NASA Cost Estimating Handbook, Version 4.0, Appendix J: Joint Cost and
+  Schedule Confidence Level (JCL) Analysis.
 - Williams, T. (1992). Criticality in stochastic networks. JORS 43(4).
 - Kolisch, R. (1996). Serial and parallel resource-constrained project
   scheduling methods revisited. EJOR 90(2).

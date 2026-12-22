@@ -13,3 +13,70 @@ navbar:
     left: [intro, reference, articles, tutorials, news]
     right: [book, search, github]
 
+
+reference:
+- title: Uncertainty and contingency
+  desc: Propagate task-level uncertainty to project totals, reserves and drivers.
+  contents:
+  - mcs
+  - smm
+  - contingency
+  - sensitivity
+  - cor_matrix
+- title: Critical path and schedule risk
+  desc: Resource-loaded schedules, Monte Carlo schedule risk, and joint cost and schedule confidence.
+  contents:
+  - project_schedule
+  - cpm
+  - sra
+  - joint_confidence
+- title: Earned value management
+  contents:
+  - pv
+  - ev
+  - ac
+  - sv
+  - cv
+  - spi
+  - cpi
+  - eac
+  - etc
+  - vac
+  - tcpi
+- title: Bayesian risk
+  desc: Risk probabilities and cost distributions, before and after evidence.
+  contents:
+  - risk_prob
+  - risk_post_prob
+  - cost_pdf
+  - cost_post_pdf
+- title: Probabilistic networks
+  desc: Causal networks of risks, resources and tasks.
+  contents:
+  - prob_net
+  - prob_net_sim
+  - prob_net_learn
+  - prob_net_update
+- title: Learning curves
+  contents:
+  - fit_sigmoidal
+  - predict_sigmoidal
+  - plot_sigmoidal
+- title: Design structure matrices
+  contents:
+  - parent_dsm
+  - grandparent_dsm
+- title: AI agent integration
+  contents:
+  - pra_mcp_server
+  - pra_tools
+- title: Data
+  contents:
+  - building_project
+- title: Methods
+  desc: Print, summary, plot and predict methods for the classes above.
+  contents:
+  - starts_with("print.")
+  - starts_with("summary.")
+  - starts_with("plot.")
+  - starts_with("predict.")

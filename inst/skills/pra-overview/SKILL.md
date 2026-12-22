@@ -23,6 +23,7 @@ skill with fuller guidance.
 | Task distributions (normal/triangular/uniform), wants total cost/duration | `mcs_tool` | `pra-monte-carlo` |
 | Activities with precedence links, wants the critical path / float | `cpm_tool` | `pra-schedule-risk` |
 | A schedule network with uncertainty, resources or a risk register, wants finish-date probabilities and criticality | `sra_tool` | `pra-schedule-risk` |
+| Schedule risk results with costs, wants the chance of being on time and on budget | `joint_confidence_tool` | `pra-schedule-risk` |
 | Only task means + variances, wants a fast estimate | `smm_tool` | `pra-monte-carlo` |
 | Monte Carlo results, wants a reserve buffer | `contingency_tool` | `pra-sensitivity-contingency` |
 | Task distributions, wants the biggest risk drivers | `sensitivity_tool` | `pra-sensitivity-contingency` |
@@ -36,7 +37,7 @@ skill with fuller guidance.
 
 1. **Schedule/cost risk**: `mcs_tool` → `contingency_tool` + `sensitivity_tool`
    (or, for a schedule with precedence logic, `cpm_tool` → `sra_tool` →
-   `contingency_tool`)
+   `contingency_tool` + `joint_confidence_tool`)
 2. **EVM analysis**: `evm_analysis_tool` (computes PV, EV, AC, SV, CV, SPI, CPI,
    EAC, ETC, VAC, TCPI in one call)
 3. **Bayesian prior → posterior**: `risk_prob_tool` → `cost_pdf_tool` →

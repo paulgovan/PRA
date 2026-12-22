@@ -705,3 +705,38 @@ test_that("sigmoidal_context returns NULL for a foreign fit (G5.8)", {
   expect_null(sigmoidal_context(foreign))
   expect_error(plot(foreign), "could not be recovered")
 })
+
+test_that("predict() on a fit honours conf_level", {
+  data <- data.frame(time = 1:10, completion = c(5, 15, 40, 60, 70, 75, 80, 85, 90, 95))
+  for (type in c("pearl", "gompertz", "logistic")) {
+    fit <- fit_sigmoidal(data, "time", "completion", type)
+    expected <- predict_sigmoidal(fit, 11:13, type, conf_level = 0.9)
+    expect_equal(predict(fit, data.frame(time = 11:13), conf_level = 0.9), expected)
+    expect_true(all(expected$lwr < expected$pred & expected$pred < expected$upr))
+    # Without bounds it stays a plain vector, as before.
+    expect_equal(predict(fit, data.frame(x = 11:13)), expected$pred)
+  }
+  expect_equal(predict(fit), as.vector(fitted(fit)))
+  expect_equal(predict(fit, conf_level = 0.9)$x, data$time)
+  expect_error(predict(fit, conf_level = 2), "conf_level must be between 0 and 1")
+})
+
+test_that("predict() on a fit uses the original time column name", {
+  data <- data.frame(time = 1:10, completion = c(5, 15, 40, 60, 70, 75, 80, 85, 90, 95))
+  fit <- fit_sigmoidal(data, "time", "completion", "logistic")
+  # `time` used to be ignored, returning the ten fitted values instead.
+  expect_equal(predict(fit, data.frame(time = 11:13)), predict(fit, data.frame(x = 11:13)))
+  expect_equal(predict(fit, data.frame(x = 1:3, time = 11:13)),
+               predict(fit, data.frame(time = 11:13)))
+  expect_error(predict(fit, data.frame(week = 11:13)), "named 'time' or 'x'")
+  expect_error(predict(fit, 11:13), "newdata must be a data frame or list")
+})
+
+test_that("predict() on a foreign fit needs newdata for bounds", {
+  x <- 1:10
+  y <- c(5, 15, 40, 60, 70, 75, 80, 85, 90, 95)
+  foreign <- stats::nls(y ~ a * x + b, start = list(a = 1, b = 0))
+  class(foreign) <- c("pra_sigmoidal_fit", class(foreign))
+  expect_error(predict(foreign, conf_level = 0.9), "newdata is required")
+  expect_equal(length(predict(foreign, data.frame(x = 1:3))), 3)
+})
