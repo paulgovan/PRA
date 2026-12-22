@@ -267,6 +267,8 @@ pra_plot_dag <- function(xs, ys, from, to, fill, labels, main,
 #' @param vline Optional vertical reference lines (for example the project
 #'   finish).
 #' @param vline_col Colors of the reference lines.
+#' @param deadline Optional deadline of each bar (`NA` for none), marked with a
+#'   triangle.
 #' @param axis_fn Optional function drawing the x axis; the default draws a
 #'   numeric axis.
 #' @param ... Additional arguments passed to [graphics::plot()].
@@ -275,13 +277,14 @@ pra_plot_dag <- function(xs, ys, from, to, fill, labels, main,
 #' @noRd
 pra_plot_gantt <- function(labels, start, finish, col, main, xlab,
                            float_end = NULL, lo = NULL, mid = NULL, hi = NULL,
-                           vline = NULL, vline_col = NULL, axis_fn = NULL, ...) {
+                           vline = NULL, vline_col = NULL, deadline = NULL,
+                           axis_fn = NULL, ...) {
   pal <- pra_cols()
   n <- length(labels)
   y <- rev(seq_len(n))
   col <- rep(col, length.out = n)
 
-  xmax <- max(c(finish, float_end, hi, vline), na.rm = TRUE)
+  xmax <- max(c(finish, float_end, hi, vline, deadline), na.rm = TRUE)
   xmin <- min(c(0, start, lo), na.rm = TRUE)
   if (xmax <= xmin) xmax <- xmin + 1
 
@@ -317,6 +320,13 @@ pra_plot_gantt <- function(labels, start, finish, col, main, xlab,
   }
   if (!is.null(mid)) {
     graphics::points(mid, y, pch = 3, col = unname(pal["ink"]), cex = 0.9, lwd = 1.5)
+  }
+  if (!is.null(deadline)) {
+    graphics::points(deadline, y + h, pch = 25, bg = "#d68910", col = "#d68910", cex = 0.9)
+    if (any(!is.na(deadline))) {
+      graphics::legend("topright", "Deadline", pch = 25, pt.bg = "#d68910",
+                       col = "#d68910", cex = 0.75, bg = "white")
+    }
   }
   if (!is.null(vline)) {
     if (is.null(vline_col)) vline_col <- unname(pal["p95"])

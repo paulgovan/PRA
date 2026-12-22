@@ -2,28 +2,14 @@
 # analysis results. Drawing primitives live in plot-utils.R.
 
 
-# Internal: calendar days per time unit, or NULL when the unit is not a day or a
-# week and so has no fixed length.
-sched_unit_days <- function(project) {
-  switch(tolower(project$time_unit),
-    day = , days = 1,
-    week = , weeks = 7,
-    NULL
-  )
-}
-
-
 # Internal: x-axis drawer that labels times as dates when the schedule has a
-# start date and a day- or week-based time unit; NULL (numeric axis)
-# otherwise. Dates are calendar dates: working calendars are not modelled.
+# start date and a day- or week-based time unit; NULL (numeric axis) otherwise.
 sched_axis_fn <- function(project) {
-  sd <- project$start_date
-  mult <- sched_unit_days(project)
-  if (is.null(sd) || is.null(mult)) return(NULL)
+  if (!sched_is_dated(project)) return(NULL)
   function() {
     at <- pretty(graphics::par("usr")[1:2])
-    graphics::axis(1, at = at, labels = format(sd + at * mult, "%d %b %Y"),
-                   cex.axis = 0.8)
+    graphics::axis(1, at = at, cex.axis = 0.8,
+                   labels = format(sched_time_to_date(at, project, "start"), "%d %b %Y"))
   }
 }
 
@@ -152,10 +138,10 @@ plot.cpm <- function(x, type = c("gantt", "network"), main = NULL, ...) {
   pra_plot_gantt(tab$name, tab$ES, tab$EF, fill,
     main = main, xlab = sched_xlab(p),
     float_end = if (x$leveled) NULL else tab$EF + tab$total_float,
-    vline = x$finish, vline_col = unname(pal["ink"]),
-    axis_fn = sched_axis_fn(p), ...
+    vline = c(x$finish, p$progress$status), vline_col = unname(pal[c("ink", "p50")]),
+    deadline = p$activities$deadline, axis_fn = sched_axis_fn(p), ...
   )
-  leg <- c("Critical", "Non-critical")
+  leg <- c("Critical", if (is.null(p$progress)) "Non-critical" else "Non-critical or complete")
   leg_fill <- unname(pal[c("p95", "fill")])
   leg_col <- c(NA, NA)
   leg_lty <- c(NA, NA)
@@ -164,6 +150,12 @@ plot.cpm <- function(x, type = c("gantt", "network"), main = NULL, ...) {
     leg_fill <- c(leg_fill, NA)
     leg_col <- c(leg_col, "grey60")
     leg_lty <- c(leg_lty, 1)
+  }
+  if (!is.null(p$progress)) {
+    leg <- c(leg, "Status date")
+    leg_fill <- c(leg_fill, NA)
+    leg_col <- c(leg_col, unname(pal["p50"]))
+    leg_lty <- c(leg_lty, 2)
   }
   graphics::legend("bottomleft",
     legend = leg, fill = leg_fill, border = NA, col = leg_col,
@@ -196,8 +188,9 @@ plot.cpm <- function(x, type = c("gantt", "network"), main = NULL, ...) {
 #' @param x An object of class `"sra"`.
 #' @param type The view to draw; see Description.
 #' @param metric For `type = "tornado"`: `"cruciality"` (default),
-#'   `"criticality"`, `"ssi"`, `"sensitivity"`, or `"risk"` for the finish
-#'   impact of each risk event.
+#'   `"criticality"`, `"ssi"`, `"sensitivity"`, or `"risk"` for how much
+#'   preventing each risk event would save (or its conditional finish impact
+#'   when `x` was run without `importance`; see [sra()]).
 #' @param resource For `type = "resources"`: resource ids to draw. Defaults
 #'   to all resources, one panel each.
 #' @param top For `type = "tornado"`: the maximum number of bars. Default 15.
@@ -280,7 +273,8 @@ plot.sra <- function(x, type = c("finish", "cdf", "gantt", "tornado", "cost",
       main = main, xlab = xlab,
       lo = act$finish_p10, mid = act$finish_p50, hi = act$finish_p90,
       vline = c(det, x$percentiles[["80%"]]),
-      vline_col = unname(pal[c("ink", "p95")]), axis_fn = axis_fn, ...
+      vline_col = unname(pal[c("ink", "p95")]), deadline = p$activities$deadline,
+      axis_fn = axis_fn, ...
     )
     graphics::legend("bottomleft",
       legend = c("Criticality 0%", "50%", "100%", "P10-P90 finish",
@@ -297,8 +291,13 @@ plot.sra <- function(x, type = c("finish", "cdf", "gantt", "tornado", "cost",
         message("Nothing to plot: the schedule has no risk events.")
         return(invisible(x))
       }
-      vals <- stats::setNames(rk$finish_impact, rk$id)
-      lab <- paste0("Mean finish impact (", p$time_unit, ")")
+      if (any(!is.na(rk$finish_effect))) {
+        vals <- stats::setNames(rk$finish_effect, rk$id)
+        lab <- paste0("P80 finish saved by preventing the risk (", p$time_unit, ")")
+      } else {
+        vals <- stats::setNames(rk$conditional_finish_impact, rk$id)
+        lab <- paste0("Mean finish when it occurs minus when not (", p$time_unit, ")")
+      }
     } else {
       vals <- stats::setNames(act[[metric]], act$id)
       lab <- switch(metric,

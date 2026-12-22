@@ -344,3 +344,16 @@ test_that("risk networks and effects are validated (G5.2b)", {
   args$risk_effects[[2]]$magnitude$min <- 0
   expect_s3_class(do.call(project_schedule, args), "pra_schedule")
 })
+
+test_that("lognormal durations use the median as baseline and are not allowed as multipliers", {
+  p <- project_schedule(data.frame(id = "A"),
+    duration_dists = list(A = list(type = "lognormal", meanlog = log(10), sdlog = 0.4)))
+  expect_equal(p$activities$duration, 10)
+  set.seed(4)
+  r <- sra(p, num_sims = 20000)
+  expect_equal(unname(r$percentiles[["50%"]]), 10, tolerance = 0.02)
+  expect_error(
+    project_schedule(data.frame(id = "A", duration = 1), resources = data.frame(id = "r"),
+      productivity_dists = list(r = list(type = "lognormal", meanlog = 0, sdlog = 0.1))),
+    "bounded type")
+})

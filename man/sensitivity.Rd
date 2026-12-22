@@ -9,7 +9,8 @@ sensitivity(task_dists, cor_mat = NULL)
 \arguments{
 \item{task_dists}{A list of lists describing each task distribution. Each inner
 list should contain the type of distribution and its parameters. Supported distributions
-are "normal", "triangular", and "uniform".}
+are "normal", "triangular", "uniform", "pert", and "lognormal", specified as in
+\code{\link[=mcs]{mcs()}}.}
 
 \item{cor_mat}{The correlation matrix for the tasks (Optional). If provided, it
 should be a square matrix with dimensions equal to the number of tasks. If not

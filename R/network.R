@@ -140,6 +140,7 @@ validate_prob_net <- function(nodes, links, distributions) {
 #'   - "discrete": Specifies `values` and `probs`.
 #'   - "normal": Specifies `mean` and `sd`.
 #'   - "lognormal": Specifies `meanlog` and `sdlog`.
+#'   - "triangular" and "pert": Specify `a` (minimum), `b` (most likely) and `c` (maximum).
 #'   - "uniform": Specifies `min` and `max`.
 #'   - "conditional": Specifies a `condition` (a discrete or conditional node) and two distributions (`true_dist`, `false_dist`).
 #'     The conditional distributions can themselves be discrete or continuous.
@@ -329,69 +330,84 @@ prob_net_sim <- function(network, num_samples = 1000) {
   }
   check_num_samples(num_samples)
 
-  nodes <- network$nodes
-  distributions <- network$distributions
+  as.data.frame(prob_net_eval(network, prob_net_noise(network, num_samples)))
+}
 
-  samples <- list()
 
-  # Helper function to sample from any supported distribution
-  sample_from_dist <- function(dist, n) {
-    if (dist$type == "normal") {
-      return(rnorm(n, mean = dist$mean, sd = dist$sd))
-    } else if (dist$type == "uniform") {
-      return(runif(n, min = dist$min, max = dist$max))
-    } else if (dist$type == "lognormal") {
-      return(rlnorm(n, meanlog = dist$meanlog, sdlog = dist$sdlog))
-    } else if (dist$type == "discrete") {
-      # Sample positions rather than values: sample(500, ...) would draw from
-      # 1:500 instead of returning the single value 500.
-      idx <- sample.int(length(dist$values), size = n, replace = TRUE, prob = dist$probs)
-      return(dist$values[idx])
-    } else {
-      stop(paste("Unsupported distribution type:", dist$type))
-    }
+# Internal: draw `n` values from any distribution a network node can have.
+sample_node_dist <- function(dist, n) {
+  if (dist$type == "normal") {
+    return(rnorm(n, mean = dist$mean, sd = dist$sd))
+  } else if (dist$type == "uniform") {
+    return(runif(n, min = dist$min, max = dist$max))
+  } else if (dist$type == "lognormal") {
+    return(rlnorm(n, meanlog = dist$meanlog, sdlog = dist$sdlog))
+  } else if (dist$type == "discrete") {
+    # Sample positions rather than values: sample(500, ...) would draw from
+    # 1:500 instead of returning the single value 500.
+    idx <- sample.int(length(dist$values), size = n, replace = TRUE, prob = dist$probs)
+    return(dist$values[idx])
+  } else if (dist$type %in% c("triangular", "pert")) {
+    validate_dist_spec(dist, paste0("The ", dist$type, " distribution"))
+    return(pra_rdist(dist, n))
+  } else {
+    stop(paste("Unsupported distribution type:", dist$type))
   }
+}
 
-  for (node in nodes$id) {
-    if (!is.null(distributions) && node %in% names(distributions)) {
-      dist <- distributions[[node]]
 
-      if (dist$type == "conditional") {
-        # Ensure condition is already sampled
-        if (is.null(samples[[dist$condition]])) {
-          stop(paste("Conditional dependency on unsampled node:", dist$condition))
-        }
-
-        condition_values <- samples[[dist$condition]]
-        true_dist <- dist$true_dist
-        false_dist <- dist$false_dist
-
-        # Generate samples for both branches
-        true_samples <- sample_from_dist(true_dist, num_samples)
-        false_samples <- sample_from_dist(false_dist, num_samples)
-
-        # Apply condition (assumes binary condition with value 1 == true)
-        samples[[node]] <- ifelse(condition_values == 1, true_samples, false_samples)
-      } else if (dist$type == "aggregate") {
-        if (length(dist$nodes) == 0) {
-          samples[[node]] <- rep(0, num_samples)
-        } else {
-          # Built explicitly as a matrix, since sapply() drops to a vector when
-          # num_samples is 1.
-          component_samples <- matrix(
-            unlist(lapply(dist$nodes, function(p) samples[[p]])),
-            nrow = num_samples
-          )
-          samples[[node]] <- rowSums(component_samples)
-        }
-      } else {
-        samples[[node]] <- sample_from_dist(dist, num_samples)
-      }
-    } else {
+# Internal: every random number a network simulation needs, drawn before any
+# dependency is resolved. A conditional node draws both branches, so the draws
+# do not depend on any node's value and the same noise can be evaluated under
+# different interventions.
+prob_net_noise <- function(network, num_samples) {
+  distributions <- network$distributions
+  noise <- list()
+  for (node in as.character(network$nodes$id)) {
+    dist <- if (node %in% names(distributions)) distributions[[node]]
+    if (is.null(dist)) {
       stop(paste("No distribution or probability provided for node", node))
     }
+    noise[[node]] <- if (dist$type == "conditional") {
+      list(
+        true = sample_node_dist(dist$true_dist, num_samples),
+        false = sample_node_dist(dist$false_dist, num_samples)
+      )
+    } else if (dist$type == "aggregate") {
+      num_samples
+    } else {
+      sample_node_dist(dist, num_samples)
+    }
   }
-  return(as.data.frame(samples))
+  noise
+}
+
+
+# Internal: node values implied by `noise`. `do` is a named list of node values
+# to force; a forced node ignores its parents, and its children see the forced
+# value, which is the graph surgery that defines an intervention.
+prob_net_eval <- function(network, noise, do = NULL) {
+  distributions <- network$distributions
+  samples <- list()
+  for (node in names(noise)) {
+    dist <- distributions[[node]]
+    draws <- noise[[node]]
+    value <- if (dist$type == "conditional") {
+      # Ensure condition is already sampled
+      if (is.null(samples[[dist$condition]])) {
+        stop(paste("Conditional dependency on unsampled node:", dist$condition))
+      }
+      # Assumes a binary condition with value 1 == true
+      ifelse(samples[[dist$condition]] == 1, draws$true, draws$false)
+    } else if (dist$type == "aggregate") {
+      Reduce(`+`, samples[dist$nodes], rep(0, draws))
+    } else {
+      draws
+    }
+    if (!is.null(do[[node]])) value <- rep(do[[node]], length(value))
+    samples[[node]] <- value
+  }
+  samples
 }
 
 #' Perform Bayesian Learning on a Probabilistic Network of Project Risks.
@@ -687,6 +703,8 @@ format_node_dist <- function(dist, width = 40) {
     lognormal = paste0("lognormal(meanlog = ", dist$meanlog,
                        ", sdlog = ", dist$sdlog, ")"),
     uniform = paste0("uniform(", dist$min, ", ", dist$max, ")"),
+    triangular = , pert = paste0(dist$type, "(", dist$a, ", ", dist$b, ", ",
+                                 dist$c, ")"),
     discrete = paste0("discrete{",
                       paste(dist$values, dist$probs, sep = ":", collapse = ", "),
                       "}"),

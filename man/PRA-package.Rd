@@ -14,16 +14,18 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.
 
 \describe{
 \item{\strong{Monte Carlo Simulation} (\code{mcs()})}{
-Simulates total cost or duration from normal, triangular or uniform task
-distributions, optionally correlated. Returns an S3 object with \code{print},
+Simulates total cost or duration from normal, lognormal, triangular,
+PERT or uniform task distributions, optionally correlated. Returns an S3 object with \code{print},
 \code{summary} and \code{plot} methods.}
 \item{\strong{Second Moment Method} (\code{smm()})}{
 Analytical first- and second-moment propagation of uncertainty without
 simulation. Returns an S3 object with \code{print}, \code{summary} and \code{plot}
 methods.}
 \item{\strong{Earned Value Management} (\code{pv()}, \code{ev()}, \code{ac()}, \code{sv()}, \code{cv()},
-\code{spi()}, \code{cpi()}, \code{eac()}, \code{etc()}, \code{tcpi()}, \code{vac()})}{
-Full suite of EVM performance metrics and forecasting functions.}
+\code{spi()}, \code{cpi()}, \code{eac()}, \code{etc()}, \code{tcpi()}, \code{vac()}, \code{earned_schedule()},
+\code{earned_value()}, \code{cost_baseline()})}{
+EVM performance metrics and forecasts from period totals, earned schedule,
+and earned value measured against a project schedule.}
 \item{\strong{Contingency Analysis} (\code{contingency()})}{
 Derives cost or schedule contingency from simulation output at a
 user-specified confidence level.}
@@ -47,13 +49,16 @@ of tasks, from a resource-task matrix and, for the grandparent, a
 risk-resource matrix. Returns an S3 object with
 \code{print}, \code{summary} and \code{plot} methods.}
 \item{\strong{Critical Path and Schedule Risk Analysis} (\code{project_schedule()},
-\code{cpm()}, \code{sra()}, \code{joint_confidence()})}{
+\code{schedule_update()}, \code{cpm()}, \code{sra()}, \code{sra_intervene()},
+\code{joint_confidence()})}{
 Deterministic critical path method with FS/SS/FF/SF links and lags, and
 Monte Carlo schedule risk analysis of resource-loaded schedules:
 uncertain durations and resource productivity, discrete risk events,
 optional resource leveling, criticality and cruciality indices, cost
-S-curves, resource profiles and joint cost and schedule confidence. Each returns an S3 object with \code{print},
-\code{summary} and \code{plot} methods.}
+S-curves, resource profiles, comparison of risk responses, and joint cost
+and schedule confidence. Supports working calendars, date constraints and
+progress. Each returns an S3 object with \code{print}, \code{summary} and \code{plot}
+methods.}
 \item{\strong{Probabilistic Networks} (\code{prob_net()}, \code{prob_net_sim()},
 \code{prob_net_learn()}, \code{prob_net_update()})}{
 Forward simulation and Bayesian conditioning over a causal network of

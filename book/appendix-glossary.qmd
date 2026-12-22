@@ -81,6 +81,9 @@ The ratio of Earned Value to Actual Cost: $\text{CPI} = EV / AC$. A CPI below 1.
 **Cost Variance (CV)**
 The difference between Earned Value and Actual Cost: $CV = EV - AC$. Negative means over budget. See @sec-evm.
 
+**Earned Schedule (ES)**
+:   The time at which the plan would have earned the value earned so far. Comparing it with today measures schedule performance in time rather than cost. See @sec-evm.
+
 **Earned Value (EV)**
 The budgeted value of work actually completed: $EV = \text{BAC} \times \% \text{complete}$. Also called Budgeted Cost of Work Performed (BCWP). See @sec-evm.
 

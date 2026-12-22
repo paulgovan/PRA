@@ -27,6 +27,11 @@ call — do not chain the individual metrics manually.
   `[10000, 22000, 37000]`.
 - `cumulative`: `"true"` if the costs are already cumulative, else `"false"`.
 
+`earned_value_tool(at, percent_complete_json, actual_cost_json)` does the same
+against an activity schedule, taking planned value from the plan last given to
+`cpm_tool` or `sra_tool`. Prefer it when the user has a schedule network and can
+give percent complete by activity.
+
 # What it returns
 
 - **Baseline**: PV = BAC × planned%, EV = BAC × actual%, AC.
@@ -38,6 +43,12 @@ call — do not chain the individual metrics manually.
   - Combined: `AC + (BAC − EV) / (CPI × SPI)` — schedule pressure affects cost.
 - **ETC** = EAC − AC, **VAC** = BAC − EAC, **TCPI** = efficiency required on
   remaining work to hit the target.
+
+- **Earned schedule** (`evm_analysis_tool` adds it when the planned curve reaches
+  1): ES is the time at which the plan would have earned today's EV. SV(t) and
+  SPI(t) measure schedule performance in time, and EAC(t) forecasts the duration.
+  Prefer SPI(t) to SPI late in a project, since SPI returns to 1 even when the
+  project finishes late.
 
 # Warning thresholds
 

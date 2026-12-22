@@ -1,8 +1,8 @@
 ## Update
 
-This is an update from 0.6.0 to 0.8.0. It adds critical path and schedule risk
-analysis, completes the print, summary and plot methods, and fixes several input
-validation bugs. See NEWS.md for details.
+This is an update from 0.6.0 to 0.8.0. It adds critical path, schedule risk and
+earned schedule analysis, completes the print, summary and plot methods, and
+fixes several input validation bugs. See NEWS.md for details.
 
 ## Test environments
 

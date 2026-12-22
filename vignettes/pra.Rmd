@@ -380,7 +380,8 @@ paths, overlapping logic and shared resources. `project_schedule()`, `cpm()`
 and `sra()` analyze the schedule network itself: they run the critical path
 method in every Monte Carlo iteration, optionally level resources against
 capacity, and report criticality indices, risk-event impacts, cost S-curves
-and resource profiles. See `vignette("schedule-risk", package = "PRA")` for
+and resource profiles. `sra_intervene()` compares risk responses, and
+`schedule_update()` reschedules the remaining work of a project under way. See `vignette("schedule-risk", package = "PRA")` for
 a worked example on `building_project`.
 
 
@@ -469,6 +470,18 @@ above 1.0 signal an unrealistic recovery target. The Estimate to Complete (ETC)
 gives the projected cost of the remaining work under the typical-method
 efficiency assumption, and the negative Variance at Completion (VAC) confirms
 the project is tracking toward a budget overrun rather than an underrun.
+
+SV and SPI measure schedule performance in cost, and both return to "on plan"
+once the work is finished, however late. Earned schedule [@Lipke2003] measures
+it in time instead, as the point at which the plan would have earned what has
+been earned so far:
+
+```{r evm-es}
+earned_schedule(c(0.1, 0.25, 0.5, 0.75, 1), actual_per_complete = 0.4, time_period = 3)
+```
+
+For a project with an activity schedule, `earned_value()` takes the planned value
+from the schedule itself.
 
 
 # Learning Curves {#sec-learning}
@@ -943,12 +956,11 @@ resource to at least one of the three tasks.
 **PRA** exposes its core analytical functions as tools callable
 by large-language-model (LLM) agents through the Model Context Protocol (MCP)
 [@MCP2024]. `pra_mcp_server()` starts a server that advertises
-fifteen tools spanning Monte Carlo simulation, the second moment method,
-critical path and schedule risk analysis, contingency and sensitivity analysis, EVM, noisy-OR risk inference and
-updating, cost distributions, learning curves, and DSM, so that
-MCP-compatible clients can invoke them as native tools. The
-[probabilistic network functions](#sec-network) are not currently exposed as
-tools and are called directly from R. The server is registered in Claude Code with a
+eighteen tools spanning Monte Carlo simulation, the second moment method,
+critical path and schedule risk analysis, contingency and sensitivity
+analysis, EVM, noisy-OR risk inference and updating,
+[probabilistic networks](#sec-network), cost distributions, learning curves,
+and DSM, so that MCP-compatible clients can invoke them as native tools. The server is registered in Claude Code with a
 single shell command:
 
 ```
@@ -1142,7 +1154,7 @@ decoupling decisions.
 
 ## Limitations and Future Work
 
-Several limitations apply. First, schedule-network analysis (`cpm()` and `sra()`) measures time in abstract units from a common start: working calendars, date constraints and probabilistic branching are not modelled, and resource leveling uses a single priority rule (smallest late start) rather than an optimizing scheduler. Second, `mcs()` induces task correlation through the Cholesky
+Several limitations apply. First, schedule-network analysis (`cpm()` and `sra()`) applies one working calendar to the whole project: calendars for individual activities or resources and probabilistic branching are not modelled, and resource leveling uses a single priority rule (smallest late start) rather than an optimizing scheduler. Second, `mcs()` induces task correlation through the Cholesky
 decomposition of the correlation matrix, which preserves every marginal
 exactly, but which fixes the dependence structure to the Gaussian family: tail dependence stronger
 than a multivariate normal implies, such as tasks that fail together only in

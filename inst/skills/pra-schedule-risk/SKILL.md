@@ -8,7 +8,8 @@ description: >
   cost rates, uncertain durations or productivity, or a risk register, and
   wants the finish-date range, the probability of meeting a date or of
   meeting a date and a budget together (joint confidence level, JCL), the
-  critical path, criticality indices or a cost S-curve.
+  critical path, criticality indices, a cost S-curve, the best risk response, or
+  a new forecast for a project already under way.
 ---
 
 # When to use
@@ -27,11 +28,11 @@ description: >
 # MCP tools
 
 - `cpm_tool(activities_json, links_json, resources_json, assignments_json,
-  level, time_unit)`: the deterministic plan. Call it first to show the
+  level, time_unit, calendar_json, progress_json)`: the deterministic plan. Call it first to show the
   baseline finish and critical path.
 - `sra_tool(num_sims, activities_json, links_json, resources_json,
-  assignments_json, risks_json, cor_mat_json, level, time_unit)`: the
-  Monte Carlo analysis. Use `num_sims = 10000` (about 2000 when leveling a
+  assignments_json, risks_json, cor_mat_json, level, time_unit, calendar_json,
+  progress_json, risk_net_json)`: the Monte Carlo analysis. Use `num_sims = 10000` (about 2000 when leveling a
   large network).
 - `contingency_tool(phigh, pbase)` after `sra_tool` gives the schedule
   reserve, for example P80 minus P50.
@@ -39,6 +40,10 @@ description: >
   probability of meeting a finish date and a budget together, and the finish
   and cost needed for a joint confidence level (default 0.70). The schedule
   must carry cost. Omit `finish` and `cost` to test the deterministic plan.
+- `sra_intervene_tool(responses_json, response_costs_json, num_sims)` after
+  `sra_tool` compares risk responses. Use it for "what is mitigating X worth?".
+- `earned_value_tool(at, percent_complete_json, actual_cost_json)` after either
+  schedule tool measures progress and cost against that plan.
 
 ## Argument formats
 
@@ -52,8 +57,9 @@ Activities, with an optional duration distribution `dist`:
 ```
 
 Distribution types: `normal` {mean, sd}, `triangular` {a = min, b = most
-likely, c = max}, `uniform` {min, max}, `pert` {a, b, c}. Without a `dist` an
-activity's duration is fixed.
+likely, c = max}, `uniform` {min, max}, `pert` {a, b, c}, `lognormal` {meanlog, sdlog}. Without a
+`dist` an activity's duration is fixed. An activity may also have
+`start_no_earlier` and `deadline`, as numbers or, with a calendar, dates.
 
 Links (`type` defaults to FS and `lag` to 0; negative lags are leads):
 
@@ -91,6 +97,42 @@ Risks (one draw per iteration; the impact is added to every listed activity):
 `cor_mat_json` correlates the activities that have a `dist`, in the order
 they appear in `activities_json`.
 
+Calendar (needs `time_unit` of days or weeks). With `workdays` or `holidays`,
+durations are working time, so convert the user's calendar-day durations first:
+
+```json
+{"start_date":"2027-01-04","workdays":["Mon","Tue","Wed","Thu","Fri"],
+ "holidays":["2027-01-18"]}
+```
+
+Progress. List only activities that have started. Give `actual_finish` for
+completed ones and `remaining` duration for those in progress:
+
+```json
+{"status":"2027-02-26","activities":[
+ {"activity":"A","actual_start":"2027-01-04","actual_finish":"2027-02-05"},
+ {"activity":"B","actual_start":"2027-02-08","remaining":12}]}
+```
+
+Risk network, for risks that share causes and slow or raise the cost of
+resources (`nodes` as in `prob_net_tool`):
+
+```json
+{"nodes":[
+  {"id":"Boom","dist":{"type":"discrete","values":[1,0],"probs":[0.4,0.6]}},
+  {"id":"Labor","dist":{"type":"conditional","condition":"Boom",
+    "true_dist":{"type":"discrete","values":[1,0],"probs":[0.8,0.2]},
+    "false_dist":{"type":"discrete","values":[1,0],"probs":[0.15,0.85]}}}],
+ "effects":[{"node":"Labor","resources":["crew"],"effect":"productivity",
+   "magnitude":{"type":"pert","a":0.7,"b":0.85,"c":0.95}}]}
+```
+
+Responses for `sra_intervene_tool`, where 0 means prevented:
+
+```json
+{"Expedite permit":{"Permit delay":0},"Secure labor":{"Labor":0}}
+```
+
 # Interpreting results
 
 - **Deterministic finish and P(meet deterministic)**: how optimistic the plan
@@ -106,16 +148,20 @@ they appear in `activities_json`.
   activity actually moves the finish. Rank mitigation by cruciality, not by
   criticality alone: an always-critical activity with a fixed duration has
   zero cruciality.
-- **Risk finish impact**: mean finish when the risk occurs minus when it does
-  not. Rank risk responses by it.
+- **Risk `finish_effect`**: the P80 finish saved by preventing the risk. Rank risk
+  responses by it. The conditional impacts compare iterations where the risk did
+  and did not occur, so they overstate risks that share a cause.
+- **Response comparison**: changes are from the baseline, so negative is better.
+  Cost changes already include the cost of the response.
+- **`prob_deadline`**: the probability that the activity meets its deadline.
 - **Leveled results** move activities to respect capacity. Compare leveled and
   unleveled finishes to show the cost of a resource constraint. Float is not
   reported when leveled.
 
 # Caveats
 
-- Time is in abstract units from a common start (label them with
-  `time_unit`). Working calendars and date constraints are not modelled.
+- One working calendar applies to the whole project, not to single activities or
+  resources.
 - Leveling uses one priority rule (smallest late start). It is a realistic
   heuristic, not an optimum.
 

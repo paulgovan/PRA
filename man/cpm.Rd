@@ -16,7 +16,10 @@ An S3 object of class \code{"cpm"}, a list with:
 \describe{
 \item{activities}{Data frame with one row per activity: \code{id}, \code{name},
 \code{duration}, \code{ES}, \code{EF}, \code{LS}, \code{LF}, \code{total_float}, \code{free_float} and
-\code{critical}.}
+\code{critical}. When any activity has a deadline, also \code{deadline} and
+\code{deadline_margin} (deadline minus \code{EF}, negative when missed); when the
+schedule has a \code{start_date} and a \code{time_unit} of days or weeks, also
+\code{start_date} and \code{finish_date}.}
 \item{finish}{Project finish time.}
 \item{critical_path}{Ids of critical activities in start order.}
 \item{cost}{Deterministic project cost: resource cost plus fixed cost.}
@@ -46,6 +49,10 @@ constraint of each outgoing link. Total float is late start minus early
 start, and an activity is critical when its total float is zero (within a
 small numerical tolerance). Free float is the slack before an activity
 delays any successor's early dates.
+
+\strong{Progress.} For a schedule with progress from \code{\link[=schedule_update]{schedule_update()}}, completed
+activities keep their actual dates, are never critical and have \code{NA} float, and
+the remaining work is scheduled from the status date.
 
 \strong{Resource leveling.} With \code{level = TRUE} activities are scheduled by the
 serial schedule-generation scheme (Kolisch, 1996): repeatedly take the

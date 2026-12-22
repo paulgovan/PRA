@@ -178,6 +178,19 @@ cat("TCPI (to meet EAC):          ", round(tcpi_eac, 3), "\n")
 
 **Interpretation:** TCPI > 1 means the team must work more efficiently than they have been to meet the target. A TCPI above 1.2 is a widely-cited practitioner rule of thumb for "unrealistic" (not a formal PMBOK standard), a useful warning signal. If you need to be 30% more efficient for the rest of the project, it probably isn't going to happen. Using the EAC target gives a more realistic benchmark.
 
+## Earned Schedule: How Late, in Time?
+
+SPI has a blind spot. EV always reaches BAC when the work is done, so SPI drifts back to 1 at the end of *every* project, including the ones that finish six months late. **Earned schedule** fixes this by measuring along the time axis: find the point where the *plan* would have earned what you've earned so far, and compare it with today.
+
+```{r}
+es <- earned_schedule(schedule, actual_per_complete, time_period)
+es
+```
+
+We're at period `r time_period`, but we've only earned what the plan had earned by period `r round(es$es, 1)`. Carry that pace forward and a `r es$planned_duration`-period project takes about `r round(es$eac_t, 1)`.
+
+If you have a full activity schedule (@sec-schedule), `earned_value()` does all of this against the plan itself: it works out PV from the schedule, takes percent complete by activity, and tells you which activities are behind.
+
 ## Performance Trend Chart
 
 The chart below shows cumulative PV, AC, and EV over time, with reference lines for BAC and EAC.
@@ -234,6 +247,7 @@ print(p)
 - EVM combines scope, schedule, and cost into three numbers (PV, EV, AC) from which all performance metrics flow.
 - **CPI < 1** means over-budget; **SPI < 1** means behind schedule. Both below 1 signals a project in serious trouble.
 - The **Typical EAC** (BAC / CPI) is the most conservative forecast; use it when current inefficiency is expected to persist.
+- **Earned schedule** measures schedule performance in time. Unlike SPI, SPI(t) doesn't drift back to 1 on a late project.
 - **TCPI > 1.2** is a common practitioner rule of thumb for "unrealistic" (not a formal standard), flag it as a signal to revise the budget rather than chase an unachievable efficiency target.
 - The trend chart (PV, EV, AC over time) is your single most powerful communication tool for project status.
 :::

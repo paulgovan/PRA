@@ -36,6 +36,9 @@ rapid analytical estimate is enough, use the Second Moment Method instead.
 - **normal**: `mean`, `sd`
 - **triangular**: `a` (min), `b` (mode, most likely), `c` (max) — most common in practice
 - **uniform**: `min`, `max`
+- **pert**: `a` (min), `b` (most likely), `c` (max), smoother and less extreme than
+  triangular
+- **lognormal**: `meanlog`, `sdlog` of the logarithm, for long right tails
 
 `cor_mat_json` is an optional JSON 2-D array; use `"null"` (or omit) for
 independent tasks. Ignoring positive correlation underestimates total variance.

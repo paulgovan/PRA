@@ -4,7 +4,14 @@
 \alias{sra}
 \title{Schedule Risk Analysis.}
 \usage{
-sra(x, num_sims = 10000, level = FALSE, keep_samples = FALSE, grid_n = 100)
+sra(
+  x,
+  num_sims = 10000,
+  level = FALSE,
+  keep_samples = FALSE,
+  grid_n = 100,
+  importance = !level
+)
 }
 \arguments{
 \item{x}{A \code{"pra_schedule"} object from \code{\link[=project_schedule]{project_schedule()}}.}
@@ -18,6 +25,10 @@ finish, criticality and risk-occurrence matrices. Default \code{FALSE}.}
 
 \item{grid_n}{Number of time points for the cost S-curve and resource
 profiles. Default 100.}
+
+\item{importance}{Logical. Compute the effect of preventing each risk by
+rescheduling without it. Defaults to \code{TRUE} unless \code{level = TRUE}, where it
+multiplies the run time by the number of risks.}
 }
 \value{
 An S3 object of class \code{"sra"}, a list with:
@@ -33,17 +44,19 @@ deterministic finish.}
 \item{activity_stats}{Data frame of per-activity results: deterministic
 start and finish, mean and standard deviation of duration, mean and
 P10/P50/P90 start and finish, criticality index, duration sensitivity,
-cruciality and SSI.}
-\item{risk_stats}{Data frame of per-risk results: probability,
-simulated occurrence rate, finish impact, cost impact and rank by
-finish impact. Zero rows when there are no risks.}
+cruciality and SSI, and, when any activity has a deadline,
+\code{prob_deadline}, the probability of meeting it.}
+\item{risk_stats}{Data frame of per-risk results: probability, simulated
+occurrence rate, \code{finish_effect} and \code{cost_effect} (drop in P80 when the
+risk is prevented; \code{NA} when \code{importance = FALSE}),
+\code{conditional_finish_impact}, \code{conditional_cost_impact} and rank. Zero rows
+when there are no risks.}
 \item{risk_net_stats}{When the schedule has a \code{risk_net}, a data frame
 with one row per network node: \code{kind} (\code{"event"} for nodes whose draws
 are all 0 or 1, otherwise \code{"continuous"}), \code{occurrence} and \code{mean} of
-its draws, \code{finish_impact} and \code{cost_impact} (mean when the event
-occurred minus mean when it did not; events only), \code{finish_sensitivity}
-and \code{cost_sensitivity} (Spearman correlation of the node with finish and
-cost) and \code{rank} by finish impact. \code{NULL} without a risk network.}
+its draws, the same effect and conditional impact columns (events only),
+\code{finish_sensitivity} and \code{cost_sensitivity} (Spearman correlation of the
+node with finish and cost) and \code{rank}. \code{NULL} without a risk network.}
 \item{time_grid}{Time points used for the curves below.}
 \item{cost_curve}{Data frame of cumulative cost over \code{time_grid}:
 \code{mean}, \code{p10}, \code{p50}, \code{p90}.}
@@ -88,18 +101,24 @@ deviation (PMI, 2009).
 Measures based on duration spread are \code{NA} for activities whose duration
 never varies.
 
-\strong{Risk measures.} For each risk, the mean finish (and cost) in iterations
-where it occurred minus the mean in iterations where it did not; \code{NA} when
-the risk always or never occurred.
+\strong{Risk measures.} Each risk's \emph{effect} is how far the P80 finish and P80 cost
+fall when that risk is prevented and everything else is left as drawn, which is
+what a response that eliminates the risk is worth (see \code{\link[=sra_intervene]{sra_intervene()}}). Risks
+are ranked by it. The \emph{conditional impact} is the mean finish (or cost) in
+iterations where the risk occurred minus the mean where it did not; it is \code{NA}
+when the risk always or never occurred. The two differ for risks that share a
+cause: the conditional impact credits a risk with the effects of others that
+tend to occur alongside it. Effects reschedule the project once per risk, so with
+\code{level = TRUE} they are computed only when \code{importance = TRUE}, and risks are
+otherwise ranked by conditional impact.
 
 \strong{Risk networks.} When the schedule has a \code{risk_net} (see
 \code{\link[=project_schedule]{project_schedule()}}), its nodes are sampled jointly with \code{\link[=prob_net_sim]{prob_net_sim()}}
 in every iteration, so risks that share a root cause occur together, and
 their \code{risk_effects} scale the productivity and cost rates of the resources
-they name. Because node statistics compare iterations where an event did and
-did not occur, a root cause's \code{finish_impact} includes the effects of every
-risk it drives, and a risk correlated with others through a shared cause is
-credited with part of their effects too.
+they name. A root cause's effect includes every risk it drives. Only event
+nodes (0 or 1) have effects, since a severity has no natural "prevented" value;
+use \code{\link[=sra_intervene]{sra_intervene()}} to set one.
 
 \strong{Merge bias.} Where paths converge, the finish is driven by the longest of
 several uncertain paths, so the mean simulated finish usually exceeds the

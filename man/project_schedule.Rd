@@ -16,15 +16,18 @@ project_schedule(
   start_date = NULL,
   time_unit = "periods",
   risk_net = NULL,
-  risk_effects = NULL
+  risk_effects = NULL,
+  workdays = NULL,
+  holidays = NULL
 )
 }
 \arguments{
 \item{activities}{A data frame with one row per activity and columns \code{id}
 (required, unique), \code{name} (optional label, defaults to \code{id}), \code{duration}
 (non-negative baseline duration; may be \code{NA} for activities whose duration
-comes from a distribution or work assignments) and \code{fixed_cost}
-(optional non-resource cost, default 0).}
+comes from a distribution or work assignments), \code{fixed_cost}
+(optional non-resource cost, default 0), and the optional date constraints
+\code{start_no_earlier} and \code{deadline} (\code{NA} for none; see Details).}
 
 \item{links}{A data frame of precedence links with columns \code{source} and
 \code{target} (activity ids), and optional \code{type} (\code{"FS"}, \code{"SS"}, \code{"FF"} or
@@ -55,11 +58,11 @@ matching dimnames. Must be positive definite. Induced by a Gaussian
 copula, as in \code{\link[=mcs]{mcs()}}.}
 
 \item{start_date}{Optional project start \code{Date} (or a string coercible by
-\code{\link[=as.Date]{as.Date()}}) used to label plot axes. Time is otherwise measured in
-abstract \code{time_unit}s from zero; calendars are not modelled.}
+\code{\link[=as.Date]{as.Date()}}). With a \code{time_unit} of days or weeks, results are also given as
+dates, and dates are accepted wherever a time is.}
 
 \item{time_unit}{Character label for the time unit, such as \code{"days"} or
-\code{"weeks"}. Used for labels only.}
+\code{"weeks"}.}
 
 \item{risk_net}{Optional \code{\link[=prob_net]{prob_net()}} of root causes and risk events whose
 effects reach the schedule through \code{risk_effects}. Every node must have a
@@ -67,6 +70,12 @@ distribution.}
 
 \item{risk_effects}{Optional list of effects linking \code{risk_net} nodes to
 resources; see Details.}
+
+\item{workdays}{Optional working days of the week, as names (\code{"Mon"}) or
+numbers from 1 (Monday) to 7. \code{NULL} works every day. See Details.}
+
+\item{holidays}{Optional vector of \code{Date}s, or text such as \code{"2027-12-25"},
+on which no work is done.}
 }
 \value{
 An S3 object of class \code{"pra_schedule"}: a list holding the
@@ -88,7 +97,8 @@ result is the input to \code{\link[=cpm]{cpm()}} (deterministic critical path me
 \item a fixed \code{duration} in \code{activities};
 \item an entry in \code{duration_dists} (its \code{duration}, if also given, is used as
 the deterministic baseline; otherwise the baseline is the mode of a
-triangular or PERT distribution, or the mean of a normal or uniform one);
+triangular or PERT distribution, the median of a lognormal one, or the mean
+of a normal or uniform one);
 \item work assignments (\code{work} in \code{assignments}), in which case the activity is
 \emph{resource-driven}: its duration is the longest of \code{work / (units * productivity)} across its work assignments, with productivity 1 in the
 deterministic baseline. A resource-driven activity cannot also have a
@@ -142,10 +152,26 @@ resource multiply together. Productivity multipliers must be positive and
 rate multipliers non-negative. Risk-network effects act for the whole
 project and are not applied to the deterministic baseline in \code{\link[=cpm]{cpm()}}.
 
+\strong{Date constraints.} \code{start_no_earlier} holds an activity back until the given
+time, such as a delivery or permit date. \code{deadline} is the time an activity
+should be finished by. It never moves the schedule or changes the critical
+path; \code{\link[=cpm]{cpm()}} reports the margin and \code{\link[=sra]{sra()}} the probability of meeting it.
+Both columns take numbers of time units from the start or, for a dated
+schedule, dates.
+
+\strong{Working calendar.} With \code{workdays} or \code{holidays}, durations and lags are in
+working time: one \code{"days"} unit is a working day and one \code{"weeks"} unit is as
+many working days as \code{workdays} has. The calendar turns that time into dates
+and does not change durations, float or resource use. A finish date is the last
+day worked, so five days from a Monday finish on Friday. One calendar applies to
+the whole project; calendars for individual activities or resources are not
+supported.
+
 \strong{Distributions.} Distribution specifications use the same format as
 \code{\link[=mcs]{mcs()}}: a list with a \code{type} of \code{"normal"} (\code{mean}, \code{sd}), \code{"triangular"}
-(\code{a} = min, \code{b} = mode, \code{c} = max), \code{"uniform"} (\code{min}, \code{max}) or \code{"pert"}
-(\code{a}, \code{b}, \code{c}, the Beta-PERT distribution). Sampled durations are
+(\code{a} = min, \code{b} = mode, \code{c} = max), \code{"uniform"} (\code{min}, \code{max}), \code{"pert"}
+(\code{a}, \code{b}, \code{c}, the Beta-PERT distribution) or \code{"lognormal"} (\code{meanlog},
+\code{sdlog}, as in \code{\link[stats:Lognormal]{stats::rlnorm()}}). Sampled durations are
 truncated at zero. Productivity multipliers must use a bounded type
 (triangular, uniform or PERT) with a positive minimum.
 }

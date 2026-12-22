@@ -16,43 +16,79 @@ diff_mean <- function(v, o) {
 
 # Internal: per-node statistics of a sampled risk network against the
 # simulated finish and cost. Nodes whose draws are all 0 or 1 are treated as
-# events; any other node as a continuous severity.
-sra_net_stats <- function(net, finish, cost) {
+# events; any other node as a continuous severity. `effect` has the finish and
+# cost effect of removing each node, NA where not computed.
+sra_net_stats <- function(net, finish, cost, effect) {
   rows <- lapply(seq_along(net), function(k) {
     v <- net[[k]]
-    event <- all(v %in% c(0, 1))
+    event <- sra_is_event(v)
     data.frame(
       id = names(net)[k],
       kind = if (event) "event" else "continuous",
       occurrence = if (event) mean(v == 1) else NA_real_,
       mean = mean(v),
-      finish_impact = if (event) diff_mean(finish, v == 1) else NA_real_,
-      cost_impact = if (event) diff_mean(cost, v == 1) else NA_real_,
+      finish_effect = effect[k, "finish"],
+      cost_effect = effect[k, "cost"],
+      conditional_finish_impact = if (event) diff_mean(finish, v == 1) else NA_real_,
+      conditional_cost_impact = if (event) diff_mean(cost, v == 1) else NA_real_,
       finish_sensitivity = safe_spearman(v, finish),
       cost_sensitivity = safe_spearman(v, cost),
       stringsAsFactors = FALSE
     )
   })
   out <- do.call(rbind, rows)
-  out$rank <- rank(-ifelse(is.na(out$finish_impact), -Inf, out$finish_impact),
-                   ties.method = "first")
+  out$rank <- sra_risk_rank(out)
   out
 }
 
 
-# Internal: sample an iterations x activities duration matrix for a schedule,
-# together with the per-iteration risk occurrences, risk costs, risk-network
-# draws and resource multipliers.
+# Internal: does a node's draw behave as a risk event?
+sra_is_event <- function(v) all(v %in% c(0, 1))
+
+
+# Internal: rank risks by the effect of removing them on the finish, then on
+# cost. Without effects, fall back to the conditional impacts.
+sra_risk_rank <- function(tab) {
+  use_effect <- any(!is.na(tab$finish_effect))
+  f <- if (use_effect) tab$finish_effect else tab$conditional_finish_impact
+  k <- if (use_effect) tab$cost_effect else tab$conditional_cost_impact
+  low <- function(v) ifelse(is.na(v), -Inf, v)
+  r <- integer(nrow(tab))
+  r[order(-low(f), -low(k))] <- seq_len(nrow(tab))
+  r
+}
+
+
+# Internal: validate a number of iterations and return it as an integer.
+check_num_sims <- function(num_sims) {
+  if (!is.numeric(num_sims) || length(num_sims) != 1) {
+    stop("num_sims must be a single positive integer")
+  }
+  if (is.nan(num_sims)) stop("num_sims must not be NaN")
+  if (is.na(num_sims)) stop("num_sims must not be NA")
+  if (is.infinite(num_sims)) stop("num_sims must not be infinite")
+  if (num_sims < 2 || num_sims != as.integer(num_sims)) {
+    stop("num_sims must be an integer of at least 2")
+  }
+  as.integer(num_sims)
+}
+
+
+# Internal: draw every random number `num_sims` iterations of a schedule need.
+#
+# Nothing here depends on whether a risk occurs or on any network node's value,
+# so sra_realize() can evaluate the same draws under different interventions.
+# Differences between scenarios are then due to the intervention alone (common
+# random numbers), not to sampling noise.
 #
 # Random numbers are consumed in a fixed order (duration distributions,
 # baseline productivity, the risk register, then the risk network and its
 # effects), so adding a risk network leaves every earlier draw unchanged for a
 # given seed.
-sra_sample <- function(x, num_sims) {
-  a <- x$activities
-  n <- nrow(a)
+sra_draw <- function(x, num_sims) {
   m <- num_sims
-  D <- matrix(a$duration, m, n, byrow = TRUE)
+  a <- x$activities
+  D <- matrix(a$duration, m, nrow(a), byrow = TRUE)
 
   # Duration distributions, correlated through a Gaussian copula when a
   # correlation matrix is supplied (as in mcs()).
@@ -70,38 +106,66 @@ sra_sample <- function(x, num_sims) {
   }
 
   # Baseline productivity of each resource.
-  nr <- nrow(x$resources)
-  P <- matrix(1, m, nr)
+  P <- matrix(1, m, nrow(x$resources))
   for (nm in names(x$productivity_dists)) {
     r <- match(nm, x$resources$id)
     P[, r] <- pra_qdist(x$productivity_dists[[nm]], stats::runif(m))
   }
 
   # Discrete risk events: one occurrence draw and one impact draw per risk per
-  # iteration. Time impacts are added after productivity effects below.
+  # iteration.
+  risks <- lapply(x$risks, function(rk) {
+    occ <- stats::runif(m) < rk$prob
+    list(
+      occ = occ,
+      impact = if (!is.null(rk$impact)) pra_qdist(rk$impact, stats::runif(m)),
+      cost = if (!is.null(rk$cost_impact)) pra_qdist(rk$cost_impact, stats::runif(m))
+    )
+  })
+
+  net <- if (!is.null(x$risk_net)) prob_net_noise(x$risk_net, m)
+  magnitude <- lapply(if (is.null(net)) list() else x$risk_effects, function(e) {
+    if (!identical(e$magnitude, "node")) pra_qdist(e$magnitude, stats::runif(m))
+  })
+  list(m = m, D = D, P = P, risks = risks, net = net, magnitude = magnitude)
+}
+
+
+# Internal: turn the draws from sra_draw() into an iterations x activities
+# duration matrix, together with the per-iteration risk occurrences, risk costs,
+# risk-network values and resource multipliers. `do` is an intervention from
+# sra_check_do(): risks and network nodes forced to a value.
+sra_realize <- function(draws, x, do = NULL) {
+  a <- x$activities
+  n <- nrow(a)
+  m <- draws$m
+  D <- draws$D
+  P <- draws$P
+  nr <- nrow(x$resources)
+
+  # Time impacts are added after productivity effects below.
   K <- length(x$risks)
   occ <- matrix(FALSE, m, K)
   rcost <- matrix(0, m, K)
   added <- matrix(0, m, n)
   for (k in seq_len(K)) {
-    rk <- x$risks[[k]]
-    occ[, k] <- stats::runif(m) < rk$prob
+    rk <- draws$risks[[k]]
+    forced <- do$risks[[x$risks[[k]]$id]]
+    occ[, k] <- if (is.null(forced)) rk$occ else rep(forced == 1, m)
     if (!is.null(rk$impact)) {
-      imp <- occ[, k] * pra_qdist(rk$impact, stats::runif(m))
-      for (j in rk$act_idx) added[, j] <- added[, j] + imp
+      imp <- occ[, k] * rk$impact
+      for (j in x$risks[[k]]$act_idx) added[, j] <- added[, j] + imp
     }
-    if (!is.null(rk$cost_impact)) {
-      rcost[, k] <- occ[, k] * pra_qdist(rk$cost_impact, stats::runif(m))
-    }
+    if (!is.null(rk$cost)) rcost[, k] <- occ[, k] * rk$cost
   }
 
-  # Risk network: sample the nodes jointly, then turn each effect into a
+  # Risk network: resolve the nodes jointly, then turn each effect into a
   # per-iteration multiplier on its resources' productivity (Q) or rate (Rm).
   Q <- matrix(1, m, nr)
   Rm <- matrix(1, m, nr)
   net <- NULL
   if (!is.null(x$risk_net)) {
-    net <- prob_net_sim(x$risk_net, num_samples = m)
+    net <- as.data.frame(prob_net_eval(x$risk_net, draws$net, do$nodes))
     names(net) <- as.character(x$risk_net$nodes$id)
     for (k in seq_along(x$risk_effects)) {
       e <- x$risk_effects[[k]]
@@ -124,8 +188,7 @@ sra_sample <- function(x, num_sims) {
           ))
         }
       } else {
-        draw <- pra_qdist(e$magnitude, stats::runif(m))
-        mult <- ifelse(!is.na(v) & v != 0, draw, 1)
+        mult <- ifelse(!is.na(v) & v != 0, draws$magnitude[[k]], 1)
       }
       for (r in e$res_idx) {
         if (e$effect == "productivity") {
@@ -157,9 +220,60 @@ sra_sample <- function(x, num_sims) {
     }
   }
 
-  D <- D + added
-  D[D < 0] <- 0
-  list(D = D, occ = occ, rcost = rcost, net = net, Q = Q, Rm = Rm)
+  eff <- sched_progress_durations(D, x, added)
+  list(D = eff$D, past = eff$past, occ = occ, rcost = rcost, net = net, Q = Q, Rm = Rm)
+}
+
+
+# Internal: iterations x activities cost matrix. Each activity costs its
+# duration times its resources' rates, scaled by that iteration's rate
+# multipliers, plus its fixed cost and its share of any risk cost. Work already
+# done is priced at planned rates, and a risk's cost falls on the activities it
+# can still affect.
+sra_activity_cost <- function(smp, x) {
+  m <- nrow(smp$D)
+  a <- x$activities
+  rate_it <- smp$Rm * matrix(x$resources$rate, m, nrow(x$resources), byrow = TRUE)
+  A <- smp$D * (rate_it %*% t(x$units)) +
+    matrix(a$fixed_cost, m, nrow(a), byrow = TRUE)
+  if (!is.null(smp$past)) {
+    planned <- matrix(x$resources$rate, m, nrow(x$resources), byrow = TRUE)
+    A <- A + smp$past * ((planned - rate_it) %*% t(x$units))
+  }
+  for (k in seq_along(x$risks)) {
+    idx <- x$risks[[k]]$act_idx
+    idx <- idx[!x$engine$complete[idx]]
+    if (length(idx) == 0) next
+    share <- smp$rcost[, k] / length(idx)
+    for (j in idx) A[, j] <- A[, j] + share
+  }
+  A
+}
+
+
+# Internal: project finish and cost of the same draws under intervention `do`.
+# Skips the passes that only criticality needs.
+sra_totals <- function(draws, x, level, do = NULL) {
+  smp <- sra_realize(draws, x, do)
+  run <- if (level) sched_run(smp$D, x, level = TRUE) else sched_forward(smp$D, x)
+  list(finish = run$finish, cost = rowSums(sra_activity_cost(smp, x)))
+}
+
+
+# Internal: drop in P80 finish and P80 cost when each of `ids` is prevented,
+# as a matrix with one row per id. `slot` says whether the ids are register
+# `risks` or network `nodes`; `skip` marks ids that cannot be prevented.
+sra_effects <- function(draws, x, level, ids, slot, finish, cost,
+                        skip = rep(FALSE, length(ids))) {
+  out <- matrix(NA_real_, length(ids), 2, dimnames = list(NULL, c("finish", "cost")))
+  p80 <- function(v) stats::quantile(v, 0.80, names = FALSE)
+  for (k in which(!skip)) {
+    do <- list()
+    do[[slot]] <- stats::setNames(list(0), ids[k])
+    alt <- sra_totals(draws, x, level, do)
+    out[k, ] <- c(p80(finish) - p80(alt$finish), p80(cost) - p80(alt$cost))
+  }
+  out
 }
 
 
@@ -190,18 +304,24 @@ sra_sample <- function(x, num_sims) {
 #' Measures based on duration spread are `NA` for activities whose duration
 #' never varies.
 #'
-#' **Risk measures.** For each risk, the mean finish (and cost) in iterations
-#' where it occurred minus the mean in iterations where it did not; `NA` when
-#' the risk always or never occurred.
+#' **Risk measures.** Each risk's *effect* is how far the P80 finish and P80 cost
+#' fall when that risk is prevented and everything else is left as drawn, which is
+#' what a response that eliminates the risk is worth (see [sra_intervene()]). Risks
+#' are ranked by it. The *conditional impact* is the mean finish (or cost) in
+#' iterations where the risk occurred minus the mean where it did not; it is `NA`
+#' when the risk always or never occurred. The two differ for risks that share a
+#' cause: the conditional impact credits a risk with the effects of others that
+#' tend to occur alongside it. Effects reschedule the project once per risk, so with
+#' `level = TRUE` they are computed only when `importance = TRUE`, and risks are
+#' otherwise ranked by conditional impact.
 #'
 #' **Risk networks.** When the schedule has a `risk_net` (see
 #' [project_schedule()]), its nodes are sampled jointly with [prob_net_sim()]
 #' in every iteration, so risks that share a root cause occur together, and
 #' their `risk_effects` scale the productivity and cost rates of the resources
-#' they name. Because node statistics compare iterations where an event did and
-#' did not occur, a root cause's `finish_impact` includes the effects of every
-#' risk it drives, and a risk correlated with others through a shared cause is
-#' credited with part of their effects too.
+#' they name. A root cause's effect includes every risk it drives. Only event
+#' nodes (0 or 1) have effects, since a severity has no natural "prevented" value;
+#' use [sra_intervene()] to set one.
 #'
 #' **Merge bias.** Where paths converge, the finish is driven by the longest of
 #' several uncertain paths, so the mean simulated finish usually exceeds the
@@ -232,6 +352,9 @@ sra_sample <- function(x, num_sims) {
 #'   finish, criticality and risk-occurrence matrices. Default `FALSE`.
 #' @param grid_n Number of time points for the cost S-curve and resource
 #'   profiles. Default 100.
+#' @param importance Logical. Compute the effect of preventing each risk by
+#'   rescheduling without it. Defaults to `TRUE` unless `level = TRUE`, where it
+#'   multiplies the run time by the number of risks.
 #' @return An S3 object of class `"sra"`, a list with:
 #' \describe{
 #'   \item{total_distribution}{Simulated project finish, one per iteration.}
@@ -245,17 +368,19 @@ sra_sample <- function(x, num_sims) {
 #'   \item{activity_stats}{Data frame of per-activity results: deterministic
 #'     start and finish, mean and standard deviation of duration, mean and
 #'     P10/P50/P90 start and finish, criticality index, duration sensitivity,
-#'     cruciality and SSI.}
-#'   \item{risk_stats}{Data frame of per-risk results: probability,
-#'     simulated occurrence rate, finish impact, cost impact and rank by
-#'     finish impact. Zero rows when there are no risks.}
+#'     cruciality and SSI, and, when any activity has a deadline,
+#'     `prob_deadline`, the probability of meeting it.}
+#'   \item{risk_stats}{Data frame of per-risk results: probability, simulated
+#'     occurrence rate, `finish_effect` and `cost_effect` (drop in P80 when the
+#'     risk is prevented; `NA` when `importance = FALSE`),
+#'     `conditional_finish_impact`, `conditional_cost_impact` and rank. Zero rows
+#'     when there are no risks.}
 #'   \item{risk_net_stats}{When the schedule has a `risk_net`, a data frame
 #'     with one row per network node: `kind` (`"event"` for nodes whose draws
 #'     are all 0 or 1, otherwise `"continuous"`), `occurrence` and `mean` of
-#'     its draws, `finish_impact` and `cost_impact` (mean when the event
-#'     occurred minus mean when it did not; events only), `finish_sensitivity`
-#'     and `cost_sensitivity` (Spearman correlation of the node with finish and
-#'     cost) and `rank` by finish impact. `NULL` without a risk network.}
+#'     its draws, the same effect and conditional impact columns (events only),
+#'     `finish_sensitivity` and `cost_sensitivity` (Spearman correlation of the
+#'     node with finish and cost) and `rank`. `NULL` without a risk network.}
 #'   \item{time_grid}{Time points used for the curves below.}
 #'   \item{cost_curve}{Data frame of cumulative cost over `time_grid`:
 #'     `mean`, `p10`, `p50`, `p90`.}
@@ -344,24 +469,16 @@ sra_sample <- function(x, num_sims) {
 #' res_net$risk_net_stats
 #' @export
 sra <- function(x, num_sims = 10000, level = FALSE, keep_samples = FALSE,
-                grid_n = 100) {
+                grid_n = 100, importance = !level) {
   check_schedule(x)
-  if (!is.numeric(num_sims) || length(num_sims) != 1) {
-    stop("num_sims must be a single positive integer")
-  }
-  if (is.nan(num_sims)) stop("num_sims must not be NaN")
-  if (is.na(num_sims)) stop("num_sims must not be NA")
-  if (is.infinite(num_sims)) stop("num_sims must not be infinite")
-  if (num_sims < 2 || num_sims != as.integer(num_sims)) {
-    stop("num_sims must be an integer of at least 2")
-  }
+  num_sims <- check_num_sims(num_sims)
   check_flag(level, "level")
+  check_flag(importance, "importance")
   check_flag(keep_samples, "keep_samples")
   if (!is.numeric(grid_n) || length(grid_n) != 1 || is.na(grid_n) ||
       is.infinite(grid_n) || grid_n < 2 || grid_n != as.integer(grid_n)) {
     stop("grid_n must be a single integer of at least 2")
   }
-  num_sims <- as.integer(num_sims)
 
   a <- x$activities
   n <- nrow(a)
@@ -372,23 +489,14 @@ sra <- function(x, num_sims = 10000, level = FALSE, keep_samples = FALSE,
     )
   }
 
-  smp <- sra_sample(x, num_sims)
+  draws <- sra_draw(x, num_sims)
+  smp <- sra_realize(draws, x)
   D <- smp$D
   run <- sched_run(D, x, level = level)
   finish <- run$finish
   crit <- run$critical
 
-  # ---- Cost ----
-  # Per-iteration cost rate of each activity: assigned units times each
-  # resource's rate, scaled by that iteration's rate multipliers.
-  rate_it <- smp$Rm * matrix(x$resources$rate, num_sims, nrow(x$resources), byrow = TRUE)
-  A <- D * (rate_it %*% t(x$units)) +
-    matrix(a$fixed_cost, num_sims, n, byrow = TRUE)
-  for (k in seq_along(x$risks)) {
-    idx <- x$risks[[k]]$act_idx
-    share <- smp$rcost[, k] / length(idx)
-    for (j in idx) A[, j] <- A[, j] + share
-  }
+  A <- sra_activity_cost(smp, x)
   cost <- rowSums(A)
 
   # ---- Activity measures ----
@@ -415,25 +523,36 @@ sra <- function(x, num_sims = 10000, level = FALSE, keep_samples = FALSE,
     stringsAsFactors = FALSE
   )
   activity_stats$ssi[sd_d == 0] <- NA_real_
+  if (any(!is.na(a$deadline))) {
+    activity_stats$prob_deadline <- vapply(seq_len(n), function(j) {
+      mean(run$EF[, j] <= a$deadline[j] + sched_tol(a$deadline[j]))
+    }, numeric(1))
+  }
 
   # ---- Risk measures ----
-  K <- length(x$risks)
+  risk_ids <- vapply(x$risks, `[[`, character(1), "id")
   risk_stats <- data.frame(
-    id = character(0), prob = numeric(0), occurrence = numeric(0),
-    finish_impact = numeric(0), cost_impact = numeric(0), rank = integer(0),
+    id = risk_ids,
+    prob = vapply(x$risks, `[[`, numeric(1), "prob"),
+    occurrence = colMeans(smp$occ),
+    finish_effect = rep(NA_real_, length(risk_ids)),
+    cost_effect = rep(NA_real_, length(risk_ids)),
+    conditional_finish_impact = apply(smp$occ, 2, diff_mean, v = finish),
+    conditional_cost_impact = apply(smp$occ, 2, diff_mean, v = cost),
     stringsAsFactors = FALSE
   )
-  if (K > 0) {
-    fi <- vapply(seq_len(K), function(k) diff_mean(finish, smp$occ[, k]), numeric(1))
-    risk_stats <- data.frame(
-      id = vapply(x$risks, `[[`, character(1), "id"),
-      prob = vapply(x$risks, `[[`, numeric(1), "prob"),
-      occurrence = colMeans(smp$occ),
-      finish_impact = fi,
-      cost_impact = vapply(seq_len(K), function(k) diff_mean(cost, smp$occ[, k]), numeric(1)),
-      rank = rank(-ifelse(is.na(fi), -Inf, fi), ties.method = "first"),
-      stringsAsFactors = FALSE
-    )
+  if (importance && length(risk_ids) > 0) {
+    risk_stats[c("finish_effect", "cost_effect")] <-
+      sra_effects(draws, x, level, risk_ids, "risks", finish, cost)
+  }
+  risk_stats$rank <- sra_risk_rank(risk_stats)
+
+  risk_net_stats <- if (!is.null(smp$net)) {
+    event <- vapply(smp$net, sra_is_event, logical(1))
+    sra_net_stats(smp$net, finish, cost, effect = sra_effects(
+      draws, x, level, names(smp$net), "nodes", finish, cost,
+      skip = !(importance & event)
+    ))
   }
 
   # ---- Time-phased curves ----
@@ -445,8 +564,6 @@ sra <- function(x, num_sims = 10000, level = FALSE, keep_samples = FALSE,
     attr(band, "capacity") <- x$resources$capacity[r]
     resource_profile[[x$resources$id[r]]] <- band
   }
-
-  risk_net_stats <- if (!is.null(smp$net)) sra_net_stats(smp$net, finish, cost)
 
   probs <- c(0.10, 0.50, 0.80, 0.90)
   result <- list(
@@ -499,11 +616,16 @@ print.sra <- function(x, ...) {
   cat("Schedule Risk Analysis", if (x$leveled) "(resource-leveled)", "\n")
   cat("Iterations:", format(x$num_sims, big.mark = ",", scientific = FALSE), "\n")
   cat("Deterministic finish:", format(signif(x$deterministic$finish, 4), scientific = FALSE), tu,
+      sched_date_note(x$deterministic$finish, x$project),
       sprintf("(P%.0f)", 100 * x$prob_deterministic), "\n")
   cat("Mean finish:", format(signif(x$total_mean, 4), scientific = FALSE), tu,
       "  SD:", format(signif(x$total_sd, 4), scientific = FALSE), "\n")
   cat("Finish percentiles:\n")
   print(signif(x$percentiles, 4))
+  if (sched_is_dated(x$project)) {
+    d <- sched_date_label(x$percentiles, x$project)
+    cat("Finish by date: P50 ", d[2], ", P80 ", d[3], ", P90 ", d[4], "\n", sep = "")
+  }
   if (any(x$cost_distribution != 0)) {
     cat("Cost percentiles:\n")
     print(signif(x$cost_percentiles, 4))
@@ -568,7 +690,8 @@ summary.sra <- function(object, ...) {
         sched_tol(object$deterministic$cost)
     ),
     activities = act[ord, c("id", "mean_duration", "mean_finish", "finish_p90",
-                            "criticality", "sensitivity", "cruciality", "ssi")],
+                            "criticality", "sensitivity", "cruciality", "ssi",
+                            if ("prob_deadline" %in% names(act)) "prob_deadline")],
     risks = object$risk_stats[order(object$risk_stats$rank), ],
     risk_net = if (!is.null(object$risk_net_stats)) {
       object$risk_net_stats[order(object$risk_net_stats$rank), ]
@@ -602,7 +725,8 @@ print.summary.sra <- function(x, ...) {
   cat("Finish (", tu, ")\n", sep = "")
   cat("  Deterministic:", format(signif(x$deterministic_finish, 4), scientific = FALSE),
       sprintf(" (probability of meeting it: %.1f%%)", 100 * x$prob_deterministic), "\n")
-  cat("  Mean:", format(signif(x$finish$mean, 4), scientific = FALSE), "  SD:", format(signif(x$finish$sd, 4), scientific = FALSE),
+  cat("  Mean:", format(signif(x$finish$mean, 4), scientific = FALSE), "  SD:",
+      format(signif(x$finish$sd, 4), scientific = FALSE),
       "  CV:", format(round(x$finish$cv, 4)), "\n")
   print(signif(x$finish$percentiles, 4))
   if (x$cost$mean != 0 || x$deterministic_cost != 0) {
@@ -621,14 +745,14 @@ print.summary.sra <- function(x, ...) {
   act[num] <- lapply(act[num], round, 3)
   print(act, row.names = FALSE)
   if (nrow(x$risks) > 0) {
-    cat("\nRisk events (by finish impact)\n")
+    cat("\nRisk events (by finish effect or impact)\n")
     rk <- x$risks
     num <- vapply(rk, is.numeric, logical(1))
     rk[num] <- lapply(rk[num], signif, 4)
     print(rk, row.names = FALSE)
   }
   if (!is.null(x$risk_net)) {
-    cat("\nRisk network nodes (by finish impact)\n")
+    cat("\nRisk network nodes (by finish effect or impact)\n")
     rn <- x$risk_net
     num <- vapply(rn, is.numeric, logical(1))
     rn[num] <- lapply(rn[num], signif, 4)

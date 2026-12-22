@@ -39,33 +39,6 @@ jcl_frontier <- function(finish, cost, p, n_points = 100) {
 }
 
 
-# Internal: a Date finish target as elapsed time units from the project start,
-# matching how the plots place dates on the time axis.
-jcl_date_to_time <- function(date, project) {
-  if (length(date) != 1 || is.na(date)) {
-    stop("finish must be one non-missing Date when given as a Date")
-  }
-  days <- sched_unit_days(project)
-  if (is.null(project$start_date) || is.null(days)) {
-    stop(paste(
-      "finish can only be a Date when the schedule has a start_date and a",
-      "time_unit of days or weeks; give it as a number of time units instead"
-    ))
-  }
-  as.numeric(date - project$start_date) / days
-}
-
-
-# Internal: ", by <date>" for an elapsed time, or "" for an undated schedule. The
-# date is rounded up, so passing it back as a target never misses the time.
-jcl_date_label <- function(t, project) {
-  days <- sched_unit_days(project)
-  if (is.null(project$start_date) || is.null(days)) return(rep("", length(t)))
-  d <- ceiling(t * days - sched_tol(max(t * days)))
-  format(project$start_date + d, "%d %b %Y")
-}
-
-
 # Internal: a finish or cost target, defaulting to the deterministic plan.
 jcl_target <- function(v, default, label) {
   if (is.null(v)) return(default)
@@ -187,7 +160,7 @@ joint_confidence <- function(x, finish = NULL, cost = NULL, confidence = 0.70) {
       "resource rates, fixed costs or risk cost impacts"
     ))
   }
-  if (inherits(finish, "Date")) finish <- jcl_date_to_time(finish, x$project)
+  if (inherits(finish, "Date")) finish <- sched_date_to_time(finish, x$project, "finish")
   finish <- jcl_target(finish, x$deterministic$finish, "finish")
   cost <- jcl_target(cost, x$deterministic$cost, "cost")
   confidence <- jcl_target(confidence, 0.70, "confidence")
@@ -230,7 +203,7 @@ joint_confidence <- function(x, finish = NULL, cost = NULL, confidence = 0.70) {
 # Internal: a finish as "63.72 weeks (05 Apr 2028)", without the date when the
 # schedule is undated.
 jcl_time <- function(t, x) {
-  d <- jcl_date_label(t, x$project)
+  d <- sched_date_label(t, x$project)
   paste0(format(signif(t, 4), scientific = FALSE), " ", x$time_unit, if (nzchar(d)) paste0(" (", d, ")"))
 }
 
@@ -343,7 +316,7 @@ print.summary.joint_confidence <- function(x, ...) {
     cost = format(signif(x$pairs$cost, 6), big.mark = ",", trim = TRUE, scientific = FALSE),
     percentile = sprintf("P%.0f", 100 * x$pairs$percentile)
   )
-  dates <- jcl_date_label(x$pairs$finish, x$project)
+  dates <- sched_date_label(x$pairs$finish, x$project)
   if (all(nzchar(dates))) {
     tab <- cbind(tab[1:2], date = dates, tab[3:4])
   }

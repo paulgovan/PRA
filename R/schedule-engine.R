@@ -64,16 +64,18 @@ sched_link_es <- function(type, lag, es_i, ef_i, d_j) {
 
 
 # Internal: forward pass. `D` is an iterations x activities duration matrix.
-# Every activity starts no earlier than time 0.
+# Every activity starts no earlier than its floor: time 0, its constraint date
+# or the status time. An activity that has started keeps its actual start.
 sched_forward <- function(D, x) {
   m <- nrow(D)
   n <- ncol(D)
   ES <- matrix(0, m, n)
   EF <- matrix(0, m, n)
   lk <- x$links
+  e <- x$engine
   for (j in x$order) {
-    es <- numeric(m)
-    for (l in x$pred[[j]]) {
+    es <- rep(if (e$started[j]) e$actual_start[j] else e$floor[j], m)
+    for (l in e$pred[[j]]) {
       i <- lk$from_idx[l]
       es <- pmax(es, sched_link_es(lk$type[l], lk$lag[l], ES[, i], EF[, i], D[, j]))
     }
@@ -105,7 +107,7 @@ sched_backward <- function(D, x, finish) {
   lk <- x$links
   for (i in rev(x$order)) {
     lf <- finish
-    for (l in x$succ[[i]]) {
+    for (l in x$engine$succ[[i]]) {
       j <- lk$to_idx[l]
       lag <- lk$lag[l]
       cand <- switch(lk$type[l],
@@ -132,7 +134,7 @@ sched_free_float <- function(D, ES, EF, x, finish) {
   lk <- x$links
   for (i in seq_len(n)) {
     ff <- finish - EF[, i]
-    for (l in x$succ[[i]]) {
+    for (l in x$engine$succ[[i]]) {
       j <- lk$to_idx[l]
       lag <- lk$lag[l]
       slack <- switch(lk$type[l],
@@ -145,7 +147,42 @@ sched_free_float <- function(D, ES, EF, x, finish) {
     }
     FF[, i] <- pmax(ff, 0)
   }
+  FF[, x$engine$complete] <- NA
   FF
+}
+
+
+# Internal: the parts of the leveling problem that do not change between
+# iterations, laid out as plain vectors so that the per-iteration loops do no
+# data frame or matrix lookups.
+sched_level_prep <- function(x) {
+  n <- nrow(x$activities)
+  cr <- which(!is.na(x$resources$capacity))
+  U <- x$units[, cr, drop = FALSE]
+  lk <- x$links
+  uses <- U > 0
+  e <- x$engine
+  from <- lapply(e$pred, function(l) lk$from_idx[l])
+  list(
+    n = n,
+    cap = x$resources$capacity[cr],
+    need = lapply(seq_len(n), function(j) which(uses[j, ])),
+    units = lapply(seq_len(n), function(j) as.numeric(U[j, uses[j, ]])),
+    pred_from = from,
+    pred_type = lapply(e$pred, function(l) lk$type[l]),
+    pred_lag = lapply(e$pred, function(l) lk$lag[l]),
+    succ_act = lapply(seq_len(n), function(i) which(vapply(from, function(f) i %in% f, logical(1)))),
+    num_pred = vapply(from, function(f) length(unique(f)), integer(1)),
+    started = e$started,
+    complete = e$complete,
+    actual_start = e$actual_start,
+    floor = e$floor,
+    # Activities that compete with each activity for a limited resource.
+    share = lapply(seq_len(n), function(j) {
+      setdiff(which(rowSums(uses[, uses[j, ], drop = FALSE]) > 0), j)
+    }),
+    total_lag = sum(abs(lk$lag))
+  )
 }
 
 
@@ -154,67 +191,84 @@ sched_free_float <- function(D, ES, EF, x, finish) {
 # whose predecessors are all scheduled, lowest priority value first (ties by
 # early start, then activity order), and each is placed at the earliest time
 # that satisfies its links and keeps every capacity-limited resource within
-# capacity over the whole of its duration. Time is continuous: the candidate
-# start times are the precedence-feasible time and every later finish of an
-# activity already scheduled, which is where resource usage can drop.
+# capacity over the whole of its duration. Time is continuous.
 #
-# Returns early start/finish vectors plus, for each activity, its
-# precedence-feasible start `t0`, used by the driving-path trace.
-sched_level_one <- function(d, x, prio, es0) {
-  n <- length(d)
-  U <- x$units
-  cap <- x$resources$capacity
-  cr <- which(!is.na(cap))
-  lk <- x$links
-  es <- rep(NA_real_, n)
-  ef <- rep(NA_real_, n)
-  t0v <- rep(NA_real_, n)
-  scheduled <- logical(n)
-  tol <- sched_tol(sum(d) + sum(abs(lk$lag)))
+# Usage is held as a step function: `used[[r]][k]` units of resource `r` are
+# taken from time `from[k]` until `from[k + 1]`, the last step lasting forever.
+# When an activity does not fit, the earliest start worth trying next is the end
+# of a step that blocks it. Activities already under way are booked first, at
+# their actual start, whether or not they fit.
+#
+# `prep` comes from sched_level_prep(). Returns early start and finish vectors
+# plus, for each activity, its precedence-feasible start `t0`, used by the
+# driving-path trace.
+sched_level_one <- function(d, prep, prio, es0) {
+  n <- prep$n
+  es <- ef <- t0v <- rep(NA_real_, n)
+  tol <- sched_tol(sum(d) + prep$total_lag + max(prep$floor))
+  # Position of each activity in the order it would be taken if every activity
+  # were eligible; the next one is then the eligible activity ranked lowest.
+  taken <- order(!prep$started, prio, es0, seq_len(n))
+  waiting <- prep$num_pred
+  open <- rep(TRUE, n)
+  from <- 0
+  used <- rep(list(0), length(prep$cap))
 
   for (step in seq_len(n)) {
-    elig <- which(!scheduled & vapply(x$pred_act, function(p) all(scheduled[p]), logical(1)))
-    j <- elig[order(prio[elig], es0[elig], elig)][1]
+    at <- which(open & waiting[taken] == 0)[1]
+    open[at] <- FALSE
+    j <- taken[at]
+    dj <- d[j]
 
-    t0 <- 0
-    for (l in x$pred[[j]]) {
-      i <- lk$from_idx[l]
-      t0 <- max(t0, sched_link_es(lk$type[l], lk$lag[l], es[i], ef[i], d[j]))
+    t0 <- if (prep$started[j]) prep$actual_start[j] else prep$floor[j]
+    pf <- prep$pred_from[[j]]
+    for (l in seq_along(pf)) {
+      i <- pf[l]
+      t0 <- max(t0, sched_link_es(prep$pred_type[[j]][l], prep$pred_lag[[j]][l],
+                                  es[i], ef[i], dj))
     }
 
     t <- t0
-    need <- cr[U[j, cr] > 0]
-    if (length(need) > 0 && d[j] > tol) {
-      cands <- sort(unique(c(t0, ef[scheduled & ef > t0])))
-      for (t in cands) {
-        if (sched_fits(t, d[j], j, need, es, ef, scheduled, U, cap, tol)) break
+    need <- prep$need[[j]]
+    if (length(need) > 0 && dj > tol) {
+      units <- prep$units[[j]]
+      blocked <- used[[need[1]]] + units[1] > prep$cap[need[1]] + tol
+      for (k in seq_along(need)[-1]) {
+        blocked <- blocked | used[[need[k]]] + units[k] > prep$cap[need[k]] + tol
+      }
+      # The last step carries no usage, so it never blocks and has no end. Steps
+      # shorter than the tolerance are rounding artifacts of adjoining work.
+      b <- which(blocked)
+      to <- from[b + 1L]
+      real <- to - from[b] > tol
+      b_from <- from[b][real]
+      b_to <- to[real]
+      if (prep$started[j]) b_from <- numeric(0)
+      for (k in seq_along(b_from)) {
+        if (b_from[k] >= t + dj - tol) break
+        if (b_to[k] > t + tol) t <- b_to[k]
+      }
+
+      # Book the activity, splitting the steps it starts and ends in.
+      for (cut in c(t, t + dj)) {
+        k <- findInterval(cut, from)
+        if (from[k] != cut) {
+          from <- append(from, cut, k)
+          used <- lapply(used, function(u) append(u, u[k], k))
+        }
+      }
+      inside <- which(from >= t & from < t + dj)
+      for (k in seq_along(need)) {
+        used[[need[k]]][inside] <- used[[need[k]]][inside] + units[k]
       }
     }
     es[j] <- t
-    ef[j] <- t + d[j]
+    ef[j] <- t + dj
     t0v[j] <- t0
-    scheduled[j] <- TRUE
+    nxt <- prep$succ_act[[j]]
+    waiting[nxt] <- waiting[nxt] - 1
   }
   list(es = es, ef = ef, t0 = t0v)
-}
-
-
-# Internal: does activity `j` fit at start `t` without exceeding the capacity of
-# any resource in `need`? Usage is piecewise constant, so it is enough to check
-# it at `t` and at every start of a scheduled activity inside [t, t + dj).
-sched_fits <- function(t, dj, j, need, es, ef, scheduled, U, cap, tol) {
-  s <- which(scheduled & es < t + dj - tol & ef > t + tol)
-  if (length(s) == 0) return(TRUE)
-  pts <- c(t, es[s][es[s] > t])
-  for (r in need) {
-    users <- s[U[s, r] > 0]
-    if (length(users) == 0) next
-    for (p in pts) {
-      active <- users[es[users] <= p + tol & ef[users] > p + tol]
-      if (sum(U[active, r]) + U[j, r] > cap[r] + tol) return(FALSE)
-    }
-  }
-  TRUE
 }
 
 
@@ -224,37 +278,34 @@ sched_fits <- function(t, dj, j, need, es, ef, scheduled, U, cap, tol) {
 # held past its precedence-feasible start) a capacity-sharing activity whose
 # finish released the resource at that moment. Float is not meaningful once
 # resources move dates, so this trace replaces the zero-float test.
-sched_driving <- function(d, es, ef, t0, x) {
-  n <- length(d)
-  lk <- x$links
-  U <- x$units
-  cr <- which(!is.na(x$resources$capacity))
+sched_driving <- function(d, es, ef, t0, prep) {
   finish <- max(ef)
   tol <- sched_tol(finish)
-  crit <- logical(n)
-  queue <- which(ef >= finish - tol)
-  crit[queue] <- TRUE
+  crit <- ef >= finish - tol
+  queue <- which(crit)
   while (length(queue) > 0) {
     j <- queue[1]
     queue <- queue[-1]
     drivers <- integer(0)
     if (es[j] <= t0[j] + tol) {
-      for (l in x$pred[[j]]) {
-        i <- lk$from_idx[l]
-        cand <- sched_link_es(lk$type[l], lk$lag[l], es[i], ef[i], d[j])
+      pf <- prep$pred_from[[j]]
+      for (l in seq_along(pf)) {
+        i <- pf[l]
+        # A start already made cannot be what is holding the project up.
+        if (prep$started[i] && prep$pred_type[[j]][l] %in% c("SS", "SF")) next
+        cand <- sched_link_es(prep$pred_type[[j]][l], prep$pred_lag[[j]][l],
+                              es[i], ef[i], d[j])
         if (cand >= es[j] - tol) drivers <- c(drivers, i)
       }
-    } else if (length(cr) > 0) {
-      share <- which(rowSums(U[, cr, drop = FALSE] > 0 &
-        matrix(U[j, cr] > 0, n, length(cr), byrow = TRUE)) > 0)
-      share <- setdiff(share, j)
+    } else {
+      share <- prep$share[[j]]
       drivers <- share[abs(ef[share] - es[j]) <= tol]
     }
-    new <- drivers[!crit[drivers]]
+    new <- unique(drivers[!crit[drivers]])
     crit[new] <- TRUE
     queue <- c(queue, new)
   }
-  crit
+  crit & !prep$complete
 }
 
 
@@ -269,11 +320,15 @@ sched_run <- function(D, x, level = FALSE) {
   fw <- sched_forward(D, x)
   bw <- sched_backward(D, x, fw$finish)
   if (!level) {
+    # Completed activities have no float and cannot be critical.
+    done <- x$engine$complete
+    bw$LS[, done] <- NA
+    bw$LF[, done] <- NA
     TF <- bw$LS - fw$ES
     tol <- sched_tol(max(fw$finish, 0))
     return(list(
       ES = fw$ES, EF = fw$EF, LS = bw$LS, LF = bw$LF, TF = TF,
-      finish = fw$finish, critical = TF <= tol
+      finish = fw$finish, critical = !is.na(TF) & TF <= tol
     ))
   }
   m <- nrow(D)
@@ -281,11 +336,12 @@ sched_run <- function(D, x, level = FALSE) {
   ES <- matrix(0, m, n)
   EF <- matrix(0, m, n)
   crit <- matrix(FALSE, m, n)
+  prep <- sched_level_prep(x)
   for (k in seq_len(m)) {
-    lv <- sched_level_one(D[k, ], x, prio = bw$LS[k, ], es0 = fw$ES[k, ])
+    lv <- sched_level_one(D[k, ], prep, prio = bw$LS[k, ], es0 = fw$ES[k, ])
     ES[k, ] <- lv$es
     EF[k, ] <- lv$ef
-    crit[k, ] <- sched_driving(D[k, ], lv$es, lv$ef, lv$t0, x)
+    crit[k, ] <- sched_driving(D[k, ], lv$es, lv$ef, lv$t0, prep)
   }
   list(
     ES = ES, EF = EF, LS = NULL, LF = NULL, TF = NULL,
