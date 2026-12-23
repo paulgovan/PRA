@@ -1511,7 +1511,7 @@
     "href": "appendix-ref.html#distribution-formats",
     "title": "Appendix C — Quick Reference",
     "section": "C.12 Distribution Formats",
-    "text": "C.12 Distribution Formats\nDistributions are lists with a type. These work in mcs(), sensitivity(), the duration_dists of project_schedule(), and the nodes of prob_net():\nlist(type = \"normal\",     mean = 10, sd = 2)\nlist(type = \"triangular\", a = 5, b = 10, c = 15)       # minimum, most likely, maximum\nlist(type = \"pert\",       a = 5, b = 10, c = 15)       # as triangular, less weight on extremes\nlist(type = \"uniform\",    min = 8, max = 12)\nlist(type = \"lognormal\",  meanlog = 2, sdlog = 0.3)    # of the logarithm\nprob_net() nodes have three further types:\nlist(type = \"discrete\",     values = c(1, 0), probs = c(0.7, 0.3))\nlist(type = \"conditional\",  condition = \"A\",\n     true_dist  = list(type = \"normal\", mean = 80000, sd = 20000),\n     false_dist = list(type = \"normal\", mean = 50000, sd = 10000))\nlist(type = \"aggregate\",    nodes = c(\"F\", \"G\", \"H\"))",
+    "text": "C.12 Distribution Formats\nDistributions are lists with a type. These work in mcs(), sensitivity(), the duration_dists of project_schedule(), and the nodes of prob_net(). The full rules, and which types each argument accepts, are on the pra_distributions help page.\nlist(type = \"normal\",     mean = 10, sd = 2)\nlist(type = \"triangular\", a = 5, b = 10, c = 15)       # minimum, most likely, maximum\nlist(type = \"pert\",       a = 5, b = 10, c = 15)       # as triangular, less weight on extremes\nlist(type = \"uniform\",    min = 8, max = 12)\nlist(type = \"lognormal\",  meanlog = 2, sdlog = 0.3)    # of the logarithm\nprob_net() nodes have three further types:\nlist(type = \"discrete\",     values = c(1, 0), probs = c(0.7, 0.3))\nlist(type = \"conditional\",  condition = \"A\",\n     true_dist  = list(type = \"normal\", mean = 80000, sd = 20000),\n     false_dist = list(type = \"normal\", mean = 50000, sd = 10000))\nlist(type = \"aggregate\",    nodes = c(\"F\", \"G\", \"H\"))",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1522,7 +1522,7 @@
     "href": "appendix-ref.html#risk-effect-format",
     "title": "Appendix C — Quick Reference",
     "section": "C.13 Risk Effect Format",
-    "text": "C.13 Risk Effect Format\nUsed in the risk_effects of project_schedule() to connect a risk network to resources:\nlist(node = \"Labor\", resources = c(\"MEP subcontractor\", \"Finishing crew\"),\n     effect = \"productivity\",                        # or \"rate\"\n     magnitude = list(type = \"pert\", a = 0.7, b = 0.85, c = 0.95))",
+    "text": "C.13 Risk Effect Format\nUsed in the risk_effects of project_schedule() to connect a risk network to resources. The risk_effects help page explains each field.\nlist(node = \"Labor\", resources = c(\"MEP subcontractor\", \"Finishing crew\"),\n     effect = \"productivity\",                        # or \"rate\"\n     magnitude = list(type = \"pert\", a = 0.7, b = 0.85, c = 0.95))",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
