@@ -196,39 +196,12 @@ methods.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>Activity measures.</strong></p><ul><li><p><em>Criticality index</em>: the proportion of iterations in which the activity
-is critical (zero total float, or on the driving path when leveled).</p></li>
-<li><p><em>Duration sensitivity</em>: Spearman rank correlation between the activity's
-sampled duration and the project finish.</p></li>
-<li><p><em>Cruciality index</em>: criticality index times duration sensitivity
-(Williams, 1992), which ranks activities by how much they actually move
-the finish date.</p></li>
-<li><p><em>Schedule sensitivity index (SSI)</em>: criticality index times the ratio of
-the activity's duration standard deviation to the project finish standard
-deviation (PMI, 2009).</p></li>
-</ul><p>Measures based on duration spread are <code>NA</code> for activities whose duration
-never varies.</p>
-<p><strong>Risk measures.</strong> Each risk's <em>effect</em> is how far the P80 finish and P80 cost
-fall when that risk is prevented and everything else is left as drawn, which is
-what a response that eliminates the risk is worth (see <code><a href="sra_intervene.html">sra_intervene()</a></code>). Risks
-are ranked by it. The <em>conditional impact</em> is the mean finish (or cost) in
-iterations where the risk occurred minus the mean where it did not; it is <code>NA</code>
-when the risk always or never occurred. The two differ for risks that share a
-cause: the conditional impact credits a risk with the effects of others that
-tend to occur alongside it. Effects reschedule the project once per risk, so with
-<code>level = TRUE</code> they are computed only when <code>importance = TRUE</code>, and risks are
-otherwise ranked by conditional impact.</p>
-<p><strong>Risk networks.</strong> When the schedule has a <code>risk_net</code> (see
-<code><a href="project_schedule.html">project_schedule()</a></code>), its nodes are sampled jointly with <code><a href="prob_net_sim.html">prob_net_sim()</a></code>
-in every iteration, so risks that share a root cause occur together, and
-their <code>risk_effects</code> scale the productivity and cost rates of the resources
-they name. A root cause's effect includes every risk it drives. Only event
-nodes (0 or 1) have effects, since a severity has no natural "prevented" value;
-use <code><a href="sra_intervene.html">sra_intervene()</a></code> to set one.</p>
-<p><strong>Merge bias.</strong> Where paths converge, the finish is driven by the longest of
-several uncertain paths, so the mean simulated finish usually exceeds the
-deterministic finish even when every duration is symmetric. This is why a
-network analysis differs from summing task durations with <code><a href="mcs.html">mcs()</a></code>.</p>
+    <p><strong>Measures.</strong> See <a href="sra_measures.html">sra_measures</a> for how the activity and risk measures are
+defined.</p>
+<p><strong>Merge bias.</strong> Where paths converge, the mean simulated finish usually exceeds
+the deterministic finish even when every duration is symmetric, because the
+longest of several uncertain paths sets the date. Summing durations with <code><a href="mcs.html">mcs()</a></code>
+misses this.</p>
 <p><strong>Time-phasing.</strong> Each activity's cost (resource cost, fixed cost and its
 share of risk costs) is spread linearly over its scheduled dates. Resource
 usage is the sum of assigned units over the activities running at each
@@ -252,6 +225,12 @@ Operational Research Society 43.4 (1992): 353-357.</p>
 Management. Newtown Square, PA: PMI, 2009.</p>
 <p>Vanhoucke, Mario. Measuring time: Improving project performance using
 earned value management. Springer, 2009.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><a href="sra_measures.html">sra_measures</a> for definitions; <code><a href="contingency.html">contingency()</a></code> and <code><a href="joint_confidence.html">joint_confidence()</a></code> to
+use the result; <code><a href="sra_intervene.html">sra_intervene()</a></code> to compare risk responses; <code><a href="cpm.html">cpm()</a></code> for the
+deterministic schedule.</p></div>
     </div>
 
     <div class="section level2">

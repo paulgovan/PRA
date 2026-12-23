@@ -18,19 +18,10 @@ mcs(num_sims, task_dists, cor_mat = NULL)
 
 - task_dists:
 
-  A list of lists describing each task distribution with its parameters.
-  Each task distribution should be specified as a list with a "type"
-  field (indicating the distribution type: "normal", "triangular",
-  "uniform", "pert", or "lognormal") and the corresponding parameters:
-  for "normal" (mean, sd), for "triangular" and "pert" (a = minimum, b =
-  most likely, c = maximum), for "uniform" (min, max), and for
-  "lognormal" (meanlog, sdlog), the mean and standard deviation of the
-  logarithm as in
-  [`stats::rlnorm()`](https://rdrr.io/r/stats/Lognormal.html). For
-  example: list( list(type = "normal", mean = 10, sd = 2), list(type =
-  "triangular", a = 5, b = 10, c = 15), list(type = "uniform", min = 8,
-  max = 12), list(type = "pert", a = 5, b = 10, c = 15), list(type =
-  "lognormal", meanlog = 2, sdlog = 0.3) )
+  A list with one distribution per task, such as
+  `list(type = "triangular", a = 5, b = 10, c = 15)`. See
+  [pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+  for the types and their parameters.
 
 - cor_mat:
 
@@ -71,6 +62,21 @@ directly.
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for
 engineering and construction project risk management. No. 172534. Cham,
 Switzerland: Springer, 2020.
+
+## See also
+
+[pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+for distribution formats;
+[`contingency()`](https://paulgovan.github.io/PRA/reference/contingency.md)
+and
+[`sensitivity()`](https://paulgovan.github.io/PRA/reference/sensitivity.md)
+to use the result;
+[`cor_matrix()`](https://paulgovan.github.io/PRA/reference/cor_matrix.md)
+to build a correlation matrix;
+[`smm()`](https://paulgovan.github.io/PRA/reference/smm.md) when only
+means and variances are known;
+[`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) when tasks
+run in parallel.
 
 ## Examples
 

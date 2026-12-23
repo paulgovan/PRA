@@ -45,6 +45,11 @@ Govan, Paul, and Ivan Damnjanovic. "The resource-based view on project
 risk management." Journal of construction engineering and management
 142.9 (2016): 04016034.
 
+## See also
+
+[`grandparent_dsm()`](https://paulgovan.github.io/PRA/reference/grandparent_dsm.md)
+for dependence through shared risks.
+
 ## Examples
 
 ``` r

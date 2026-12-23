@@ -54,6 +54,15 @@ node's distribution is an error, which is what makes `remove_links`
 structurally meaningful: an intervention that severs a dependency has to
 sever it in both the graph and the distribution list.
 
+## See also
+
+[`prob_net_learn()`](https://paulgovan.github.io/PRA/reference/prob_net_learn.md)
+to condition on observations;
+[`prob_net_sim()`](https://paulgovan.github.io/PRA/reference/prob_net_sim.md)
+to simulate the result;
+[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
+to intervene on a schedule.
+
 ## Examples
 
 ``` r

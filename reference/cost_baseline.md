@@ -32,6 +32,11 @@ cumulative proportion of the budget, which can be passed to
 [`earned_schedule()`](https://paulgovan.github.io/PRA/reference/earned_schedule.md)
 as `schedule`.
 
+## See also
+
+[`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md),
+which measures progress against this baseline.
+
 ## Examples
 
 ``` r

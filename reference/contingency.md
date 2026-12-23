@@ -42,6 +42,16 @@ Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for
 engineering and construction project risk management. No. 172534. Cham,
 Switzerland: Springer, 2020.
 
+## See also
+
+[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md) and
+[`sra()`](https://paulgovan.github.io/PRA/reference/sra.md), which
+supply the simulation;
+[`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md)
+for a reserve on time and cost together; the guide [How to set a
+schedule
+contingency](https://paulgovan.github.io/PRA/articles/howto-contingency.html).
+
 ## Examples
 
 ``` r

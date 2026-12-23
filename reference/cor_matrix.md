@@ -42,6 +42,13 @@ Govan, Paul, and Ivan Damnjanovic. "The resource-based view on project
 risk management." Journal of construction engineering and management
 142.9 (2016): 04016034.
 
+## See also
+
+[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md),
+[`smm()`](https://paulgovan.github.io/PRA/reference/smm.md) and
+[`sensitivity()`](https://paulgovan.github.io/PRA/reference/sensitivity.md),
+which accept a correlation matrix.
+
 ## Examples
 
 ``` r

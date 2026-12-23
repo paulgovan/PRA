@@ -60,6 +60,13 @@ Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for
 engineering and construction project risk management. No. 172534. Cham,
 Switzerland: Springer, 2020.
 
+## See also
+
+[`cost_post_pdf()`](https://paulgovan.github.io/PRA/reference/cost_post_pdf.md)
+for the cost once some risks are observed;
+[`risk_prob()`](https://paulgovan.github.io/PRA/reference/risk_prob.md)
+for the probability of a risk.
+
 ## Examples
 
 ``` r

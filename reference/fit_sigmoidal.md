@@ -38,6 +38,13 @@ Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for
 engineering and construction project risk management. No. 172534. Cham,
 Switzerland: Springer, 2020.
 
+## See also
+
+[`predict_sigmoidal()`](https://paulgovan.github.io/PRA/reference/predict_sigmoidal.md)
+and
+[`plot_sigmoidal()`](https://paulgovan.github.io/PRA/reference/plot_sigmoidal.md)
+to use the fit.
+
 ## Examples
 
 ``` r

@@ -49,6 +49,10 @@ costs and durations are non-negative and the normal is not. Use
 a [`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md) result
 when the shape matters.
 
+## See also
+
+[`smm()`](https://paulgovan.github.io/PRA/reference/smm.md).
+
 ## Examples
 
 ``` r

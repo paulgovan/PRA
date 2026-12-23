@@ -64,6 +64,15 @@ schedule as it was before any update.
 Each call replaces any earlier progress, so give the full status every
 time.
 
+## See also
+
+[`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md)
+to build the schedule;
+[`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md)
+to measure performance against the plan; the guide [How to update a
+schedule with
+progress](https://paulgovan.github.io/PRA/articles/howto-progress.html).
+
 ## Examples
 
 ``` r

@@ -37,17 +37,17 @@ print(summary(joint_confidence(sra(proj, num_sims = 500))))
 #> ------------------------------
 #> Iterations: 500 
 #> 
-#> Finish within 3 periods: 25.6%
-#> Cost within 300: 25.6%
-#> Both together: 25.6%
-#> Finish only: 0.0%   Cost only: 0.0%   Neither: 74.4%
+#> Finish within 3 periods: 26.8%
+#> Cost within 300: 26.8%
+#> Both together: 26.8%
+#> Finish only: 0.0%   Cost only: 0.0%   Neither: 73.2%
 #> Rank correlation of finish and cost: 1 
 #> 
 #> Finish (periods) and cost by joint confidence
 #>  confidence finish    cost percentile
-#>         50%  3.507 350.711        P50
-#>         60%  3.745 374.508        P60
-#>         70%  4.108 410.843        P70
-#>         80%  4.527 452.659        P80
-#>         90%  4.983 498.302        P90
+#>         50%  3.583 358.281        P50
+#>         60%  3.848 384.786        P60
+#>         70%  4.094 409.373        P70
+#>         80%  4.419 441.901        P80
+#>         90%  4.914 491.374        P90
 ```

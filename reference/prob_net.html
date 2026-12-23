@@ -80,16 +80,9 @@ and <code>target</code> specifying the nodes that form each edge.</p></dd>
 
 
 <dt id="arg-distributions">distributions<a class="anchor" aria-label="anchor" href="#arg-distributions"></a></dt>
-<dd><p>A named list where names correspond to node IDs and values specify
-discrete probabilities, continuous probability distributions, conditional distributions, or aggregate distributions.</p><ul><li><p>"discrete": Specifies <code>values</code> and <code>probs</code>.</p></li>
-<li><p>"normal": Specifies <code>mean</code> and <code>sd</code>.</p></li>
-<li><p>"lognormal": Specifies <code>meanlog</code> and <code>sdlog</code>.</p></li>
-<li><p>"triangular" and "pert": Specify <code>a</code> (minimum), <code>b</code> (most likely) and <code>c</code> (maximum).</p></li>
-<li><p>"uniform": Specifies <code>min</code> and <code>max</code>.</p></li>
-<li><p>"conditional": Specifies a <code>condition</code> (a discrete or conditional node) and two distributions (<code>true_dist</code>, <code>false_dist</code>).
-The conditional distributions can themselves be discrete or continuous.</p></li>
-<li><p>"aggregate": Specifies <code>nodes</code> (a list of continuous node IDs to sum).</p></li>
-</ul></dd>
+<dd><p>A named list with one distribution per node, named by node id.
+Nodes can be discrete, continuous, conditional on another node, or the sum of other
+nodes. See <a href="pra_distributions.html">pra_distributions</a> for the types and their parameters.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -114,6 +107,12 @@ error rather than a silently ignored inconsistency. Nodes must additionally be
 supplied in a topological order, with every link running from an earlier node
 to a later one, which is the order <code><a href="prob_net_sim.html">prob_net_sim()</a></code> samples in and which also
 guarantees the graph is acyclic.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><a href="pra_distributions.html">pra_distributions</a> for distribution formats; <code><a href="prob_net_sim.html">prob_net_sim()</a></code>,
+<code><a href="prob_net_learn.html">prob_net_learn()</a></code> and <code><a href="prob_net_update.html">prob_net_update()</a></code> to use the network; <a href="risk_effects.html">risk_effects</a> to
+connect it to a schedule.</p></div>
     </div>
 
     <div class="section level2">

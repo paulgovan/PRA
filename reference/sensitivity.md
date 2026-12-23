@@ -16,11 +16,10 @@ sensitivity(task_dists, cor_mat = NULL)
 
 - task_dists:
 
-  A list of lists describing each task distribution. Each inner list
-  should contain the type of distribution and its parameters. Supported
-  distributions are "normal", "triangular", "uniform", "pert", and
-  "lognormal", specified as in
-  [`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md).
+  A list with one distribution per task, as for
+  [`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md). See
+  [pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+  for the types and their parameters.
 
 - cor_mat:
 
@@ -44,6 +43,14 @@ an index has no tornado-chart reading.
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for
 engineering and construction project risk management. No. 172534. Cham,
 Switzerland: Springer, 2020.
+
+## See also
+
+[pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+for distribution formats;
+[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md) to simulate
+the total; [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md)
+for the drivers of a schedule network.
 
 ## Examples
 

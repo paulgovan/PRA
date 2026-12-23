@@ -30,6 +30,10 @@ plot(x, main = "Earned Value", xlab = NULL, ylab = "Cumulative cost", ...)
 
 Invisibly returns `x`.
 
+## See also
+
+[`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md).
+
 ## Examples
 
 ``` r

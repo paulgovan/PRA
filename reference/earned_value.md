@@ -107,6 +107,17 @@ Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for
 engineering and construction project risk management. Cham, Switzerland:
 Springer, 2020.
 
+## See also
+
+[`cost_baseline()`](https://paulgovan.github.io/PRA/reference/cost_baseline.md)
+for the plan it is measured against;
+[`earned_schedule()`](https://paulgovan.github.io/PRA/reference/earned_schedule.md)
+when only period totals are available;
+[`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md)
+to forecast the remaining work; the guide [How to report whether a
+project is
+late](https://paulgovan.github.io/PRA/articles/howto-late.html).
+
 ## Examples
 
 ``` r

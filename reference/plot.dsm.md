@@ -38,6 +38,12 @@ plot(x, main = NULL, col = NULL, ...)
 
 Invisibly returns `x`.
 
+## See also
+
+[`parent_dsm()`](https://paulgovan.github.io/PRA/reference/parent_dsm.md)
+and
+[`grandparent_dsm()`](https://paulgovan.github.io/PRA/reference/grandparent_dsm.md).
+
 ## Examples
 
 ``` r

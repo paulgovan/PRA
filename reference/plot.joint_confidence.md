@@ -36,6 +36,10 @@ plot(x, max_points = 3000, main = NULL, xlab = NULL, ylab = NULL, ...)
 
 Invisibly returns `x`.
 
+## See also
+
+[`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md).
+
 ## Examples
 
 ``` r

@@ -104,7 +104,7 @@ project_schedule(
 - risk_effects:
 
   Optional list of effects linking `risk_net` nodes to resources; see
-  Details.
+  [risk_effects](https://paulgovan.github.io/PRA/reference/risk_effects.md).
 
 - workdays:
 
@@ -170,35 +170,10 @@ time-phasing).
 [`prob_net()`](https://paulgovan.github.io/PRA/reference/prob_net.md) of
 root causes and risk events, sampled jointly in every
 [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) iteration so
-that risks sharing a cause occur together. `risk_effects` connects its
-nodes to resources; one effect can name several resources, and every
-activity assigned to an affected resource feels it, so a single risk
-reaches many tasks. Each effect is a list with:
-
-- `node`: a node id in `risk_net`;
-
-- `resources`: the resource ids it affects;
-
-- `effect`: `"productivity"` (multiplies the resources' productivity, so
-  a value of 0.8 makes their work take 1 / 0.8 = 1.25 times longer) or
-  `"rate"` (multiplies their cost rate);
-
-- `magnitude`: either a distribution specification for the multiplier,
-  drawn once per iteration and applied whenever the node's sampled value
-  is non-zero (for a 0/1 risk node, when the risk occurs), or the string
-  `"node"`, which uses the node's own sampled value as the multiplier in
-  every iteration (for severity nodes).
-
-A productivity multiplier slows every activity assigned to the resource.
-Work-driven activities use it inside `work / (units * productivity)`;
-any other activity has its duration divided by the smallest multiplier
-among its assigned resources. Baseline `productivity_dists` still apply
-only to work-driven activities, since a duration distribution already
-includes ordinary productivity variation. Multipliers from several
-effects on one resource multiply together. Productivity multipliers must
-be positive and rate multipliers non-negative. Risk-network effects act
-for the whole project and are not applied to the deterministic baseline
-in [`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md).
+that risks sharing a cause occur together. `risk_effects` says what its
+nodes do to the resources; see
+[risk_effects](https://paulgovan.github.io/PRA/reference/risk_effects.md)
+for the format.
 
 **Date constraints.** `start_no_earlier` holds an activity back until
 the given time, such as a delivery or permit date. `deadline` is the
@@ -217,14 +192,10 @@ resource use. A finish date is the last day worked, so five days from a
 Monday finish on Friday. One calendar applies to the whole project;
 calendars for individual activities or resources are not supported.
 
-**Distributions.** Distribution specifications use the same format as
-[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md): a list with
-a `type` of `"normal"` (`mean`, `sd`), `"triangular"` (`a` = min, `b` =
-mode, `c` = max), `"uniform"` (`min`, `max`), `"pert"` (`a`, `b`, `c`,
-the Beta-PERT distribution) or `"lognormal"` (`meanlog`, `sdlog`, as in
-[`stats::rlnorm()`](https://rdrr.io/r/stats/Lognormal.html)). Sampled
-durations are truncated at zero. Productivity multipliers must use a
-bounded type (triangular, uniform or PERT) with a positive minimum.
+**Distributions.** See
+[pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+for the types and their parameters. Sampled durations are truncated at
+zero.
 
 ## References
 
@@ -235,6 +206,19 @@ Springer, 2020.
 Kolisch, Rainer. Serial and parallel resource-constrained project
 scheduling methods revisited: Theory and computation. European Journal
 of Operational Research 90.2 (1996): 320-333.
+
+## See also
+
+[`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md) and
+[`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) to analyze
+the schedule;
+[`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md)
+to record progress;
+[pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+and
+[risk_effects](https://paulgovan.github.io/PRA/reference/risk_effects.md)
+for input formats; the guide [How to add a working calendar and
+deadlines](https://paulgovan.github.io/PRA/articles/howto-calendar.html).
 
 ## Examples
 

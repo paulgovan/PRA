@@ -50,7 +50,9 @@ Switzerland: Springer, 2020.
 [`eac`](https://paulgovan.github.io/PRA/reference/eac.md),
 [`etc`](https://paulgovan.github.io/PRA/reference/etc.md),
 [`vac`](https://paulgovan.github.io/PRA/reference/vac.md),
-[`cpi`](https://paulgovan.github.io/PRA/reference/cpi.md)
+[`cpi`](https://paulgovan.github.io/PRA/reference/cpi.md). For the same
+measure from a project schedule, use
+[`earned_value`](https://paulgovan.github.io/PRA/reference/earned_value.md).
 
 ## Examples
 

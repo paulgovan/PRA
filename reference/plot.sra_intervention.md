@@ -34,6 +34,10 @@ plot(x, type = c("finish", "cost"), main = NULL, ...)
 
 Invisibly returns `x`.
 
+## See also
+
+[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md).
+
 ## Examples
 
 ``` r

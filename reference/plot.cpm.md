@@ -34,6 +34,10 @@ plot(x, type = c("gantt", "network"), main = NULL, ...)
 
 Invisibly returns `x`.
 
+## See also
+
+[`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md).
+
 ## Examples
 
 ``` r

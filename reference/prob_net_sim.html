@@ -84,12 +84,16 @@ still evolve in future versions.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function performs inference on a probabilistic network of project risks by simulating random samples
-from the distribution of each node. The function supports normal, uniform, lognormal, discrete, conditional distributions,
-and aggregate nodes that sum the values of specified continuous nodes.</p>
+from the distribution of each node.</p>
 <p>Aggregate nodes are computed as the sum of values from the specified continuous nodes.
 Conditional nodes depend on a discrete conditional node; if the condition is true (value = 1),
 the node follows the <code>true_dist</code>, otherwise it follows the <code>false_dist</code> (value = 0).
 For discrete distributions, sampling is performed using <code><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample()</a></code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="prob_net.html">prob_net()</a></code> to build the network; <code><a href="prob_net_learn.html">prob_net_learn()</a></code> to condition on
+observations; <code><a href="prob_net_update.html">prob_net_update()</a></code> to change it.</p></div>
     </div>
 
     <div class="section level2">
@@ -128,12 +132,12 @@ For discrete distributions, sampling is performed using <code><a href="https://r
 <span class="r-in"><span><span class="va">simulation_results</span> <span class="op">&lt;-</span> <span class="fu">prob_net_sim</span><span class="op">(</span><span class="va">graph</span>, num_samples <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">simulation_results</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   A        B         C        D</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0 2.466647 1.0484011 3.515048</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1 1.778183 1.2826639 3.060847</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0 2.379942 0.7296040 3.109546</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1 2.393212 0.7153628 3.108575</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0 1.554385 0.7638528 2.318238</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 0 2.513456 1.0350107 3.548466</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1 1.700791 1.1118364 2.812627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0 2.360289 0.8392896 3.199579</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0 0.957026 1.2533729 2.210399</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1 2.230492 1.6443797 3.874872</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0 2.359760 1.2469060 3.606666</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 1 2.038799 1.3753373 3.414136</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -58,6 +58,10 @@ plot(
 
 Invisibly returns `x`.
 
+## See also
+
+[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md).
+
 ## Examples
 
 ``` r

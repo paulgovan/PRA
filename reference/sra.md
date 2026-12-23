@@ -148,56 +148,15 @@ methods.
 
 ## Details
 
-**Activity measures.**
+**Measures.** See
+[sra_measures](https://paulgovan.github.io/PRA/reference/sra_measures.md)
+for how the activity and risk measures are defined.
 
-- *Criticality index*: the proportion of iterations in which the
-  activity is critical (zero total float, or on the driving path when
-  leveled).
-
-- *Duration sensitivity*: Spearman rank correlation between the
-  activity's sampled duration and the project finish.
-
-- *Cruciality index*: criticality index times duration sensitivity
-  (Williams, 1992), which ranks activities by how much they actually
-  move the finish date.
-
-- *Schedule sensitivity index (SSI)*: criticality index times the ratio
-  of the activity's duration standard deviation to the project finish
-  standard deviation (PMI, 2009).
-
-Measures based on duration spread are `NA` for activities whose duration
-never varies.
-
-**Risk measures.** Each risk's *effect* is how far the P80 finish and
-P80 cost fall when that risk is prevented and everything else is left as
-drawn, which is what a response that eliminates the risk is worth (see
-[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)).
-Risks are ranked by it. The *conditional impact* is the mean finish (or
-cost) in iterations where the risk occurred minus the mean where it did
-not; it is `NA` when the risk always or never occurred. The two differ
-for risks that share a cause: the conditional impact credits a risk with
-the effects of others that tend to occur alongside it. Effects
-reschedule the project once per risk, so with `level = TRUE` they are
-computed only when `importance = TRUE`, and risks are otherwise ranked
-by conditional impact.
-
-**Risk networks.** When the schedule has a `risk_net` (see
-[`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md)),
-its nodes are sampled jointly with
-[`prob_net_sim()`](https://paulgovan.github.io/PRA/reference/prob_net_sim.md)
-in every iteration, so risks that share a root cause occur together, and
-their `risk_effects` scale the productivity and cost rates of the
-resources they name. A root cause's effect includes every risk it
-drives. Only event nodes (0 or 1) have effects, since a severity has no
-natural "prevented" value; use
-[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
-to set one.
-
-**Merge bias.** Where paths converge, the finish is driven by the
-longest of several uncertain paths, so the mean simulated finish usually
-exceeds the deterministic finish even when every duration is symmetric.
-This is why a network analysis differs from summing task durations with
-[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md).
+**Merge bias.** Where paths converge, the mean simulated finish usually
+exceeds the deterministic finish even when every duration is symmetric,
+because the longest of several uncertain paths sets the date. Summing
+durations with
+[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md) misses this.
 
 **Time-phasing.** Each activity's cost (resource cost, fixed cost and
 its share of risk costs) is spread linearly over its scheduled dates.
@@ -229,6 +188,19 @@ Management. Newtown Square, PA: PMI, 2009.
 
 Vanhoucke, Mario. Measuring time: Improving project performance using
 earned value management. Springer, 2009.
+
+## See also
+
+[sra_measures](https://paulgovan.github.io/PRA/reference/sra_measures.md)
+for definitions;
+[`contingency()`](https://paulgovan.github.io/PRA/reference/contingency.md)
+and
+[`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md)
+to use the result;
+[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
+to compare risk responses;
+[`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md) for the
+deterministic schedule.
 
 ## Examples
 

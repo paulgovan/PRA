@@ -68,6 +68,10 @@ layers the way a full Sugiyama implementation does. For large or dense
 graphs, pass the network to a dedicated graph package, for example
 `igraph::graph_from_data_frame(x$links, vertices = x$nodes)`.
 
+## See also
+
+[`prob_net()`](https://paulgovan.github.io/PRA/reference/prob_net.md).
+
 ## Examples
 
 ``` r

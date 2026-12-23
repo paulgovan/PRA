@@ -23,27 +23,11 @@ prob_net(nodes, links, distributions = NULL)
 
 - distributions:
 
-  A named list where names correspond to node IDs and values specify
-  discrete probabilities, continuous probability distributions,
-  conditional distributions, or aggregate distributions.
-
-  - "discrete": Specifies `values` and `probs`.
-
-  - "normal": Specifies `mean` and `sd`.
-
-  - "lognormal": Specifies `meanlog` and `sdlog`.
-
-  - "triangular" and "pert": Specify `a` (minimum), `b` (most likely)
-    and `c` (maximum).
-
-  - "uniform": Specifies `min` and `max`.
-
-  - "conditional": Specifies a `condition` (a discrete or conditional
-    node) and two distributions (`true_dist`, `false_dist`). The
-    conditional distributions can themselves be discrete or continuous.
-
-  - "aggregate": Specifies `nodes` (a list of continuous node IDs to
-    sum).
+  A named list with one distribution per node, named by node id. Nodes
+  can be discrete, continuous, conditional on another node, or the sum
+  of other nodes. See
+  [pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+  for the types and their parameters.
 
 ## Value
 
@@ -81,6 +65,18 @@ topological order, with every link running from an earlier node to a
 later one, which is the order
 [`prob_net_sim()`](https://paulgovan.github.io/PRA/reference/prob_net_sim.md)
 samples in and which also guarantees the graph is acyclic.
+
+## See also
+
+[pra_distributions](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+for distribution formats;
+[`prob_net_sim()`](https://paulgovan.github.io/PRA/reference/prob_net_sim.md),
+[`prob_net_learn()`](https://paulgovan.github.io/PRA/reference/prob_net_learn.md)
+and
+[`prob_net_update()`](https://paulgovan.github.io/PRA/reference/prob_net_update.md)
+to use the network;
+[risk_effects](https://paulgovan.github.io/PRA/reference/risk_effects.md)
+to connect it to a schedule.
 
 ## Examples
 

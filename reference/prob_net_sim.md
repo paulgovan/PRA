@@ -29,9 +29,6 @@ the simulated samples.
 
 This function performs inference on a probabilistic network of project
 risks by simulating random samples from the distribution of each node.
-The function supports normal, uniform, lognormal, discrete, conditional
-distributions, and aggregate nodes that sum the values of specified
-continuous nodes.
 
 Aggregate nodes are computed as the sum of values from the specified
 continuous nodes. Conditional nodes depend on a discrete conditional
@@ -39,6 +36,15 @@ node; if the condition is true (value = 1), the node follows the
 `true_dist`, otherwise it follows the `false_dist` (value = 0). For
 discrete distributions, sampling is performed using
 [`sample()`](https://rdrr.io/r/base/sample.html).
+
+## See also
+
+[`prob_net()`](https://paulgovan.github.io/PRA/reference/prob_net.md) to
+build the network;
+[`prob_net_learn()`](https://paulgovan.github.io/PRA/reference/prob_net_learn.md)
+to condition on observations;
+[`prob_net_update()`](https://paulgovan.github.io/PRA/reference/prob_net_update.md)
+to change it.
 
 ## Examples
 
@@ -77,10 +83,10 @@ graph <- prob_net(nodes, links, distributions = distributions)
 simulation_results <- prob_net_sim(graph, num_samples = 1000)
 head(simulation_results)
 #>   A        B         C        D
-#> 1 0 2.466647 1.0484011 3.515048
-#> 2 1 1.778183 1.2826639 3.060847
-#> 3 0 2.379942 0.7296040 3.109546
-#> 4 1 2.393212 0.7153628 3.108575
-#> 5 0 1.554385 0.7638528 2.318238
-#> 6 0 2.513456 1.0350107 3.548466
+#> 1 1 1.700791 1.1118364 2.812627
+#> 2 0 2.360289 0.8392896 3.199579
+#> 3 0 0.957026 1.2533729 2.210399
+#> 4 1 2.230492 1.6443797 3.874872
+#> 5 0 2.359760 1.2469060 3.606666
+#> 6 1 2.038799 1.3753373 3.414136
 ```

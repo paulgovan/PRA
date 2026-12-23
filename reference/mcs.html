@@ -74,20 +74,9 @@ based on individual task distributions and an optional correlation matrix.</p>
 
 
 <dt id="arg-task-dists">task_dists<a class="anchor" aria-label="anchor" href="#arg-task-dists"></a></dt>
-<dd><p>A list of lists describing each task distribution with its parameters.
-Each task distribution should be specified as a list with a "type" field (indicating
-the distribution type: "normal", "triangular", "uniform", "pert", or "lognormal")
-and the corresponding parameters: for "normal" (mean, sd), for "triangular" and
-"pert" (a = minimum, b = most likely, c = maximum), for "uniform" (min, max), and
-for "lognormal" (meanlog, sdlog), the mean and standard deviation of the logarithm
-as in <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">stats::rlnorm()</a></code>. For example:
-list(
-list(type = "normal", mean = 10, sd = 2),
-list(type = "triangular", a = 5, b = 10, c = 15),
-list(type = "uniform", min = 8, max = 12),
-list(type = "pert", a = 5, b = 10, c = 15),
-list(type = "lognormal", meanlog = 2, sdlog = 0.3)
-)</p></dd>
+<dd><p>A list with one distribution per task, such as
+<code>list(type = "triangular", a = 5, b = 10, c = 15)</code>. See <a href="pra_distributions.html">pra_distributions</a> for
+the types and their parameters.</p></dd>
 
 
 <dt id="arg-cor-mat">cor_mat<a class="anchor" aria-label="anchor" href="#arg-cor-mat"></a></dt>
@@ -122,6 +111,12 @@ dependence directly.</p>
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><a href="pra_distributions.html">pra_distributions</a> for distribution formats; <code><a href="contingency.html">contingency()</a></code> and
+<code><a href="sensitivity.html">sensitivity()</a></code> to use the result; <code><a href="cor_matrix.html">cor_matrix()</a></code> to build a correlation matrix;
+<code><a href="smm.html">smm()</a></code> when only means and variances are known; <code><a href="sra.html">sra()</a></code> when tasks run in parallel.</p></div>
     </div>
 
     <div class="section level2">

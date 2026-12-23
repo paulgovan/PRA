@@ -88,6 +88,11 @@ plot(
 
 Invisibly returns `x`.
 
+## See also
+
+[`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) and
+[sra_measures](https://paulgovan.github.io/PRA/reference/sra_measures.md).
+
 ## Examples
 
 ``` r

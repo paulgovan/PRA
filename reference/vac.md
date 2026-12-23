@@ -34,7 +34,9 @@ Switzerland: Springer, 2020.
 
 [`eac`](https://paulgovan.github.io/PRA/reference/eac.md),
 [`etc`](https://paulgovan.github.io/PRA/reference/etc.md),
-[`tcpi`](https://paulgovan.github.io/PRA/reference/tcpi.md)
+[`tcpi`](https://paulgovan.github.io/PRA/reference/tcpi.md). For the
+same measure from a project schedule, use
+[`earned_value`](https://paulgovan.github.io/PRA/reference/earned_value.md).
 
 ## Examples
 

@@ -36,6 +36,10 @@ plot(
 
 Invisibly returns `x`.
 
+## See also
+
+[`earned_schedule()`](https://paulgovan.github.io/PRA/reference/earned_schedule.md).
+
 ## Examples
 
 ``` r

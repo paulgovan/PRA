@@ -33,6 +33,11 @@ Tool results carry rich HTML display with inline plots via
 for MCP clients that render it, and degrade gracefully to plain text
 otherwise.
 
+## See also
+
+[`pra_mcp_server()`](https://paulgovan.github.io/PRA/reference/pra_mcp_server.md)
+to serve these tools to an AI agent.
+
 ## Examples
 
 ``` r

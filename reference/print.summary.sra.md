@@ -37,13 +37,13 @@ print(summary(sra(proj, num_sims = 500)))
 #> Iterations: 500 
 #> 
 #> Finish (periods)
-#>   Deterministic: 5  (probability of meeting it: 22.0%) 
-#>   Mean: 5.736   SD: 0.8598   CV: 0.1499 
+#>   Deterministic: 5  (probability of meeting it: 26.8%) 
+#>   Mean: 5.596   SD: 0.8195   CV: 0.1464 
 #>    5%   10%   25%   50%   75%   80%   90%   95% 
-#> 4.513 4.676 5.058 5.669 6.288 6.472 6.901 7.371 
+#> 4.428 4.635 4.948 5.502 6.098 6.346 6.749 7.163 
 #> 
 #> Activities (by cruciality)
 #>  id mean_duration mean_finish finish_p90 criticality sensitivity cruciality ssi
-#>   B         3.736       5.736      6.901           1           1          1   1
+#>   B         3.596       5.596      6.749           1           1          1   1
 #>   A         2.000       2.000      2.000           1          NA         NA  NA
 ```

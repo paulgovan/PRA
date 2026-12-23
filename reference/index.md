@@ -1,5 +1,14 @@
 # Package index
 
+## Input formats
+
+How to describe uncertainty and risk effects in the functions below.
+
+- [`pra_distributions`](https://paulgovan.github.io/PRA/reference/pra_distributions.md)
+  : Distribution Formats.
+- [`risk_effects`](https://paulgovan.github.io/PRA/reference/risk_effects.md)
+  : Risk Effect Format.
+
 ## Uncertainty and contingency
 
 Propagate task-level uncertainty to project totals, reserves and
@@ -30,6 +39,8 @@ schedule confidence.
   Path Method.
 - [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) : Schedule
   Risk Analysis.
+- [`sra_measures`](https://paulgovan.github.io/PRA/reference/sra_measures.md)
+  : Measures Reported by a Schedule Risk Analysis.
 - [`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
   : Compare Risk Responses on a Schedule.
 - [`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md)

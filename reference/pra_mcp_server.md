@@ -27,6 +27,12 @@ so any tool updates are automatically reflected. The bundled Agent
 Skills in `inst/skills/` document when and how an agent should call each
 tool.
 
+## See also
+
+[`pra_tools()`](https://paulgovan.github.io/PRA/reference/pra_tools.md)
+for the tools it serves; the guide [How to connect PRA to
+Claude](https://paulgovan.github.io/PRA/articles/howto-claude.html).
+
 ## Examples
 
 ``` r

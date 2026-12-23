@@ -33,9 +33,9 @@ proj <- project_schedule(data.frame(id = "A", duration = 5),
 print(sra_intervene(proj, do = list(Rework = 0), num_sims = 500))
 #> Risk Response Comparison 
 #> Iterations: 500 
-#> Baseline P80 finish: 6.647 periods 
+#> Baseline P80 finish: 6.765 periods 
 #> 
 #> Change from baseline (negative is better)
 #>        response mean_finish p80_finish
-#>  do(Rework = 0)       -0.56      -1.65
+#>  do(Rework = 0)       -0.62      -1.77
 ```

@@ -36,6 +36,10 @@ plot(x, main = NULL, node_cex = 3, label_cex = 0.7, ...)
 
 Invisibly returns `x`.
 
+## See also
+
+[`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md).
+
 ## Examples
 
 ``` r

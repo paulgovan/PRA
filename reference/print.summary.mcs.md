@@ -35,13 +35,13 @@ print(summary(mcs(1000, task_dists)))
 #> Monte Carlo Simulation Summary
 #> ------------------------------
 #> Simulations: 1,000 
-#> Total Mean: 19.94319 
-#> Total Variance: 5.203816 
-#> Total Standard Deviation: 2.281187 
-#> Coefficient of Variation: 0.1144 
-#> Range: 12.97399 to 28.45841 
+#> Total Mean: 20.02452 
+#> Total Variance: 6.07384 
+#> Total Standard Deviation: 2.464516 
+#> Coefficient of Variation: 0.1231 
+#> Range: 11.77949 to 26.97537 
 #> 
 #> Percentiles:
 #>       5%      10%      25%      50%      75%      90%      95% 
-#> 15.99367 17.08246 18.38202 19.99377 21.61879 22.87865 23.64931 
+#> 15.91569 17.02052 18.31667 19.97348 21.72109 23.23742 24.07869 
 ```

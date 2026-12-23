@@ -33,9 +33,7 @@ the simulated posterior samples.
 
 This function updates a probabilistic network of project risks with
 observed values for certain nodes and then performs inference to
-generate posterior distributions for unobserved nodes. The function
-supports normal, uniform, lognormal, conditional continuous, conditional
-discrete, discrete, and aggregate (summation) node types.
+generate posterior distributions for unobserved nodes.
 
 Conditioning is performed by rejection sampling: the network is
 simulated forward from its priors (as in
@@ -55,6 +53,13 @@ discrete-conditional) nodes; observing a continuous node has probability
 zero of an exact match and will raise an error. Nodes not listed in
 `observations` retain their model distributions. If `observations` is
 empty the result is a plain forward simulation.
+
+## See also
+
+[`prob_net_update()`](https://paulgovan.github.io/PRA/reference/prob_net_update.md)
+for interventions;
+[`prob_net_sim()`](https://paulgovan.github.io/PRA/reference/prob_net_sim.md)
+for simulation without evidence.
 
 ## Examples
 
@@ -94,10 +99,10 @@ observations <- list(A = 1)
 updated_results <- prob_net_learn(graph, observations, num_samples = 1000)
 head(updated_results)
 #>   A        B         C        D
-#> 1 1 1.557229 1.1945624 2.751791
-#> 2 1 2.752612 0.9664936 3.719106
-#> 3 1 1.845701 0.4356411 2.281343
-#> 4 1 2.569388 1.1021429 3.671531
-#> 5 1 1.603812 0.8807443 2.484557
-#> 6 1 1.913170 1.0574659 2.970636
+#> 1 1 1.014028 0.7900157 1.804044
+#> 2 1 1.178009 1.3266177 2.504627
+#> 3 1 1.926795 0.8964156 2.823211
+#> 4 1 1.319329 0.5727231 1.892052
+#> 5 1 2.323214 1.4892197 3.812433
+#> 6 1 2.090818 0.3628562 2.453674
 ```

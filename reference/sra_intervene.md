@@ -105,6 +105,14 @@ mean, computed from paired iterations.
 Pearl, Judea. Causality: Models, Reasoning, and Inference. 2nd ed.
 Cambridge University Press, 2009.
 
+## See also
+
+[`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) for the
+analysis without a response;
+[`prob_net_update()`](https://paulgovan.github.io/PRA/reference/prob_net_update.md)
+to intervene on a network alone; the guide [How to compare risk
+responses](https://paulgovan.github.io/PRA/articles/howto-responses.html).
+
 ## Examples
 
 ``` r
