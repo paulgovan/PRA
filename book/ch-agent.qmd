@@ -22,7 +22,7 @@ By the end of this chapter, you will be able to:
 
 Rather than embedding a language model inside the package, PRA takes a simpler and more portable approach: it publishes its analytical functions as **tools** that any capable AI agent can call. Two pieces make this work:
 
-1. **An MCP server** (`pra_mcp_server()`) that advertises each PRA function — Monte Carlo simulation, EVM, Bayesian risk, learning curves, DSM, and the rest — as a callable tool over the [Model Context Protocol](https://modelcontextprotocol.io).
+1. **An MCP server** (`pra_mcp_server()`) that advertises PRA's core analytical functions — Monte Carlo simulation, EVM, Bayesian risk, learning curves, DSM, and the rest — as callable tools over the [Model Context Protocol](https://modelcontextprotocol.io).
 2. **Agent Skills** — bundled `SKILL.md` files that document, in plain language, when to use each method, which tool to call, the argument format, and how to read the result.
 
 The agent (Claude Code, Claude Desktop, or any MCP-compatible client) supplies the intelligence; PRA supplies the trustworthy, validated computation. Because the tools are the same functions you've used throughout the book, the numbers are identical whether you call `mcs()` yourself or ask an agent to run it.

@@ -38,7 +38,8 @@ along causal chains. **PRA** also exposes its core analytical functions as
 tools over the Model Context Protocol (MCP), so that large-language-model
 agents can run project risk analyses directly.
 
-This vignette walks through every module in turn, with working code drawn from
+New to **PRA**? Start with the short tutorial,
+`vignette("get-started", package = "PRA")`. This vignette walks through every module in turn, with working code drawn from
 a single R session, and closes with an integrated case study.
 
 # Introduction
@@ -120,8 +121,8 @@ each addresses a single slice of the workflow rather than the integrated whole.
 The **ProjectManagement** package [@ProjectManagement] is the closest in
 spirit: it implements deterministic and stochastic scheduling, PERT/CPM,
 critical-path identification, and Monte Carlo simulation over activity
-durations, and is complementary to the schedule-network extension planned for
-**PRA** (see the [Summary](#sec-summary)), but it does not provide earned value
+durations, and so overlaps with **PRA**'s own
+[schedule network analysis](#sec-schedule-network), but it does not provide earned value
 management, noisy-OR risk updating, learning curves, dependency structure
 matrices, or probabilistic networks. The **plan** package [@plan]
 produces Gantt and burn-down charts for project visualization but performs no
@@ -372,7 +373,7 @@ barplot(sort(sens),
 Tasks with larger bars are the dominant drivers of total risk; mitigation
 resources should be directed there first.
 
-## Schedule Network Risk
+## Schedule Network Risk {#sec-schedule-network}
 
 `mcs()` and `sensitivity()` treat the project as a sum of task durations,
 which is exact for a single chain of tasks. Real schedules have parallel
@@ -488,7 +489,7 @@ from the schedule itself.
 
 Sigmoidal (S-curve) models capture the characteristic pattern of project
 progress: slow start, rapid acceleration, and plateau approaching 100%
-completion. **PRA** provides two model types, Logistic and Gompertz, fitted
+completion. **PRA** provides Logistic (also available as Pearl) and Gompertz models, fitted
 via the Levenberg--Marquardt nonlinear least-squares algorithm in
 **minpack.lm** [@Elzhov2016]. The Logistic model has the closed form
 $$y(t) = \frac{K}{1 + \exp\bigl(-r(t - t_0)\bigr)},$$
@@ -631,7 +632,7 @@ how their costs propagate.
 
 `prob_net()` constructs the network from a node data frame, a links
 data frame, and a named list of distributions. Distributions may be
-`normal`, `lognormal`, `uniform`, `discrete`, or
+`normal`, `lognormal`, `uniform`, `triangular`, `pert`, `discrete`, or
 `conditional` (switching between two sub-distributions depending on
 a discrete parent node); `aggregate` nodes sum their parents.
 A probabilistic network encodes a joint distribution over nodes $X_1,\ldots,X_n$

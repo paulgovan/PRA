@@ -68,7 +68,8 @@
   overlapping SS/FF logic, resources with capacities and rates, assignments,
   a work-driven fit-out activity with uncertain crew productivity, and a
   two-event risk register.
-- New vignette, `vignette("schedule-risk", package = "PRA")`.
+- New vignettes: a short tutorial, `vignette("get-started", package = "PRA")`, and
+  a case study, `vignette("schedule-risk", package = "PRA")`.
 - `plot.prob_net()` now shares its layered layout with the schedule network
   plots; the drawing is unchanged.
 - `mcs()` and `sensitivity()` now validate every task distribution. Missing
