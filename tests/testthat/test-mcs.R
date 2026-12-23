@@ -426,3 +426,15 @@ test_that("mcs produces similar results across different seeds", {
   expect_equal(result_1$total_variance, result_2$total_variance, tolerance = 10)
   expect_equal(result_2$total_variance, result_3$total_variance, tolerance = 10)
 })
+
+test_that("mcs rejects invalid task distributions with a clear message (G5.2)", {
+  bad <- function(...) mcs(100, list(list(type = "normal", mean = 1, sd = 1), list(...)))
+  expect_error(bad(type = "normal", mean = 10), "task_dists\\[\\[2\\]\\].*missing parameter.*sd")
+  expect_error(bad(type = "normal", mean = 10, sd = -2), "task_dists\\[\\[2\\]\\].*non-negative sd")
+  expect_error(bad(type = "triangular", a = 15, b = 10, c = 5), "a <= b <= c")
+  expect_error(bad(type = "uniform", min = 5, max = 1), "min <= max")
+  expect_error(bad(type = "normal", mean = NA_real_, sd = 1), "must not be NA")
+  expect_error(bad(type = "pert", a = 1, b = 2, c = 3), "Unsupported distribution type.*pert")
+  expect_error(bad(mean = 1, sd = 1), "single character 'type'")
+  expect_error(mcs(100, list(5)), "must be a list with a 'type' field")
+})

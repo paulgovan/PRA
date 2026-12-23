@@ -17,3 +17,8 @@ Invisibly returns \code{x}.
 \description{
 Print a DSM object.
 }
+\examples{
+S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
+colnames(S) <- c("Design", "Build", "Test")
+print(parent_dsm(S))
+}

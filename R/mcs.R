@@ -112,6 +112,8 @@ mcs <- function(num_sims, task_dists, cor_mat = NULL) {
     stop("task_dists must be a non-empty list")
   }
 
+  validate_task_specs(task_dists)
+
   num_tasks <- length(task_dists)
 
   # Validate the correlation matrix before drawing any samples. The sampling

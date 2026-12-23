@@ -138,3 +138,21 @@ test_that("contingency handles all identical values in distribution", {
   # Contingency should be 0 since all values are identical
   expect_equal(as.numeric(result), 0, tolerance = 1e-10)
 })
+
+test_that("contingency rejects results without a usable total_distribution (G5.8)", {
+  # An empty or misnamed list used to return NA.
+  expect_error(contingency(list()), "must contain a 'total_distribution'")
+  expect_error(contingency(list(total = 1:10)), "must contain a 'total_distribution'")
+  expect_error(contingency(1:10), "must be a list of simulation results")
+  expect_error(contingency(list(total_distribution = numeric(0))), "non-empty numeric")
+  expect_error(contingency(list(total_distribution = letters)), "non-empty numeric")
+  expect_error(contingency(list(total_distribution = c(1, NaN))), "must not contain NaN")
+  expect_error(contingency(list(total_distribution = c(1, NA))), "must not contain NA values")
+  expect_error(contingency(list(total_distribution = c(1, Inf))), "must not contain infinite")
+})
+
+test_that("contingency requires single percentiles", {
+  sims <- generate_simulation_results()
+  expect_error(contingency(sims, phigh = c(0.8, 0.9)), "phigh must be a single value")
+  expect_error(contingency(sims, pbase = c(0.4, 0.5)), "pbase must be a single value")
+})

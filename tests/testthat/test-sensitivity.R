@@ -210,3 +210,36 @@ test_that("sensitivity warns when an index is negative (G5.2a)", {
   # The indices are shares of the total variance and still sum to one.
   expect_equal(sum(result), 1, tolerance = 1e-8)
 })
+
+test_that("sensitivity rejects invalid task distributions instead of returning shares", {
+  ok <- list(type = "normal", mean = 1, sd = 1)
+  # A negative sd used to return plausible indices.
+  expect_error(sensitivity(list(ok, list(type = "normal", mean = 1, sd = -3))),
+               "task_dists\\[\\[2\\]\\].*non-negative sd")
+  expect_error(sensitivity(list(ok, list(type = "uniform", min = 5, max = 1))), "min <= max")
+  expect_error(sensitivity(list(ok, list(type = "normal", mean = 1))), "missing parameter.*sd")
+})
+
+test_that("sensitivity warns about misordered triangular parameters but is unaffected", {
+  ok <- list(type = "normal", mean = 1, sd = 1)
+  ordered <- sensitivity(list(ok, list(type = "triangular", a = 5, b = 10, c = 15)))
+  # (min, max, mode) order, as in earlier versions of the documentation.
+  expect_warning(
+    legacy <- sensitivity(list(ok, list(type = "triangular", a = 5, b = 15, c = 10))),
+    "task_dists\\[\\[2\\]\\].*a <= b <= c"
+  )
+  expect_equal(legacy, ordered)
+})
+
+test_that("sensitivity handles a single task and zero total variance", {
+  # diag() reads a single number below 1 as a zero dimension.
+  for (s in c(0.1, 0.5, 1, 3)) {
+    expect_equal(sensitivity(list(list(type = "normal", mean = 1, sd = s))), 1)
+  }
+  n <- list(type = "normal", mean = 1, sd = 1)
+  z <- list(type = "normal", mean = 1, sd = 0)
+  expect_equal(sensitivity(list(n, z)), c(1, 0))
+  expect_error(sensitivity(list(z, z)), "total project variance is zero")
+  expect_error(sensitivity(list(n, n), matrix(c(1, -1, -1, 1), 2)),
+               "total project variance is zero")
+})

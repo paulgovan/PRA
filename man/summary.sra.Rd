@@ -15,7 +15,7 @@
 An object of class \code{"summary.sra"}, a list with the finish and cost
 distribution summaries (mean, standard deviation, coefficient of
 variation and P5-P95 percentiles), the deterministic finish and cost and
-the probability of meeting them, the activity table ordered by
+the probability of meeting each and both (see \code{\link[=joint_confidence]{joint_confidence()}}), the activity table ordered by
 cruciality, the risk table ordered by rank, and the risk-network node
 table ordered by rank (\code{NULL} without a risk network).
 }

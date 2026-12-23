@@ -1,18 +1,25 @@
+## Update
+
+This is an update from 0.6.0 to 0.8.0. It adds critical path and schedule risk
+analysis, completes the print, summary and plot methods, and fixes several input
+validation bugs. See NEWS.md for details.
+
+## Test environments
+
+* local macOS (aarch64-apple-darwin20), R 4.4.2, `R CMD check --as-cran`
+
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 2 notes
 
-Maintainer: ‘Paul Govan <paul.govan2@gmail.com>’
-  
-  New submission
-  
-  Package was archived on CRAN
-  
-  CRAN repository db overrides:
-    X-CRAN-Comment: Archived on 2026-05-17 as issues were not corrected
-      in time
-      
-* Issues have been addressed and the package is being resubmitted.
+* checking for future file timestamps ... NOTE
+  unable to verify current time
+
+* checking HTML version of manual ... NOTE
+  Error: <main> is not recognized!
+
+Both notes are specific to the local machine: it could not reach the time
+server, and the HTML Tidy that ships with macOS predates HTML5.
 
 ## Reverse dependencies
 

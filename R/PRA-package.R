@@ -8,9 +8,9 @@
 #' @section Key modules:
 #' \describe{
 #'   \item{**Monte Carlo Simulation** (`mcs()`)}{
-#'     Propagates schedule or cost uncertainty through a triangular distribution
-#'     model using `mc2d`. Returns an S3 object with `print`, `summary` and
-#'     `plot` methods.}
+#'     Simulates total cost or duration from normal, triangular or uniform task
+#'     distributions, optionally correlated. Returns an S3 object with `print`,
+#'     `summary` and `plot` methods.}
 #'   \item{**Second Moment Method** (`smm()`)}{
 #'     Analytical first- and second-moment propagation of uncertainty without
 #'     simulation. Returns an S3 object with `print`, `summary` and `plot`
@@ -29,21 +29,24 @@
 #'     cumulative cost or progress data using nonlinear least squares
 #'     (`minpack.lm`).}
 #'   \item{**Bayesian Risk Inference** (`risk_prob()`, `risk_post_prob()`)}{
-#'     Beta-Binomial conjugate updating for risk event probabilities.}
+#'     Risk event probabilities from root causes combined with a noisy-OR, and
+#'     their update once some causes are observed.}
 #'   \item{**Correlation Matrices** (`cor_matrix()`)}{
-#'     Constructs valid positive-definite correlation matrices for use in
-#'     multivariate simulations.}
+#'     Computes the sample correlation matrix of independent draws from the
+#'     supplied distributions, as a near-independent baseline or test input. It
+#'     does not estimate dependence between tasks.}
 #'   \item{**Design Structure Matrix** (`parent_dsm()`, `grandparent_dsm()`)}{
-#'     Derives direct (parent) and indirect (grandparent) dependency structure
-#'     matrices from a binary adjacency matrix. Returns an S3 object with
+#'     Counts the resources (parent) or risks (grandparent) shared by each pair
+#'     of tasks, from a resource-task matrix and, for the grandparent, a
+#'     risk-resource matrix. Returns an S3 object with
 #'     `print`, `summary` and `plot` methods.}
 #'   \item{**Critical Path and Schedule Risk Analysis** (`project_schedule()`,
-#'     `cpm()`, `sra()`)}{
+#'     `cpm()`, `sra()`, `joint_confidence()`)}{
 #'     Deterministic critical path method with FS/SS/FF/SF links and lags, and
 #'     Monte Carlo schedule risk analysis of resource-loaded schedules:
 #'     uncertain durations and resource productivity, discrete risk events,
 #'     optional resource leveling, criticality and cruciality indices, cost
-#'     S-curves and resource profiles. Each returns an S3 object with `print`,
+#'     S-curves, resource profiles and joint cost and schedule confidence. Each returns an S3 object with `print`,
 #'     `summary` and `plot` methods.}
 #'   \item{**Probabilistic Networks** (`prob_net()`, `prob_net_sim()`,
 #'     `prob_net_learn()`, `prob_net_update()`)}{

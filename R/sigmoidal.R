@@ -521,6 +521,73 @@ print.summary.pra_sigmoidal_fit <- function(x, ...) {
 }
 
 
+#' Predict from a sigmoidal model fit.
+#'
+#' Predicts from the fitted object alone, optionally with confidence bounds. The
+#' model type and the name of the time column are recovered from the fit.
+#'
+#' @param object An object of class `"pra_sigmoidal_fit"` returned by
+#'   [fit_sigmoidal()].
+#' @param newdata Optional data frame or list of new time values. The column may
+#'   have the name used in [fit_sigmoidal()] or be called `x`; if both are
+#'   present the original name is used. If omitted, predictions are made at the
+#'   observed time values.
+#' @param conf_level Confidence level for the bounds, for example `0.95`. If
+#'   `NULL` (default), no bounds are computed.
+#' @param ... Additional arguments (not used).
+#' @return If `conf_level` is `NULL`, a numeric vector of predictions. Otherwise
+#'   a data frame with columns `x`, `pred`, `lwr` and `upr`, as returned by
+#'   [predict_sigmoidal()].
+#' @seealso [predict_sigmoidal()], which takes the model type explicitly.
+#' @srrstats {G1.4} *Documented with roxygen2.*
+#' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
+#' @examples
+#' data <- data.frame(time = 1:10, completion = c(
+#'   5, 15, 40, 60, 70, 75, 80, 85, 90, 95
+#' ))
+#' fit <- fit_sigmoidal(data, "time", "completion", "logistic")
+#' predict(fit, data.frame(time = 11:12))
+#' predict(fit, data.frame(time = 11:12), conf_level = 0.95)
+#' @export
+#' @method predict pra_sigmoidal_fit
+predict.pra_sigmoidal_fit <- function(object, newdata = NULL,
+                                      conf_level = NULL, ...) {
+  ctx <- sigmoidal_context(object)
+  if (is.null(newdata)) {
+    if (is.null(conf_level)) return(as.vector(stats::fitted(object)))
+    if (is.null(ctx)) {
+      stop("newdata is required because the fitted data could not be recovered.")
+    }
+    x <- ctx$data[[ctx$x_col]]
+  } else {
+    if (!is.list(newdata)) {
+      stop("newdata must be a data frame or list of time values.")
+    }
+    # predict.nls() falls back to the training data when the column it needs is
+    # missing, so a missing column has to be caught here.
+    cols <- unique(c(ctx$x_col, "x"))
+    found <- cols[cols %in% names(newdata)]
+    if (length(found) == 0) {
+      stop(paste0(
+        "newdata must contain a time column named ",
+        paste0("'", cols, "'", collapse = " or "), "."
+      ))
+    }
+    x <- newdata[[found[1]]]
+  }
+
+  if (is.null(conf_level)) {
+    obj <- object
+    class(obj) <- setdiff(class(obj), "pra_sigmoidal_fit")
+    return(stats::predict(obj, newdata = data.frame(x = x)))
+  }
+  # Pearl and logistic share one parameterization, so the coefficient names are
+  # enough to choose the gradient.
+  model_type <- if ("A" %in% names(stats::coef(object))) "gompertz" else "logistic"
+  predict_sigmoidal(object, x, model_type, conf_level = conf_level)
+}
+
+
 #' Plot a sigmoidal model fit.
 #'
 #' Plots the observed data with the fitted sigmoidal curve and, optionally, a

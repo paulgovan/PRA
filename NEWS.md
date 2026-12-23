@@ -25,12 +25,18 @@
   value of a severity node. `sra()` reports per-node statistics in
   `risk_net_stats`. Adding a network leaves earlier random draws unchanged
   for a given seed.
+- **Joint cost and schedule confidence.** `joint_confidence()` takes an `sra()`
+  result and gives the probability of meeting a finish date and a budget
+  together, along with the finish and cost pairs that reach a chosen joint
+  confidence level (70% by default). The finish may be a calendar date. It has `print()`, `summary()` and `plot()`
+  methods, and `summary()` of an `sra()` result now reports the joint
+  probability of meeting the deterministic plan.
 - New plot views: network diagrams with the critical path or criticality
   shading, Gantt charts with float or P10-P90 finish ranges, the finish
   histogram and cumulative probability curve, tornado charts by cruciality,
   criticality, SSI, sensitivity or risk impact, the cost S-curve, and resource
   histograms against capacity. Axes show dates when a start date is given.
-- New MCP tools `cpm_tool` and `sra_tool`, and a `pra-schedule-risk` agent
+- New MCP tools `cpm_tool`, `sra_tool` and `joint_confidence_tool`, and a `pra-schedule-risk` agent
   skill. `contingency_tool` also accepts the latest `sra_tool` result.
 - `building_project` gains a resource-loaded schedule: activities with
   overlapping SS/FF logic, resources with capacities and rates, assignments,
@@ -39,6 +45,31 @@
 - New vignette, `vignette("schedule-risk", package = "PRA")`.
 - `plot.prob_net()` now shares its layered layout with the schedule network
   plots; the drawing is unchanged.
+- `mcs()` and `sensitivity()` now validate every task distribution. Missing
+  parameters, a negative `sd` and a uniform with `min > max` are errors naming
+  the offending task; `sensitivity()` previously returned plausible but
+  meaningless indices for a negative `sd`. A triangular that is not
+  `a <= b <= c` is an error in `mcs()` and a warning in `sensitivity()`, whose
+  indices do not depend on the order. `sensitivity()` also explains when the
+  total variance is zero, and no longer fails on a single task with a variance
+  below 1. The `sensitivity()` example now uses the
+  documented (min, mode, max) order.
+- `contingency()` now errors when its input has no usable `total_distribution`,
+  instead of returning `NA`, and requires `phigh` and `pbase` to be single
+  values.
+- `prob_net_sim()` treats a discrete node with a single value as a constant.
+  Values above 1 previously failed, because `sample()` reads a single number `n`
+  as `1:n`. It also no longer fails on aggregate nodes when
+  `num_samples = 1`, and it and `prob_net_learn()` now check `num_samples`.
+- New `predict()` method for sigmoidal fits. `conf_level` now returns confidence
+  bounds instead of being silently ignored, and `newdata` may use the original
+  time column name, which previously returned the fitted values rather than
+  predictions at the new times.
+- Round finishes and costs, such as 9,000,000, are no longer printed in scientific
+  notation by the schedule print methods.
+- Documentation: the reference index on the website is grouped by topic, and the
+  package overview now describes `mcs()`, `cor_matrix()`, the design structure
+  matrices and `risk_prob()` (a noisy-OR, not Beta-Binomial updating) correctly.
 
 ## v0.7.0
 - **Every returned class now implements `print()`, `summary()` and `plot()`.**

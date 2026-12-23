@@ -119,7 +119,9 @@ the square of the number of activities, so large leveled models may need
 fewer iterations.
 
 The returned object carries \code{total_distribution}, so \code{\link[=contingency]{contingency()}}
-applies directly to schedule contingency.
+applies directly to schedule contingency. Finish and cost are simulated
+together, so \code{\link[=joint_confidence]{joint_confidence()}} gives the probability of meeting both a
+date and a budget.
 }
 \examples{
 activities <- data.frame(id = c("A", "B", "C", "D"), duration = c(3, 5, 4, 2))

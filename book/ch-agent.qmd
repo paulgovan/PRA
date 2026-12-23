@@ -95,7 +95,7 @@ list.files(system.file("skills", package = "PRA"))
 | `pra-bayesian-risk` | Risk probability & cost | `risk_prob_tool`, `risk_post_prob_tool`, `cost_pdf_tool`, `cost_post_pdf_tool` |
 | `pra-learning-curves` | S-curve fitting/forecasts | `fit_and_predict_sigmoidal_tool` |
 | `pra-dsm` | Task dependency structure | `parent_dsm_tool`, `grandparent_dsm_tool` |
-| `pra-schedule-risk` | Critical path and schedule risk | `cpm_tool`, `sra_tool` |
+| `pra-schedule-risk` | Critical path and schedule risk | `cpm_tool`, `sra_tool`, `joint_confidence_tool` |
 
 ## From Request to Tool Call
 
@@ -159,6 +159,9 @@ A typical agent workflow chains tools the same way you would chain functions: `m
 | `cost_pdf_tool` / `cost_post_pdf_tool` | Prior / posterior cost distributions |
 | `fit_and_predict_sigmoidal_tool` | Sigmoidal learning curve fit and prediction |
 | `parent_dsm_tool` / `grandparent_dsm_tool` | Design Structure Matrices |
+| `cpm_tool` | Critical path of a schedule network |
+| `sra_tool` | Monte Carlo schedule risk analysis |
+| `joint_confidence_tool` | Chance of meeting a finish and a budget together, from the last `sra_tool` run |
 
 ## Summary
 

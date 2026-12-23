@@ -37,7 +37,9 @@ PRA can be used as a traditional R package with direct function calls, or driven
 * [Design Structure Matrices](https://paulgovan.github.io/PRA/book/ch-dsm.html)
 * [Probabilistic Networks](https://paulgovan.github.io/PRA/book/ch-network.html)
 * [Bayesian Methods](https://paulgovan.github.io/PRA/book/ch-bayes.html)
-* [Critical Path & Schedule Risk Analysis](https://paulgovan.github.io/PRA/articles/schedule-risk.html) of resource-loaded schedules
+* [Critical Path & Schedule Risk Analysis](https://paulgovan.github.io/PRA/articles/schedule-risk.html)
+  of resource-loaded schedules, including joint cost and schedule
+  confidence
 
 ### AI Agent Integration
 

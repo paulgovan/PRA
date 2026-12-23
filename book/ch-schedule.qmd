@@ -162,6 +162,22 @@ The leveled plan of `r leveled$finish` weeks has a probability of only `r round(
 contingency(risk, phigh = 0.80, pbase = 0.50)
 ```
 
+### On Time *and* On Budget
+
+A client rarely wants only one of the two. Because each iteration simulates finish and cost together, `joint_confidence()` can count how often the project meets both:
+
+```{r}
+jcl <- joint_confidence(risk)
+jcl
+```
+
+The joint probability can never exceed the smaller of the two separate ones. For the same reason, don't sell a P70 finish and a P70 budget as a "70% plan": the pair that reaches 70% *joint* confidence sits at a higher percentile. The 70% level itself comes from NASA, which budgets its larger projects that way [@nasa2015].
+
+```{r}
+#| fig-cap: "Simulated finish and cost, colored by which deterministic targets each iteration meets. The red line traces the pairs with 70% joint confidence; the diamond is the balanced pair."
+plot(jcl)
+```
+
 ### What Drives the Finish?
 
 Knowing the finish distribution isn't enough; you need to know where to act. `sra()` measures each activity four ways:

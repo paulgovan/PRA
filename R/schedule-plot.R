@@ -2,16 +2,23 @@
 # analysis results. Drawing primitives live in plot-utils.R.
 
 
+# Internal: calendar days per time unit, or NULL when the unit is not a day or a
+# week and so has no fixed length.
+sched_unit_days <- function(project) {
+  switch(tolower(project$time_unit),
+    day = , days = 1,
+    week = , weeks = 7,
+    NULL
+  )
+}
+
+
 # Internal: x-axis drawer that labels times as dates when the schedule has a
 # start date and a day- or week-based time unit; NULL (numeric axis)
 # otherwise. Dates are calendar dates: working calendars are not modelled.
 sched_axis_fn <- function(project) {
   sd <- project$start_date
-  mult <- switch(tolower(project$time_unit),
-    day = , days = 1,
-    week = , weeks = 7,
-    NULL
-  )
+  mult <- sched_unit_days(project)
   if (is.null(sd) || is.null(mult)) return(NULL)
   function() {
     at <- pretty(graphics::par("usr")[1:2])

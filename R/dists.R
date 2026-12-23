@@ -122,3 +122,25 @@ validate_dist_spec <- function(dist, what) {
   }
   invisible(TRUE)
 }
+
+
+# Internal: validate the `task_dists` argument shared by mcs() and
+# sensitivity(), which accept normal, triangular and uniform tasks. Without
+# this check a negative sd reaches the variance formulas in sensitivity() and
+# yields plausible but meaningless shares.
+validate_task_specs <- function(task_dists,
+                                allow = c("normal", "triangular", "uniform")) {
+  for (i in seq_along(task_dists)) {
+    dist <- task_dists[[i]]
+    what <- paste0("task_dists[[", i, "]]")
+    type <- if (is.list(dist)) dist$type
+    if (is.character(type) && length(type) == 1 && !type %in% allow) {
+      stop(paste0(
+        "Unsupported distribution type. ", what, " has type '", type,
+        "'; use one of: ", paste(allow, collapse = ", ")
+      ))
+    }
+    validate_dist_spec(dist, what)
+  }
+  invisible(TRUE)
+}

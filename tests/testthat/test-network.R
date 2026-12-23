@@ -846,3 +846,61 @@ test_that("prob_net methods handle an empty network (G5.8)", {
 
   expect_message(plot(empty), "Nothing to plot")
 })
+
+test_that("a single-valued discrete node is a point mass at that value", {
+  point <- function(v) list(type = "discrete", values = v, probs = 1)
+  no_links <- data.frame(source = character(0), target = character(0))
+  # sample(500, ...) treats a single number as 1:500.
+  for (v in c(500, 2.5, 1, 0, -3)) {
+    net <- prob_net(data.frame(id = "A"), no_links, list(A = point(v)))
+    expect_identical(prob_net_sim(net, 20)$A, rep(v, 20))
+  }
+
+  # The same holds inside a conditional branch and for an intervention.
+  net <- prob_net(
+    data.frame(id = c("A", "B")), data.frame(source = "A", target = "B"),
+    list(
+      A = list(type = "discrete", values = c(1, 0), probs = c(0.5, 0.5)),
+      B = list(type = "conditional", condition = "A",
+               true_dist = point(500), false_dist = point(100))
+    )
+  )
+  set.seed(1)
+  sim <- prob_net_sim(net, 200)
+  expect_equal(sim$B, ifelse(sim$A == 1, 500, 100))
+  done <- prob_net_update(net, update_distributions = list(A = point(1)))
+  expect_true(all(prob_net_sim(done, 50)$B == 500))
+})
+
+test_that("prob_net_sim draws a single sample from an aggregate node", {
+  net <- prob_net(
+    data.frame(id = c("A", "B", "C")),
+    data.frame(source = c("A", "B"), target = c("C", "C")),
+    list(
+      A = list(type = "normal", mean = 1, sd = 1),
+      B = list(type = "uniform", min = 0, max = 1),
+      C = list(type = "aggregate", nodes = c("A", "B"))
+    )
+  )
+  set.seed(1)
+  one <- prob_net_sim(net, 1)
+  expect_equal(nrow(one), 1)
+  expect_equal(one$C, one$A + one$B)
+})
+
+test_that("network simulation validates num_samples (G5.2b)", {
+  net <- prob_net(data.frame(id = "A"),
+                  data.frame(source = character(0), target = character(0)),
+                  list(A = list(type = "discrete", values = c(0, 1), probs = c(0.5, 0.5))))
+  for (f in list(prob_net_sim, prob_net_learn)) {
+    expect_error(f(net, num_samples = "a"), "num_samples must be a single number")
+    expect_error(f(net, num_samples = c(1, 2)), "num_samples must be a single number")
+    expect_error(f(net, num_samples = NaN), "num_samples must not be NaN")
+    expect_error(f(net, num_samples = NA_real_), "num_samples must not be NA")
+    expect_error(f(net, num_samples = Inf), "num_samples must not be infinite")
+    for (v in c(-5, 0, 1.5)) {
+      expect_error(f(net, num_samples = v), "num_samples must be a positive whole number")
+    }
+    expect_equal(nrow(f(net, num_samples = 5)), 5)
+  }
+})
