@@ -69,7 +69,9 @@ result is the input to <code><a href="cpm.html">cpm()</a></code> (deterministic 
 <span>  start_date <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  time_unit <span class="op">=</span> <span class="st">"periods"</span>,</span>
 <span>  risk_net <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  risk_effects <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  risk_effects <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  workdays <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  holidays <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -81,8 +83,9 @@ result is the input to <code><a href="cpm.html">cpm()</a></code> (deterministic 
 <dd><p>A data frame with one row per activity and columns <code>id</code>
 (required, unique), <code>name</code> (optional label, defaults to <code>id</code>), <code>duration</code>
 (non-negative baseline duration; may be <code>NA</code> for activities whose duration
-comes from a distribution or work assignments) and <code>fixed_cost</code>
-(optional non-resource cost, default 0).</p></dd>
+comes from a distribution or work assignments), <code>fixed_cost</code>
+(optional non-resource cost, default 0), and the optional date constraints
+<code>start_no_earlier</code> and <code>deadline</code> (<code>NA</code> for none; see Details).</p></dd>
 
 
 <dt id="arg-links">links<a class="anchor" aria-label="anchor" href="#arg-links"></a></dt>
@@ -129,13 +132,13 @@ copula, as in <code><a href="mcs.html">mcs()</a></code>.</p></dd>
 
 <dt id="arg-start-date">start_date<a class="anchor" aria-label="anchor" href="#arg-start-date"></a></dt>
 <dd><p>Optional project start <code>Date</code> (or a string coercible by
-<code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code>) used to label plot axes. Time is otherwise measured in
-abstract <code>time_unit</code>s from zero; calendars are not modelled.</p></dd>
+<code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code>). With a <code>time_unit</code> of days or weeks, results are also given as
+dates, and dates are accepted wherever a time is.</p></dd>
 
 
 <dt id="arg-time-unit">time_unit<a class="anchor" aria-label="anchor" href="#arg-time-unit"></a></dt>
 <dd><p>Character label for the time unit, such as <code>"days"</code> or
-<code>"weeks"</code>. Used for labels only.</p></dd>
+<code>"weeks"</code>.</p></dd>
 
 
 <dt id="arg-risk-net">risk_net<a class="anchor" aria-label="anchor" href="#arg-risk-net"></a></dt>
@@ -147,6 +150,16 @@ distribution.</p></dd>
 <dt id="arg-risk-effects">risk_effects<a class="anchor" aria-label="anchor" href="#arg-risk-effects"></a></dt>
 <dd><p>Optional list of effects linking <code>risk_net</code> nodes to
 resources; see Details.</p></dd>
+
+
+<dt id="arg-workdays">workdays<a class="anchor" aria-label="anchor" href="#arg-workdays"></a></dt>
+<dd><p>Optional working days of the week, as names (<code>"Mon"</code>) or
+numbers from 1 (Monday) to 7. <code>NULL</code> works every day. See Details.</p></dd>
+
+
+<dt id="arg-holidays">holidays<a class="anchor" aria-label="anchor" href="#arg-holidays"></a></dt>
+<dd><p>Optional vector of <code>Date</code>s, or text such as <code>"2027-12-25"</code>,
+on which no work is done.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -162,7 +175,8 @@ methods.</p>
     <p><strong>Durations.</strong> Every activity needs exactly one duration source:</p><ul><li><p>a fixed <code>duration</code> in <code>activities</code>;</p></li>
 <li><p>an entry in <code>duration_dists</code> (its <code>duration</code>, if also given, is used as
 the deterministic baseline; otherwise the baseline is the mode of a
-triangular or PERT distribution, or the mean of a normal or uniform one);</p></li>
+triangular or PERT distribution, the median of a lognormal one, or the mean
+of a normal or uniform one);</p></li>
 <li><p>work assignments (<code>work</code> in <code>assignments</code>), in which case the activity is
 <em>resource-driven</em>: its duration is the longest of <code>work / (units * productivity)</code> across its work assignments, with productivity 1 in the
 deterministic baseline. A resource-driven activity cannot also have a
@@ -206,10 +220,24 @@ ordinary productivity variation. Multipliers from several effects on one
 resource multiply together. Productivity multipliers must be positive and
 rate multipliers non-negative. Risk-network effects act for the whole
 project and are not applied to the deterministic baseline in <code><a href="cpm.html">cpm()</a></code>.</p>
+<p><strong>Date constraints.</strong> <code>start_no_earlier</code> holds an activity back until the given
+time, such as a delivery or permit date. <code>deadline</code> is the time an activity
+should be finished by. It never moves the schedule or changes the critical
+path; <code><a href="cpm.html">cpm()</a></code> reports the margin and <code><a href="sra.html">sra()</a></code> the probability of meeting it.
+Both columns take numbers of time units from the start or, for a dated
+schedule, dates.</p>
+<p><strong>Working calendar.</strong> With <code>workdays</code> or <code>holidays</code>, durations and lags are in
+working time: one <code>"days"</code> unit is a working day and one <code>"weeks"</code> unit is as
+many working days as <code>workdays</code> has. The calendar turns that time into dates
+and does not change durations, float or resource use. A finish date is the last
+day worked, so five days from a Monday finish on Friday. One calendar applies to
+the whole project; calendars for individual activities or resources are not
+supported.</p>
 <p><strong>Distributions.</strong> Distribution specifications use the same format as
 <code><a href="mcs.html">mcs()</a></code>: a list with a <code>type</code> of <code>"normal"</code> (<code>mean</code>, <code>sd</code>), <code>"triangular"</code>
-(<code>a</code> = min, <code>b</code> = mode, <code>c</code> = max), <code>"uniform"</code> (<code>min</code>, <code>max</code>) or <code>"pert"</code>
-(<code>a</code>, <code>b</code>, <code>c</code>, the Beta-PERT distribution). Sampled durations are
+(<code>a</code> = min, <code>b</code> = mode, <code>c</code> = max), <code>"uniform"</code> (<code>min</code>, <code>max</code>), <code>"pert"</code>
+(<code>a</code>, <code>b</code>, <code>c</code>, the Beta-PERT distribution) or <code>"lognormal"</code> (<code>meanlog</code>,
+<code>sdlog</code>, as in <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">stats::rlnorm()</a></code>). Sampled durations are
 truncated at zero. Productivity multipliers must use a bounded type
 (triangular, uniform or PERT) with a positive minimum.</p>
     </div>

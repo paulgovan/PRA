@@ -66,7 +66,14 @@ and the uncertainty in the cost S-curve and resource usage over time.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">sra</span><span class="op">(</span><span class="va">x</span>, num_sims <span class="op">=</span> <span class="fl">10000</span>, level <span class="op">=</span> <span class="cn">FALSE</span>, keep_samples <span class="op">=</span> <span class="cn">FALSE</span>, grid_n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">sra</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  num_sims <span class="op">=</span> <span class="fl">10000</span>,</span>
+<span>  level <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  keep_samples <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  grid_n <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  importance <span class="op">=</span> <span class="op">!</span><span class="va">level</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -93,6 +100,12 @@ finish, criticality and risk-occurrence matrices. Default <code>FALSE</code>.</p
 <dt id="arg-grid-n">grid_n<a class="anchor" aria-label="anchor" href="#arg-grid-n"></a></dt>
 <dd><p>Number of time points for the cost S-curve and resource
 profiles. Default 100.</p></dd>
+
+
+<dt id="arg-importance">importance<a class="anchor" aria-label="anchor" href="#arg-importance"></a></dt>
+<dd><p>Logical. Compute the effect of preventing each risk by
+rescheduling without it. Defaults to <code>TRUE</code> unless <code>level = TRUE</code>, where it
+multiplies the run time by the number of risks.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -123,21 +136,23 @@ deterministic finish.</p></dd>
 <dd><p>Data frame of per-activity results: deterministic
 start and finish, mean and standard deviation of duration, mean and
 P10/P50/P90 start and finish, criticality index, duration sensitivity,
-cruciality and SSI.</p></dd>
+cruciality and SSI, and, when any activity has a deadline,
+<code>prob_deadline</code>, the probability of meeting it.</p></dd>
 
 <dt>risk_stats</dt>
-<dd><p>Data frame of per-risk results: probability,
-simulated occurrence rate, finish impact, cost impact and rank by
-finish impact. Zero rows when there are no risks.</p></dd>
+<dd><p>Data frame of per-risk results: probability, simulated
+occurrence rate, <code>finish_effect</code> and <code>cost_effect</code> (drop in P80 when the
+risk is prevented; <code>NA</code> when <code>importance = FALSE</code>),
+<code>conditional_finish_impact</code>, <code>conditional_cost_impact</code> and rank. Zero rows
+when there are no risks.</p></dd>
 
 <dt>risk_net_stats</dt>
 <dd><p>When the schedule has a <code>risk_net</code>, a data frame
 with one row per network node: <code>kind</code> (<code>"event"</code> for nodes whose draws
 are all 0 or 1, otherwise <code>"continuous"</code>), <code>occurrence</code> and <code>mean</code> of
-its draws, <code>finish_impact</code> and <code>cost_impact</code> (mean when the event
-occurred minus mean when it did not; events only), <code>finish_sensitivity</code>
-and <code>cost_sensitivity</code> (Spearman correlation of the node with finish and
-cost) and <code>rank</code> by finish impact. <code>NULL</code> without a risk network.</p></dd>
+its draws, the same effect and conditional impact columns (events only),
+<code>finish_sensitivity</code> and <code>cost_sensitivity</code> (Spearman correlation of the
+node with finish and cost) and <code>rank</code>. <code>NULL</code> without a risk network.</p></dd>
 
 <dt>time_grid</dt>
 <dd><p>Time points used for the curves below.</p></dd>
@@ -179,17 +194,23 @@ the activity's duration standard deviation to the project finish standard
 deviation (PMI, 2009).</p></li>
 </ul><p>Measures based on duration spread are <code>NA</code> for activities whose duration
 never varies.</p>
-<p><strong>Risk measures.</strong> For each risk, the mean finish (and cost) in iterations
-where it occurred minus the mean in iterations where it did not; <code>NA</code> when
-the risk always or never occurred.</p>
+<p><strong>Risk measures.</strong> Each risk's <em>effect</em> is how far the P80 finish and P80 cost
+fall when that risk is prevented and everything else is left as drawn, which is
+what a response that eliminates the risk is worth (see <code><a href="sra_intervene.html">sra_intervene()</a></code>). Risks
+are ranked by it. The <em>conditional impact</em> is the mean finish (or cost) in
+iterations where the risk occurred minus the mean where it did not; it is <code>NA</code>
+when the risk always or never occurred. The two differ for risks that share a
+cause: the conditional impact credits a risk with the effects of others that
+tend to occur alongside it. Effects reschedule the project once per risk, so with
+<code>level = TRUE</code> they are computed only when <code>importance = TRUE</code>, and risks are
+otherwise ranked by conditional impact.</p>
 <p><strong>Risk networks.</strong> When the schedule has a <code>risk_net</code> (see
 <code><a href="project_schedule.html">project_schedule()</a></code>), its nodes are sampled jointly with <code><a href="prob_net_sim.html">prob_net_sim()</a></code>
 in every iteration, so risks that share a root cause occur together, and
 their <code>risk_effects</code> scale the productivity and cost rates of the resources
-they name. Because node statistics compare iterations where an event did and
-did not occur, a root cause's <code>finish_impact</code> includes the effects of every
-risk it drives, and a risk correlated with others through a shared cause is
-credited with part of their effects too.</p>
+they name. A root cause's effect includes every risk it drives. Only event
+nodes (0 or 1) have effects, since a severity has no natural "prevented" value;
+use <code><a href="sra_intervene.html">sra_intervene()</a></code> to set one.</p>
 <p><strong>Merge bias.</strong> Where paths converge, the finish is driven by the longest of
 several uncertain paths, so the mean simulated finish usually exceeds the
 deterministic finish even when every duration is symmetric. This is why a
@@ -291,12 +312,15 @@ earned value management. Springer, 2009.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res_net</span> <span class="op">&lt;-</span> <span class="fu">sra</span><span class="op">(</span><span class="va">proj_net</span>, num_sims <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res_net</span><span class="op">$</span><span class="va">risk_net_stats</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            id  kind occurrence   mean finish_impact cost_impact</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 SupplyChain event     0.2995 0.2995      1.425979    2690.066</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    Shortage event     0.3210 0.3210      1.958019    2794.433</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   finish_sensitivity cost_sensitivity rank</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1          0.4139164        0.6793854    2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2          0.5851144        0.7260997    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                  id  kind occurrence   mean finish_effect cost_effect</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> finish  SupplyChain event     0.2995 0.2995     0.5737102    1460.476</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> finish1    Shortage event     0.3210 0.3210     0.8553725    1179.439</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         conditional_finish_impact conditional_cost_impact finish_sensitivity</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> finish                   1.425979                2690.066          0.4139164</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> finish1                  1.958019                2794.433          0.5851144</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         cost_sensitivity rank</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> finish         0.6793854    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> finish1        0.7260997    1</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

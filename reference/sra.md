@@ -13,7 +13,14 @@ the uncertainty in the cost S-curve and resource usage over time.
 ## Usage
 
 ``` r
-sra(x, num_sims = 10000, level = FALSE, keep_samples = FALSE, grid_n = 100)
+sra(
+  x,
+  num_sims = 10000,
+  level = FALSE,
+  keep_samples = FALSE,
+  grid_n = 100,
+  importance = !level
+)
 ```
 
 ## Arguments
@@ -40,6 +47,12 @@ sra(x, num_sims = 10000, level = FALSE, keep_samples = FALSE, grid_n = 100)
 
   Number of time points for the cost S-curve and resource profiles.
   Default 100.
+
+- importance:
+
+  Logical. Compute the effect of preventing each risk by rescheduling
+  without it. Defaults to `TRUE` unless `level = TRUE`, where it
+  multiplies the run time by the number of risks.
 
 ## Value
 
@@ -79,23 +92,26 @@ An S3 object of class `"sra"`, a list with:
   Data frame of per-activity results: deterministic start and finish,
   mean and standard deviation of duration, mean and P10/P50/P90 start
   and finish, criticality index, duration sensitivity, cruciality and
-  SSI.
+  SSI, and, when any activity has a deadline, `prob_deadline`, the
+  probability of meeting it.
 
 - risk_stats:
 
   Data frame of per-risk results: probability, simulated occurrence
-  rate, finish impact, cost impact and rank by finish impact. Zero rows
-  when there are no risks.
+  rate, `finish_effect` and `cost_effect` (drop in P80 when the risk is
+  prevented; `NA` when `importance = FALSE`),
+  `conditional_finish_impact`, `conditional_cost_impact` and rank. Zero
+  rows when there are no risks.
 
 - risk_net_stats:
 
   When the schedule has a `risk_net`, a data frame with one row per
   network node: `kind` (`"event"` for nodes whose draws are all 0 or 1,
-  otherwise `"continuous"`), `occurrence` and `mean` of its draws,
-  `finish_impact` and `cost_impact` (mean when the event occurred minus
-  mean when it did not; events only), `finish_sensitivity` and
-  `cost_sensitivity` (Spearman correlation of the node with finish and
-  cost) and `rank` by finish impact. `NULL` without a risk network.
+  otherwise `"continuous"`), `occurrence` and `mean` of its draws, the
+  same effect and conditional impact columns (events only),
+  `finish_sensitivity` and `cost_sensitivity` (Spearman correlation of
+  the node with finish and cost) and `rank`. `NULL` without a risk
+  network.
 
 - time_grid:
 
@@ -152,9 +168,18 @@ methods.
 Measures based on duration spread are `NA` for activities whose duration
 never varies.
 
-**Risk measures.** For each risk, the mean finish (and cost) in
-iterations where it occurred minus the mean in iterations where it did
-not; `NA` when the risk always or never occurred.
+**Risk measures.** Each risk's *effect* is how far the P80 finish and
+P80 cost fall when that risk is prevented and everything else is left as
+drawn, which is what a response that eliminates the risk is worth (see
+[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)).
+Risks are ranked by it. The *conditional impact* is the mean finish (or
+cost) in iterations where the risk occurred minus the mean where it did
+not; it is `NA` when the risk always or never occurred. The two differ
+for risks that share a cause: the conditional impact credits a risk with
+the effects of others that tend to occur alongside it. Effects
+reschedule the project once per risk, so with `level = TRUE` they are
+computed only when `importance = TRUE`, and risks are otherwise ranked
+by conditional impact.
 
 **Risk networks.** When the schedule has a `risk_net` (see
 [`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md)),
@@ -162,10 +187,11 @@ its nodes are sampled jointly with
 [`prob_net_sim()`](https://paulgovan.github.io/PRA/reference/prob_net_sim.md)
 in every iteration, so risks that share a root cause occur together, and
 their `risk_effects` scale the productivity and cost rates of the
-resources they name. Because node statistics compare iterations where an
-event did and did not occur, a root cause's `finish_impact` includes the
-effects of every risk it drives, and a risk correlated with others
-through a shared cause is credited with part of their effects too.
+resources they name. A root cause's effect includes every risk it
+drives. Only event nodes (0 or 1) have effects, since a severity has no
+natural "prevented" value; use
+[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
+to set one.
 
 **Merge bias.** Where paths converge, the finish is driven by the
 longest of several uncertain paths, so the mean simulated finish usually
@@ -277,10 +303,13 @@ proj_net <- project_schedule(activities, links,
 )
 res_net <- sra(proj_net, num_sims = 2000)
 res_net$risk_net_stats
-#>            id  kind occurrence   mean finish_impact cost_impact
-#> 1 SupplyChain event     0.2995 0.2995      1.425979    2690.066
-#> 2    Shortage event     0.3210 0.3210      1.958019    2794.433
-#>   finish_sensitivity cost_sensitivity rank
-#> 1          0.4139164        0.6793854    2
-#> 2          0.5851144        0.7260997    1
+#>                  id  kind occurrence   mean finish_effect cost_effect
+#> finish  SupplyChain event     0.2995 0.2995     0.5737102    1460.476
+#> finish1    Shortage event     0.3210 0.3210     0.8553725    1179.439
+#>         conditional_finish_impact conditional_cost_impact finish_sensitivity
+#> finish                   1.425979                2690.066          0.4139164
+#> finish1                  1.958019                2794.433          0.5851144
+#>         cost_sensitivity rank
+#> finish         0.6793854    2
+#> finish1        0.7260997    1
 ```

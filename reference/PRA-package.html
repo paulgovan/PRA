@@ -55,8 +55,8 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.</p>
 
 
 <dl><dt><strong>Monte Carlo Simulation</strong> (<code><a href="mcs.html">mcs()</a></code>)</dt>
-<dd><p>Simulates total cost or duration from normal, triangular or uniform task
-distributions, optionally correlated. Returns an S3 object with <code>print</code>,
+<dd><p>Simulates total cost or duration from normal, lognormal, triangular,
+PERT or uniform task distributions, optionally correlated. Returns an S3 object with <code>print</code>,
 <code>summary</code> and <code>plot</code> methods.</p></dd>
 
 <dt><strong>Second Moment Method</strong> (<code><a href="smm.html">smm()</a></code>)</dt>
@@ -65,8 +65,10 @@ simulation. Returns an S3 object with <code>print</code>, <code>summary</code> a
 methods.</p></dd>
 
 <dt><strong>Earned Value Management</strong> (<code><a href="pv.html">pv()</a></code>, <code><a href="ev.html">ev()</a></code>, <code><a href="ac.html">ac()</a></code>, <code><a href="sv.html">sv()</a></code>, <code><a href="cv.html">cv()</a></code>,
-<code><a href="spi.html">spi()</a></code>, <code><a href="cpi.html">cpi()</a></code>, <code><a href="eac.html">eac()</a></code>, <code><a href="etc.html">etc()</a></code>, <code><a href="tcpi.html">tcpi()</a></code>, <code><a href="vac.html">vac()</a></code>)</dt>
-<dd><p>Full suite of EVM performance metrics and forecasting functions.</p></dd>
+<code><a href="spi.html">spi()</a></code>, <code><a href="cpi.html">cpi()</a></code>, <code><a href="eac.html">eac()</a></code>, <code><a href="etc.html">etc()</a></code>, <code><a href="tcpi.html">tcpi()</a></code>, <code><a href="vac.html">vac()</a></code>, <code><a href="earned_schedule.html">earned_schedule()</a></code>,
+<code><a href="earned_value.html">earned_value()</a></code>, <code><a href="cost_baseline.html">cost_baseline()</a></code>)</dt>
+<dd><p>EVM performance metrics and forecasts from period totals, earned schedule,
+and earned value measured against a project schedule.</p></dd>
 
 <dt><strong>Contingency Analysis</strong> (<code><a href="contingency.html">contingency()</a></code>)</dt>
 <dd><p>Derives cost or schedule contingency from simulation output at a
@@ -97,13 +99,16 @@ risk-resource matrix. Returns an S3 object with
 <code>print</code>, <code>summary</code> and <code>plot</code> methods.</p></dd>
 
 <dt><strong>Critical Path and Schedule Risk Analysis</strong> (<code><a href="project_schedule.html">project_schedule()</a></code>,
-<code><a href="cpm.html">cpm()</a></code>, <code><a href="sra.html">sra()</a></code>, <code><a href="joint_confidence.html">joint_confidence()</a></code>)</dt>
+<code><a href="schedule_update.html">schedule_update()</a></code>, <code><a href="cpm.html">cpm()</a></code>, <code><a href="sra.html">sra()</a></code>, <code><a href="sra_intervene.html">sra_intervene()</a></code>,
+<code><a href="joint_confidence.html">joint_confidence()</a></code>)</dt>
 <dd><p>Deterministic critical path method with FS/SS/FF/SF links and lags, and
 Monte Carlo schedule risk analysis of resource-loaded schedules:
 uncertain durations and resource productivity, discrete risk events,
 optional resource leveling, criticality and cruciality indices, cost
-S-curves, resource profiles and joint cost and schedule confidence. Each returns an S3 object with <code>print</code>,
-<code>summary</code> and <code>plot</code> methods.</p></dd>
+S-curves, resource profiles, comparison of risk responses, and joint cost
+and schedule confidence. Supports working calendars, date constraints and
+progress. Each returns an S3 object with <code>print</code>, <code>summary</code> and <code>plot</code>
+methods.</p></dd>
 
 <dt><strong>Probabilistic Networks</strong> (<code><a href="prob_net.html">prob_net()</a></code>, <code><a href="prob_net_sim.html">prob_net_sim()</a></code>,
 <code><a href="prob_net_learn.html">prob_net_learn()</a></code>, <code><a href="prob_net_update.html">prob_net_update()</a></code>)</dt>

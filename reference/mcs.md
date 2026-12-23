@@ -20,12 +20,17 @@ mcs(num_sims, task_dists, cor_mat = NULL)
 
   A list of lists describing each task distribution with its parameters.
   Each task distribution should be specified as a list with a "type"
-  field (indicating the distribution type: "normal", "triangular", or
-  "uniform") and the corresponding parameters: for "normal" (mean, sd),
-  for "triangular" (a, b, c), and for "uniform" (min, max). For example:
-  list( list(type = "normal", mean = 10, sd = 2), list(type =
+  field (indicating the distribution type: "normal", "triangular",
+  "uniform", "pert", or "lognormal") and the corresponding parameters:
+  for "normal" (mean, sd), for "triangular" and "pert" (a = minimum, b =
+  most likely, c = maximum), for "uniform" (min, max), and for
+  "lognormal" (meanlog, sdlog), the mean and standard deviation of the
+  logarithm as in
+  [`stats::rlnorm()`](https://rdrr.io/r/stats/Lognormal.html). For
+  example: list( list(type = "normal", mean = 10, sd = 2), list(type =
   "triangular", a = 5, b = 10, c = 15), list(type = "uniform", min = 8,
-  max = 12) )
+  max = 12), list(type = "pert", a = 5, b = 10, c = 15), list(type =
+  "lognormal", meanlog = 2, sdlog = 0.3) )
 
 - cor_mat:
 

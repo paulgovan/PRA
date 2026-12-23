@@ -77,7 +77,10 @@ resource-leveled against the capacity of each capacity-limited resource.</p>
     <p>An S3 object of class <code>"cpm"</code>, a list with:</p><dl><dt>activities</dt>
 <dd><p>Data frame with one row per activity: <code>id</code>, <code>name</code>,
 <code>duration</code>, <code>ES</code>, <code>EF</code>, <code>LS</code>, <code>LF</code>, <code>total_float</code>, <code>free_float</code> and
-<code>critical</code>.</p></dd>
+<code>critical</code>. When any activity has a deadline, also <code>deadline</code> and
+<code>deadline_margin</code> (deadline minus <code>EF</code>, negative when missed); when the
+schedule has a <code>start_date</code> and a <code>time_unit</code> of days or weeks, also
+<code>start_date</code> and <code>finish_date</code>.</p></dd>
 
 <dt>finish</dt>
 <dd><p>Project finish time.</p></dd>
@@ -111,6 +114,9 @@ constraint of each outgoing link. Total float is late start minus early
 start, and an activity is critical when its total float is zero (within a
 small numerical tolerance). Free float is the slack before an activity
 delays any successor's early dates.</p>
+<p><strong>Progress.</strong> For a schedule with progress from <code><a href="schedule_update.html">schedule_update()</a></code>, completed
+activities keep their actual dates, are never critical and have <code>NA</code> float, and
+the remaining work is scheduled from the status date.</p>
 <p><strong>Resource leveling.</strong> With <code>level = TRUE</code> activities are scheduled by the
 serial schedule-generation scheme (Kolisch, 1996): repeatedly take the
 eligible activity with the smallest unconstrained late start and place it at

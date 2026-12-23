@@ -54,11 +54,14 @@ corresponding test file under `tests/testthat/`:
 | Critical Path Method | `cpm.R` | [`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md) |
 | Schedule Risk Analysis | `sra.R` | [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) |
 | Joint Confidence | `joint.R` | [`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md) |
+| Risk Responses | `intervene.R` | [`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md) |
+| Progress | `progress.R` | [`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md) |
+| Earned Schedule | `earned-schedule.R` | [`earned_schedule()`](https://paulgovan.github.io/PRA/reference/earned_schedule.md), [`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md), [`cost_baseline()`](https://paulgovan.github.io/PRA/reference/cost_baseline.md) |
 
 Schedule internals: `schedule-engine.R` (vectorized CPM passes,
-serial-SGS leveling, driving-path trace, time-phasing), `dists.R`
-(distribution specs shared with
-[`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md)),
+serial-SGS leveling, driving-path trace, time-phasing), `calendar.R`
+(working time to and from dates), `dists.R` (distribution specs shared
+with [`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md)),
 `schedule-plot.R` (plot methods; drawing primitives in `plot-utils.R`).
 
 ## Key Conventions

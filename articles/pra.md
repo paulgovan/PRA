@@ -474,7 +474,11 @@ logic and shared resources.
 schedule network itself: they run the critical path method in every
 Monte Carlo iteration, optionally level resources against capacity, and
 report criticality indices, risk-event impacts, cost S-curves and
-resource profiles. See
+resource profiles.
+[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
+compares risk responses, and
+[`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md)
+reschedules the remaining work of a project under way. See
 [`vignette("schedule-risk", package = "PRA")`](https://paulgovan.github.io/PRA/articles/schedule-risk.md)
 for a worked example on `building_project`.
 
@@ -587,6 +591,25 @@ The Estimate to Complete (ETC) gives the projected cost of the remaining
 work under the typical-method efficiency assumption, and the negative
 Variance at Completion (VAC) confirms the project is tracking toward a
 budget overrun rather than an underrun.
+
+SV and SPI measure schedule performance in cost, and both return to “on
+plan” once the work is finished, however late. Earned schedule ([Lipke
+2003](#ref-Lipke2003)) measures it in time instead, as the point at
+which the plan would have earned what has been earned so far:
+
+``` r
+
+earned_schedule(c(0.1, 0.25, 0.5, 0.75, 1), actual_per_complete = 0.4, time_period = 3)
+#> Earned Schedule
+#> Earned schedule: 2.6 periods of work, after 3 elapsed (5 planned in all) 
+#> SV(t): -0.4 periods (late)   SPI(t): 0.87 
+#> Forecast duration at this pace: 5.77 
+#> Pace needed to finish on time (TSPI): 1.2
+```
+
+For a project with an activity schedule,
+[`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md)
+takes the planned value from the schedule itself.
 
 ## Learning Curves
 
@@ -1192,14 +1215,13 @@ dedicated resource to at least one of the three tasks.
 large-language-model (LLM) agents through the Model Context Protocol
 (MCP) ([Anthropic 2024](#ref-MCP2024)).
 [`pra_mcp_server()`](https://paulgovan.github.io/PRA/reference/pra_mcp_server.md)
-starts a server that advertises fifteen tools spanning Monte Carlo
+starts a server that advertises eighteen tools spanning Monte Carlo
 simulation, the second moment method, critical path and schedule risk
 analysis, contingency and sensitivity analysis, EVM, noisy-OR risk
-inference and updating, cost distributions, learning curves, and DSM, so
-that MCP-compatible clients can invoke them as native tools. The
-[probabilistic network functions](#sec-network) are not currently
-exposed as tools and are called directly from R. The server is
-registered in Claude Code with a single shell command:
+inference and updating, [probabilistic networks](#sec-network), cost
+distributions, learning curves, and DSM, so that MCP-compatible clients
+can invoke them as native tools. The server is registered in Claude Code
+with a single shell command:
 
     claude mcp add -s project pra -- Rscript -e "PRA::pra_mcp_server()"
 
@@ -1448,11 +1470,11 @@ book are at <https://paulgovan.github.io/PRA/>.
 
 Several limitations apply. First, schedule-network analysis
 ([`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md) and
-[`sra()`](https://paulgovan.github.io/PRA/reference/sra.md)) measures
-time in abstract units from a common start: working calendars, date
-constraints and probabilistic branching are not modelled, and resource
-leveling uses a single priority rule (smallest late start) rather than
-an optimizing scheduler. Second,
+[`sra()`](https://paulgovan.github.io/PRA/reference/sra.md)) applies one
+working calendar to the whole project: calendars for individual
+activities or resources and probabilistic branching are not modelled,
+and resource leveling uses a single priority rule (smallest late start)
+rather than an optimizing scheduler. Second,
 [`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md) induces task
 correlation through the Cholesky decomposition of the correlation
 matrix, which preserves every marginal exactly, but which fixes the
@@ -1542,6 +1564,9 @@ Iooss, Bertrand, Sébastien Da Veiga, Alexandre Janon, and Gilles Pujol.
 
 Kelley, Dan. 2023. *Plan: Tools for Project Planning*.
 <https://CRAN.R-project.org/package=plan>.
+
+Lipke, Walter. 2003. “Schedule Is Different.” *The Measurable News*,
+31–34.
 
 Luedeling, Eike, Lutz Goehring, Katja Schiffers, Cory Whitney, and
 Eduardo Fernandez. 2023. *decisionSupport: Quantitative Support of

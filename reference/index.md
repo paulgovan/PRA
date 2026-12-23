@@ -24,15 +24,28 @@ schedule confidence.
 - [`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md)
   : Build a Project Schedule for Critical Path and Schedule Risk
   Analysis.
+- [`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md)
+  : Update a Schedule with Progress.
 - [`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md) : Critical
   Path Method.
 - [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) : Schedule
   Risk Analysis.
+- [`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
+  : Compare Risk Responses on a Schedule.
 - [`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md)
   : Joint Cost and Schedule Confidence.
 
 ## Earned value management
 
+Performance and forecasts from period totals, or against a project
+schedule.
+
+- [`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md)
+  : Earned Value Management Against a Schedule Baseline.
+- [`cost_baseline()`](https://paulgovan.github.io/PRA/reference/cost_baseline.md)
+  : Cost Baseline of a Schedule.
+- [`earned_schedule()`](https://paulgovan.github.io/PRA/reference/earned_schedule.md)
+  : Earned Schedule.
 - [`pv()`](https://paulgovan.github.io/PRA/reference/pv.md) : Planned
   Value (PV).
 - [`ev()`](https://paulgovan.github.io/PRA/reference/ev.md) : Earned
@@ -119,6 +132,10 @@ Print, summary, plot and predict methods for the classes above.
   : Print critical path method results.
 - [`print(`*`<dsm>`*`)`](https://paulgovan.github.io/PRA/reference/print.dsm.md)
   : Print a DSM object.
+- [`print(`*`<earned_schedule>`*`)`](https://paulgovan.github.io/PRA/reference/print.earned_schedule.md)
+  : Print earned schedule results.
+- [`print(`*`<earned_value>`*`)`](https://paulgovan.github.io/PRA/reference/print.earned_value.md)
+  : Print earned value results.
 - [`print(`*`<joint_confidence>`*`)`](https://paulgovan.github.io/PRA/reference/print.joint_confidence.md)
   : Print joint cost and schedule confidence.
 - [`print(`*`<mcs>`*`)`](https://paulgovan.github.io/PRA/reference/print.mcs.md)
@@ -133,10 +150,16 @@ Print, summary, plot and predict methods for the classes above.
   : Print method for SMM results.
 - [`print(`*`<sra>`*`)`](https://paulgovan.github.io/PRA/reference/print.sra.md)
   : Print schedule risk analysis results.
+- [`print(`*`<sra_intervention>`*`)`](https://paulgovan.github.io/PRA/reference/print.sra_intervention.md)
+  : Print a comparison of risk responses.
 - [`print(`*`<summary.cpm>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.cpm.md)
   : Print a critical path method summary.
 - [`print(`*`<summary.dsm>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.dsm.md)
   : Print a DSM summary.
+- [`print(`*`<summary.earned_schedule>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.earned_schedule.md)
+  : Print an earned schedule summary.
+- [`print(`*`<summary.earned_value>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.earned_value.md)
+  : Print an earned value summary.
 - [`print(`*`<summary.joint_confidence>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.joint_confidence.md)
   : Print a joint cost and schedule confidence summary.
 - [`print(`*`<summary.mcs>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.mcs.md)
@@ -151,10 +174,16 @@ Print, summary, plot and predict methods for the classes above.
   : Print a Second Moment Method summary.
 - [`print(`*`<summary.sra>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.sra.md)
   : Print a schedule risk analysis summary.
+- [`print(`*`<summary.sra_intervention>`*`)`](https://paulgovan.github.io/PRA/reference/print.summary.sra_intervention.md)
+  : Print a summary of a risk response comparison.
 - [`summary(`*`<cpm>`*`)`](https://paulgovan.github.io/PRA/reference/summary.cpm.md)
   : Summarize critical path method results.
 - [`summary(`*`<dsm>`*`)`](https://paulgovan.github.io/PRA/reference/summary.dsm.md)
   : Summarize a DSM object.
+- [`summary(`*`<earned_schedule>`*`)`](https://paulgovan.github.io/PRA/reference/summary.earned_schedule.md)
+  : Summarize earned schedule results.
+- [`summary(`*`<earned_value>`*`)`](https://paulgovan.github.io/PRA/reference/summary.earned_value.md)
+  : Summarize earned value results.
 - [`summary(`*`<joint_confidence>`*`)`](https://paulgovan.github.io/PRA/reference/summary.joint_confidence.md)
   : Summarize joint cost and schedule confidence.
 - [`summary(`*`<mcs>`*`)`](https://paulgovan.github.io/PRA/reference/summary.mcs.md)
@@ -169,10 +198,16 @@ Print, summary, plot and predict methods for the classes above.
   : Summarize Second Moment Method results.
 - [`summary(`*`<sra>`*`)`](https://paulgovan.github.io/PRA/reference/summary.sra.md)
   : Summarize schedule risk analysis results.
+- [`summary(`*`<sra_intervention>`*`)`](https://paulgovan.github.io/PRA/reference/summary.sra_intervention.md)
+  : Summarize a comparison of risk responses.
 - [`plot(`*`<cpm>`*`)`](https://paulgovan.github.io/PRA/reference/plot.cpm.md)
   : Plot critical path method results.
 - [`plot(`*`<dsm>`*`)`](https://paulgovan.github.io/PRA/reference/plot.dsm.md)
   : Plot a DSM heatmap.
+- [`plot(`*`<earned_schedule>`*`)`](https://paulgovan.github.io/PRA/reference/plot.earned_schedule.md)
+  : Plot earned schedule results.
+- [`plot(`*`<earned_value>`*`)`](https://paulgovan.github.io/PRA/reference/plot.earned_value.md)
+  : Plot earned value results.
 - [`plot(`*`<joint_confidence>`*`)`](https://paulgovan.github.io/PRA/reference/plot.joint_confidence.md)
   : Plot joint cost and schedule confidence.
 - [`plot(`*`<mcs>`*`)`](https://paulgovan.github.io/PRA/reference/plot.mcs.md)
@@ -187,6 +222,8 @@ Print, summary, plot and predict methods for the classes above.
   : Plot Second Moment Method results.
 - [`plot(`*`<sra>`*`)`](https://paulgovan.github.io/PRA/reference/plot.sra.md)
   : Plot schedule risk analysis results.
+- [`plot(`*`<sra_intervention>`*`)`](https://paulgovan.github.io/PRA/reference/plot.sra_intervention.md)
+  : Plot a comparison of risk responses.
 - [`plot_sigmoidal()`](https://paulgovan.github.io/PRA/reference/plot_sigmoidal.md)
   : Plot a Fitted Sigmoidal Model.
 - [`predict(`*`<pra_sigmoidal_fit>`*`)`](https://paulgovan.github.io/PRA/reference/predict.pra_sigmoidal_fit.md)

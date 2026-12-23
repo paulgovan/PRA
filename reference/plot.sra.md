@@ -62,8 +62,10 @@ plot(
 - metric:
 
   For `type = "tornado"`: `"cruciality"` (default), `"criticality"`,
-  `"ssi"`, `"sensitivity"`, or `"risk"` for the finish impact of each
-  risk event.
+  `"ssi"`, `"sensitivity"`, or `"risk"` for how much preventing each
+  risk event would save (or its conditional finish impact when `x` was
+  run without `importance`; see
+  [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md)).
 
 - resource:
 

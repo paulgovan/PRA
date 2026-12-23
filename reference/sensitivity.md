@@ -18,7 +18,9 @@ sensitivity(task_dists, cor_mat = NULL)
 
   A list of lists describing each task distribution. Each inner list
   should contain the type of distribution and its parameters. Supported
-  distributions are "normal", "triangular", and "uniform".
+  distributions are "normal", "triangular", "uniform", "pert", and
+  "lognormal", specified as in
+  [`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md).
 
 - cor_mat:
 

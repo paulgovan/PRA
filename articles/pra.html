@@ -611,7 +611,10 @@ resources. <code><a href="../reference/project_schedule.html">project_schedule()
 <code><a href="../reference/sra.html">sra()</a></code> analyze the schedule network itself: they run the
 critical path method in every Monte Carlo iteration, optionally level
 resources against capacity, and report criticality indices, risk-event
-impacts, cost S-curves and resource profiles. See
+impacts, cost S-curves and resource profiles.
+<code><a href="../reference/sra_intervene.html">sra_intervene()</a></code> compares risk responses, and
+<code><a href="../reference/schedule_update.html">schedule_update()</a></code> reschedules the remaining work of a
+project under way. See
 <code><a href="../articles/schedule-risk.html">vignette("schedule-risk", package = "PRA")</a></code> for a worked
 example on <code>building_project</code>.</p>
 </div>
@@ -704,6 +707,19 @@ The Estimate to Complete (ETC) gives the projected cost of the remaining
 work under the typical-method efficiency assumption, and the negative
 Variance at Completion (VAC) confirms the project is tracking toward a
 budget overrun rather than an underrun.</p>
+<p>SV and SPI measure schedule performance in cost, and both return to
+“on plan” once the work is finished, however late. Earned schedule <span class="citation">(<a href="#ref-Lipke2003">Lipke 2003</a>)</span>
+measures it in time instead, as the point at which the plan would have
+earned what has been earned so far:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/earned_schedule.html">earned_schedule</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">1</span><span class="op">)</span>, actual_per_complete <span class="op">=</span> <span class="fl">0.4</span>, time_period <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Earned Schedule</span></span>
+<span><span class="co">#&gt; Earned schedule: 2.6 periods of work, after 3 elapsed (5 planned in all) </span></span>
+<span><span class="co">#&gt; SV(t): -0.4 periods (late)   SPI(t): 0.87 </span></span>
+<span><span class="co">#&gt; Forecast duration at this pace: 5.77 </span></span>
+<span><span class="co">#&gt; Pace needed to finish on time (TSPI): 1.2</span></span></code></pre></div>
+<p>For a project with an activity schedule, <code><a href="../reference/earned_value.html">earned_value()</a></code>
+takes the planned value from the schedule itself.</p>
 </div>
 <div class="section level2">
 <h2 id="sec-learning">Learning Curves<a class="anchor" aria-label="anchor" href="#sec-learning"></a>
@@ -728,12 +744,12 @@ or
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
 is the corresponding curve.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">progress</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  time       <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">9</span>,</span>
 <span>  completion <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">15</span>, <span class="fl">40</span>, <span class="fl">60</span>, <span class="fl">70</span>, <span class="fl">75</span>, <span class="fl">80</span>, <span class="fl">85</span>, <span class="fl">90</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_log</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_sigmoidal.html">fit_sigmoidal</a></span><span class="op">(</span><span class="va">progress</span>, <span class="st">"time"</span>, <span class="st">"completion"</span>, <span class="st">"logistic"</span><span class="op">)</span></span>
 <span><span class="va">fit_gomp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_sigmoidal.html">fit_sigmoidal</a></span><span class="op">(</span><span class="va">progress</span>, <span class="st">"time"</span>, <span class="st">"completion"</span>, <span class="st">"gompertz"</span><span class="op">)</span></span>
 <span></span>
@@ -749,7 +765,7 @@ and forecasts below. The Logistic form remains available via
 deceleration is the more common default assumption for project progress
 curves, and comparing the two residual standard errors is the
 recommended way to choose between them in practice.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_sigmoidal.html">plot_sigmoidal</a></span><span class="op">(</span><span class="va">fit_gomp</span>, <span class="va">progress</span>, <span class="st">"time"</span>, <span class="st">"completion"</span>, <span class="st">"gompertz"</span>,</span>
 <span>               conf_level <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>               main <span class="op">=</span> <span class="st">"Gompertz Learning Curve"</span>,</span>
@@ -764,7 +780,7 @@ ends.
 </div>
 <p><code><a href="../reference/predict_sigmoidal.html">predict_sigmoidal()</a></code> generates forecasts with confidence
 bounds at arbitrary future time points:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">preds</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_sigmoidal.html">predict_sigmoidal</a></span><span class="op">(</span><span class="va">fit_gomp</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">12</span>, by <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span>,</span>
 <span>                            <span class="st">"gompertz"</span>, conf_level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">preds</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -823,7 +839,7 @@ which always lies in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0, 1]</annotation></semantics></math>
 and reduces to the single-cause marginal when
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math>.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bp</span> <span class="op">&lt;-</span> <span class="va">building_project</span></span>
 <span><span class="va">prior_delay</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/risk_prob.html">risk_prob</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">cause_probs</span>, <span class="va">bp</span><span class="op">$</span><span class="va">risks_given_causes</span>,</span>
 <span>                         <span class="va">bp</span><span class="op">$</span><span class="va">risks_given_not_causes</span><span class="op">)</span></span>
@@ -847,7 +863,7 @@ share a common scale:
     q_i^{-} &amp; C_i \text{ observed absent},\\
     m_i     &amp; C_i \text{ unobserved}.
   \end{cases}</annotation></semantics></math></p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">post_delay</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/risk_post_prob.html">risk_post_prob</a></span><span class="op">(</span></span>
 <span>  <span class="va">bp</span><span class="op">$</span><span class="va">cause_probs</span>, <span class="va">bp</span><span class="op">$</span><span class="va">risks_given_causes</span>,</span>
 <span>  <span class="va">bp</span><span class="op">$</span><span class="va">risks_given_not_causes</span>, <span class="va">bp</span><span class="op">$</span><span class="va">observed_causes</span></span>
@@ -917,7 +933,7 @@ higher-variance branch when its risk occurs, while Resource-3 carries no
 risk dependency. Each resource aggregates one-to-one into a task (Task-1
 from Resource-1, Task-2 from Resource-2, Task-3 from Resource-3), and
 the three tasks sum into the project total.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nodes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"C"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,<span class="st">"F"</span>,<span class="st">"G"</span>,<span class="st">"H"</span>,<span class="st">"I"</span><span class="op">)</span>,</span>
 <span>  label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Risk-1"</span>,<span class="st">"Risk-2"</span>,<span class="st">"Resource-1"</span>,<span class="st">"Resource-2"</span>,<span class="st">"Resource-3"</span>,</span>
@@ -951,7 +967,7 @@ the three tasks sum into the project total.</p>
 parents and the distribution it carries; the <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method
 lays the network out by longest path from a root, so causes appear above
 the effects they propagate into.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">net</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <img src="pra_files/figure-html/net-plot-1.png" class="r-plt" alt="The project risk network, drawn by the `plot` method for `prob_net` objects. Layers run from the root risks at the top to the total project cost at the bottom." width="100%"><p class="caption">
@@ -967,7 +983,7 @@ to the total project cost at the bottom.
 <p><code><a href="../reference/prob_net_sim.html">prob_net_sim()</a></code> draws samples from every node in the
 order the nodes are supplied, which must be a topological order of the
 graph, and returns a data frame with one column per node.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span><span class="va">sim_net</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prob_net_sim.html">prob_net_sim</a></span><span class="op">(</span><span class="va">net</span>, num_samples <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Mean project cost: $"</span>,</span>
@@ -1001,7 +1017,7 @@ of the network by rejection sampling,
        {\sum_{m=1}^{M} \mathbb{1}\bigl\{x_E^{(m)} = e\bigr\}}.</annotation></semantics></math>
 The following call conditions on Risk-2 (node B) being absent (value 0),
 ruling out Technical Complexity as a concern:</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">learn_net</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prob_net_learn.html">prob_net_learn</a></span><span class="op">(</span><span class="va">net</span>, observations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>B <span class="op">=</span> <span class="fl">0</span><span class="op">)</span>,</span>
 <span>                            num_samples <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span>
 <span></span>
@@ -1049,7 +1065,7 @@ Suppose management funds a mitigation that decouples Resource-2 from
 Risk-2: remove the Risk-2
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>
 Resource-2 edge and fix Resource-2 to its baseline cost.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">inter_net</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prob_net_update.html">prob_net_update</a></span><span class="op">(</span><span class="va">net</span>,</span>
 <span>  remove_links <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>source <span class="op">=</span> <span class="st">"B"</span>, target <span class="op">=</span> <span class="st">"D"</span><span class="op">)</span>,</span>
 <span>  update_distributions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -1086,7 +1102,7 @@ foundation cost, untouched. The network below encodes this structure:
 the common cause <code>U</code> feeds both the rework risk
 <code>Rk</code> and the foundation cost <code>Wf</code>, while the
 schedule cost <code>Vs</code> depends only on <code>Rk</code>.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span><span class="va">cf_nodes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"U"</span>, <span class="st">"Rk"</span>, <span class="st">"Wf"</span>, <span class="st">"Vs"</span>, <span class="st">"Tc"</span><span class="op">)</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -1145,7 +1161,7 @@ indispensable.</p>
 <p>Repeating the intervention for each root risk and measuring the
 reduction in project-cost variance yields a principled, network-level
 mitigation ranking, a causal analog of the <a href="#sec-uncertainty">Tornado chart</a> shown earlier:</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">base_var</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">var</a></span><span class="op">(</span><span class="va">sim_net</span><span class="op">$</span><span class="va">I</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">do_A</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prob_net_sim.html">prob_net_sim</a></span><span class="op">(</span><span class="fu"><a href="../reference/prob_net_update.html">prob_net_update</a></span><span class="op">(</span><span class="va">net</span>,</span>
@@ -1201,7 +1217,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
 the structural pathway through which disruptions propagate <span class="citation">(<a href="#ref-Govan2016">Govan and Damnjanovic
 2016</a>)</span>.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">S</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span>,</span>
 <span>  <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0</span>,</span>
@@ -1209,7 +1225,7 @@ the structural pathway through which disruptions propagate <span class="citation
 <span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">3</span>, ncol <span class="op">=</span> <span class="fl">3</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">S</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Resource-1"</span>, <span class="st">"Resource-2"</span>, <span class="st">"Resource-3"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">S</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Task-1"</span>, <span class="st">"Task-2"</span>, <span class="st">"Task-3"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/parent_dsm.html">parent_dsm</a></span><span class="op">(</span><span class="va">S</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
@@ -1241,14 +1257,14 @@ carrying it, and reduce to a plain count of shared risks only when
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐑</mi><mi>𝐒</mi></mrow><annotation encoding="application/x-tex">\mathbf{R}\mathbf{S}</annotation></semantics></math>
 is binary. This is a direct operationalization of the structural network
 measures developed by <span class="citation">Govan and Damnjanovic (<a href="#ref-Govan2020">2020</a>)</span>.</p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">R_mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>,</span>
 <span>  <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span></span>
 <span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span>, ncol <span class="op">=</span> <span class="fl">3</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">R_mat</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Risk-1"</span>, <span class="st">"Risk-2"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">R_mat</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Resource-1"</span>, <span class="st">"Resource-2"</span>, <span class="st">"Resource-3"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grandparent_dsm.html">grandparent_dsm</a></span><span class="op">(</span><span class="va">S</span>, <span class="va">R_mat</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">g</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
@@ -1271,13 +1287,12 @@ dedicated resource to at least one of the three tasks.</p>
 callable by large-language-model (LLM) agents through the Model Context
 Protocol (MCP) <span class="citation">(<a href="#ref-MCP2024">Anthropic
 2024</a>)</span>. <code><a href="../reference/pra_mcp_server.html">pra_mcp_server()</a></code> starts a server that
-advertises fifteen tools spanning Monte Carlo simulation, the second
+advertises eighteen tools spanning Monte Carlo simulation, the second
 moment method, critical path and schedule risk analysis, contingency and
-sensitivity analysis, EVM, noisy-OR risk inference and updating, cost
-distributions, learning curves, and DSM, so that MCP-compatible clients
-can invoke them as native tools. The <a href="#sec-network">probabilistic network functions</a> are not
-currently exposed as tools and are called directly from R. The server is
-registered in Claude Code with a single shell command:</p>
+sensitivity analysis, EVM, noisy-OR risk inference and updating, <a href="#sec-network">probabilistic networks</a>, cost distributions,
+learning curves, and DSM, so that MCP-compatible clients can invoke them
+as native tools. The server is registered in Claude Code with a single
+shell command:</p>
 <pre><code>claude mcp add -s project pra -- Rscript -e "PRA::pra_mcp_server()"</code></pre>
 <p>For Claude Desktop, add the following block to the MCP configuration
 file:</p>
@@ -1319,7 +1334,7 @@ reusing the closed-form triangular moments <code>task_means</code> and
 with the full simulated distribution from Monte Carlo simulation. Both
 are given the dataset correlation matrix, so the analytical and
 simulated views rest on the same dependence assumption:</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bp</span> <span class="op">&lt;-</span> <span class="va">building_project</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span></span>
@@ -1353,7 +1368,7 @@ defensible one.</p>
 </h3>
 <p><code><a href="../reference/sensitivity.html">sensitivity()</a></code> ranks the tasks by their share of total
 schedule variance, focusing mitigation on the dominant drivers:</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">drivers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sensitivity.html">sensitivity</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">task_distributions</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">drivers</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">bp</span><span class="op">$</span><span class="va">task_names</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">drivers</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
@@ -1374,7 +1389,7 @@ contributors, at about 8% each, are the least productive targets.</p>
 </h3>
 <p>Compute planned value, earned value, and actual cost to date for the
 case-study project:</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pv_cs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pv.html">pv</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">bac</span>, <span class="va">bp</span><span class="op">$</span><span class="va">schedule</span>, <span class="va">bp</span><span class="op">$</span><span class="va">time_period</span><span class="op">)</span></span>
 <span><span class="va">ev_cs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ev.html">ev</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">bac</span>, <span class="va">bp</span><span class="op">$</span><span class="va">actual_per_complete</span><span class="op">)</span></span>
 <span><span class="va">ac_cs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ac.html">ac</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">actual_costs</span>, <span class="va">bp</span><span class="op">$</span><span class="va">time_period</span>, cumulative <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -1400,7 +1415,7 @@ efficiency achieved so far, the To-Complete Performance Index gives the
 efficiency the remaining work would have to achieve to finish within the
 original budget, and the Variance at Completion states the expected
 shortfall:</p>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cpi_cs</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cpi.html">cpi</a></span><span class="op">(</span><span class="va">ev_cs</span>, <span class="va">ac_cs</span><span class="op">)</span></span>
 <span><span class="va">eac_cs</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/eac.html">eac</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">bac</span>, method <span class="op">=</span> <span class="st">"typical"</span>, cpi <span class="op">=</span> <span class="va">cpi_cs</span><span class="op">)</span></span>
 <span></span>
@@ -1423,7 +1438,7 @@ overrun reported by the Variance at Completion.</p>
 </h3>
 <p>Recompute the noisy-OR prior probability of schedule delay, then
 update it on the site inspection observation:</p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">prior_r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/risk_prob.html">risk_prob</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">cause_probs</span>, <span class="va">bp</span><span class="op">$</span><span class="va">risks_given_causes</span>,</span>
 <span>                     <span class="va">bp</span><span class="op">$</span><span class="va">risks_given_not_causes</span><span class="op">)</span></span>
 <span><span class="va">post_r</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/risk_post_prob.html">risk_post_prob</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">cause_probs</span>, <span class="va">bp</span><span class="op">$</span><span class="va">risks_given_causes</span>,</span>
@@ -1443,7 +1458,7 @@ contingency reserve computed in Step 1 needs to be revisited.</p>
 <code>net</code> to propagate cost uncertainty to the project total,
 then condition on the observation that Risk-2 (Technical Complexity) did
 not occur:</p>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Prior mean project cost: $"</span>,</span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sim_net</span><span class="op">$</span><span class="va">I</span><span class="op">)</span><span class="op">)</span>, big.mark <span class="op">=</span> <span class="st">","</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Prior mean project cost: $ 113,382</span></span>
@@ -1460,7 +1475,7 @@ updating.</p>
 <div class="section level3">
 <h3 id="step-7-identify-coupled-tasks-via-dsm">Step 7: Identify Coupled Tasks via DSM<a class="anchor" aria-label="anchor" href="#step-7-identify-coupled-tasks-via-dsm"></a>
 </h3>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g_cs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grandparent_dsm.html">grandparent_dsm</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">resource_task</span>, <span class="va">bp</span><span class="op">$</span><span class="va">risk_resource</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">g_cs</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
@@ -1502,10 +1517,10 @@ companion online book are at <a href="https://paulgovan.github.io/PRA/" class="u
 <h3 id="limitations-and-future-work">Limitations and Future Work<a class="anchor" aria-label="anchor" href="#limitations-and-future-work"></a>
 </h3>
 <p>Several limitations apply. First, schedule-network analysis
-(<code><a href="../reference/cpm.html">cpm()</a></code> and <code><a href="../reference/sra.html">sra()</a></code>) measures time in abstract
-units from a common start: working calendars, date constraints and
-probabilistic branching are not modelled, and resource leveling uses a
-single priority rule (smallest late start) rather than an optimizing
+(<code><a href="../reference/cpm.html">cpm()</a></code> and <code><a href="../reference/sra.html">sra()</a></code>) applies one working calendar
+to the whole project: calendars for individual activities or resources
+and probabilistic branching are not modelled, and resource leveling uses
+a single priority rule (smallest late start) rather than an optimizing
 scheduler. Second, <code><a href="../reference/mcs.html">mcs()</a></code> induces task correlation through
 the Cholesky decomposition of the correlation matrix, which preserves
 every marginal exactly, but which fixes the dependence structure to the
@@ -1611,6 +1626,10 @@ Outputs</em>. <a href="https://CRAN.R-project.org/package=sensitivity" class="ex
 </div>
 <div id="ref-plan" class="csl-entry">
 Kelley, Dan. 2023. <em>Plan: Tools for Project Planning</em>. <a href="https://CRAN.R-project.org/package=plan" class="external-link">https://CRAN.R-project.org/package=plan</a>.
+</div>
+<div id="ref-Lipke2003" class="csl-entry">
+Lipke, Walter. 2003. <span>“Schedule Is Different.”</span> <em>The
+Measurable News</em>, 31–34.
 </div>
 <div id="ref-decisionSupport" class="csl-entry">
 Luedeling, Eike, Lutz Goehring, Katja Schiffers, Cory Whitney, and

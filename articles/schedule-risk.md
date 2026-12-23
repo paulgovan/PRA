@@ -140,7 +140,7 @@ edge labels give non-FS link types and lags.
 plan <- cpm(proj)
 plan
 #> Critical Path Method 
-#> Project finish: 45 weeks 
+#> Project finish: 45 weeks (10 Jan 2028) 
 #> Critical path: T1 -> T2 -> T3 -> T4 -> T6 
 #> 
 #>  id duration ES EF LS LF total_float free_float critical
@@ -216,15 +216,16 @@ crane constraint in force:
 ``` r
 
 set.seed(2027)
-risk <- sra(proj, num_sims = n_lev, level = TRUE)
+risk <- sra(proj, num_sims = n_lev, level = TRUE, importance = TRUE)
 risk
 #> Schedule Risk Analysis (resource-leveled) 
 #> Iterations: 5,000 
-#> Deterministic finish: 53 weeks (P11) 
+#> Deterministic finish: 53 weeks (06 Mar 2028) (P11) 
 #> Mean finish: 59.56 weeks   SD: 5.364 
 #> Finish percentiles:
 #>   10%   50%   80%   90% 
 #> 52.82 59.31 64.19 66.64 
+#> Finish by date: P50 20 Apr 2028, P80 24 May 2028, P90 10 Jun 2028
 #> Cost percentiles:
 #>     10%     50%     80%     90% 
 #> 8450000 8926000 9339000 9578000 
@@ -384,26 +385,30 @@ every activity it affects, and its cost impact is added to project cost.
 ``` r
 
 risk$risk_stats
-#>                    id prob occurrence finish_impact cost_impact rank
-#> 1     Adverse weather 0.35     0.3520      4.572095    262732.7    1
-#> 2 Late design changes 0.25     0.2432      3.515081    642740.6    2
+#>                    id prob occurrence finish_effect cost_effect
+#> 1     Adverse weather 0.35     0.3520      2.086993    115335.1
+#> 2 Late design changes 0.25     0.2432      1.141633    235756.9
+#>   conditional_finish_impact conditional_cost_impact rank
+#> 1                  4.572095                262732.7    1
+#> 2                  3.515081                642740.6    2
 ```
 
-A risk’s finish impact is the mean finish in iterations where it
-occurred minus the mean where it did not. Its cost impact is the same
-difference in total cost, so it includes the extra resource cost of the
-delay as well as the risk’s own cost. These impacts rank where risk
-responses pay off most:
+A risk’s *effect* is how far the P80 finish and cost fall when that risk
+is prevented and every other draw is left alone, which is what a
+response that eliminates it would be worth. Risks are ranked by it. The
+*conditional impact* is the mean in iterations where the risk occurred
+minus the mean where it did not. For independent risks like these the
+two tell the same story; the next sections show when they do not.
 
 ``` r
 
 plot(risk, type = "tornado", metric = "risk")
 ```
 
-![Risk events ranked by mean finish
-impact.](schedule-risk_files/figure-html/risk-tornado-1.png)
+![Risk events ranked by the P80 finish saved by preventing each
+one.](schedule-risk_files/figure-html/risk-tornado-1.png)
 
-Risk events ranked by mean finish impact.
+Risk events ranked by the P80 finish saved by preventing each one.
 
 ### Risks with a shared cause
 
@@ -627,7 +632,9 @@ forced on and forced off:
 do_on  <- run(do_net("Supply", 1))
 do_off <- run(do_net("Supply", 0))
 supply <- function(stats) {
-  unlist(stats[stats$id == "Supply", c("finish_impact", "cost_impact")])
+  row <- stats[stats$id == "Supply", ]
+  c(finish_impact = row$conditional_finish_impact,
+    cost_impact   = row$conditional_cost_impact)
 }
 effect <- rbind(
   "Traditional (independent risks)" = supply(indep$risk_net_stats),
@@ -660,6 +667,54 @@ but only because it assumes the shared cause away. It cannot represent
 the boom at all, so it cannot say what insulating the project from it
 would be worth. Risk responses should be ranked by interventional
 effects, which only a causal model can supply.
+
+### Comparing responses
+
+[`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md)
+packages the “doing” comparison. Name the risks each response settles
+and the value it forces on them; the function evaluates every response
+on the same random draws, so differences come from the response and not
+from sampling noise. A response can also carry its own cost, here a
+premium for securing labor early and for ordering steel ahead:
+
+``` r
+
+set.seed(2027)
+responses <- sra_intervene(with_net(boom_net),
+  do = list(
+    "Secure labor" = list(Labor = 0),
+    "Pre-order steel" = list(Supply = 0),
+    "Both" = list(Labor = 0, Supply = 0)
+  ),
+  response_cost = c("Secure labor" = 60000, "Pre-order steel" = 40000,
+                    "Both" = 100000),
+  num_sims = n_sims, level = TRUE
+)
+responses
+#> Risk Response Comparison (resource-leveled) 
+#> Iterations: 10,000 
+#> Baseline P80 finish: 66.32 weeks 
+#> Baseline P80 cost: 9,615,960 
+#> 
+#> Change from baseline (negative is better)
+#>         response mean_finish p80_finish mean_cost p80_cost
+#>     Secure labor       -1.77      -2.17   -84,610 -129,900
+#>  Pre-order steel       +0.00      +0.00   -34,560  -65,500
+#>             Both       -1.77      -2.17  -119,200 -189,600
+#> Cost changes include the cost of each response.
+```
+
+``` r
+
+plot(responses)
+```
+
+![Finish under each response. Pre-ordering steel leaves the finish
+unchanged, so its curve lies on the
+baseline.](schedule-risk_files/figure-html/responses-plot-1.png)
+
+Finish under each response. Pre-ordering steel leaves the finish
+unchanged, so its curve lies on the baseline.
 
 ### Cost and resources over time
 
@@ -719,10 +774,116 @@ rbind(
 With a single crane, the P80 finish moves from 54.3 to 64.2 weeks. That
 is the figure to weigh against the cost of a second crane.
 
+## Dates, deadlines and progress
+
+The schedule so far runs seven days a week. `workdays` and `holidays`
+give it a working calendar, and activities can carry a
+`start_no_earlier` date and a `deadline`. Times are unchanged, because
+the calendar only decides which dates they fall on:
+
+``` r
+
+activities <- bp$schedule_activities
+activities$deadline <- NA
+activities$deadline[activities$id == "T4"] <- "2027-11-26"
+
+build <- function(...) {
+  project_schedule(
+    activities, bp$schedule_links, bp$duration_dists, bp$schedule_resources,
+    bp$productivity_dists, bp$schedule_assignments, bp$risk_register,
+    cor_mat = bp$cor_mat[1:5, 1:5], start_date = bp$start_date,
+    time_unit = "weeks", ...
+  )
+}
+dated <- build(workdays = c("Mon", "Tue", "Wed", "Thu", "Fri"))
+cpm(dated)$activities[, c("id", "start_date", "finish_date", "deadline_margin")]
+#>   id start_date finish_date deadline_margin
+#> 1 T1 2027-03-01  2027-04-09              NA
+#> 2 T2 2027-04-12  2027-06-04              NA
+#> 3 T3 2027-06-07  2027-09-24              NA
+#> 4 T4 2027-08-02  2027-10-15               6
+#> 5 T5 2027-08-30  2027-12-03              NA
+#> 6 T6 2027-10-18  2028-01-07              NA
+```
+
+Once work is under way,
+[`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md)
+records what has happened and reschedules what is left. Suppose that at
+week 9, site preparation has finished two weeks late and the foundations
+are one week in:
+
+``` r
+
+plan <- cpm(dated)$activities
+late <- plan$EF[1] + 2
+now <- schedule_update(dated, status = late + 1, progress = data.frame(
+  activity = c("T1", "T2"),
+  actual_start = c(0, late),
+  actual_finish = c(late, NA),
+  remaining = c(NA, plan$duration[2] - 1)
+))
+set.seed(2027)
+updated <- sra(now, num_sims = n_sims)
+updated
+#> Schedule Risk Analysis 
+#> Iterations: 10,000 
+#> Deterministic finish: 47 weeks (21 Jan 2028) (P7) 
+#> Mean finish: 51.25 weeks   SD: 2.966 
+#> Finish percentiles:
+#>   10%   50%   80%   90% 
+#> 47.48 51.06 53.82 55.24 
+#> Finish by date: P50 21 Feb 2028, P80 10 Mar 2028, P90 21 Mar 2028
+#> Cost percentiles:
+#>     10%     50%     80%     90% 
+#> 8465000 8929000 9321000 9546000 
+#> Most critical activities:
+#>  id criticality cruciality
+#>  T2       1.000      0.627
+#>  T3       1.000      0.577
+#>  T4       1.000      0.590
+#>  T6       1.000      0.200
+#>  T5       0.346      0.177
+updated$activity_stats[, c("id", "criticality", "prob_deadline")]
+#>   id criticality prob_deadline
+#> 1 T1      0.0000            NA
+#> 2 T2      1.0000            NA
+#> 3 T3      1.0000            NA
+#> 4 T4      1.0000        0.5892
+#> 5 T5      0.3457            NA
+#> 6 T6      1.0000            NA
+```
+
+Completed work is certain, so the remaining spread comes only from work
+still to do.
+[`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md)
+compares progress and actual cost with the original plan. It reports
+schedule performance in time as well as in cost, so a project that is
+late still shows as late when it finishes:
+
+``` r
+
+earned_value(now, at = late + 1,
+             percent_complete = c(T1 = 1, T2 = 1 / plan$duration[2]),
+             actual_cost = 480000)
+#> Earned Value Management
+#> Budget at completion: 8,515,000 
+#> Planned value: 689,000   Earned value: 435,000   Actual cost: 480,000 
+#> 
+#> Cost
+#> CV: -45,000 (over budget)   CPI: 0.91 
+#> Estimate at completion: 9,395,860   TCPI: 1.01 
+#> 
+#> Schedule
+#> Earned schedule: 7 weeks of work, after 9 elapsed (45 planned in all) 
+#> SV(t): -2 weeks (late)   SPI(t): 0.78 
+#> Forecast duration at this pace: 57.86 (07 Apr 2028) 
+#> Pace needed to finish on time (TSPI): 1.06
+```
+
 ## Limitations
 
-- Time runs in weeks from a common start. Working calendars and date
-  constraints are not modelled.
+- One working calendar applies to the whole project. Calendars for
+  individual activities or resources are not supported.
 - Duration correlation uses a Gaussian copula, which preserves every
   marginal distribution. Productivity draws and risk register events are
   independent; dependence between risks enters only through the causal
@@ -745,6 +906,8 @@ scheduling. *Proceedings of the Eastern Joint Computer Conference*,
 Kolisch, R. (1996). Serial and parallel resource-constrained project
 scheduling methods revisited: Theory and computation. *European Journal
 of Operational Research*, 90(2), 320–333.
+
+Lipke, W. (2003). Schedule is different. *The Measurable News*, 31–34.
 
 National Aeronautics and Space Administration (2015). *NASA Cost
 Estimating Handbook, Version 4.0*, Appendix J: Joint Cost and Schedule

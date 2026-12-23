@@ -33,6 +33,9 @@ prob_net(nodes, links, distributions = NULL)
 
   - "lognormal": Specifies `meanlog` and `sdlog`.
 
+  - "triangular" and "pert": Specify `a` (minimum), `b` (most likely)
+    and `c` (maximum).
+
   - "uniform": Specifies `min` and `max`.
 
   - "conditional": Specifies a `condition` (a discrete or conditional

@@ -35,8 +35,8 @@ proj <- project_schedule(
 print(joint_confidence(sra(proj, num_sims = 500)))
 #> Joint Cost and Schedule Confidence 
 #> Iterations: 500 
-#> Finish within 3 periods: 23.8%
-#> Cost within 300: 23.8%
-#> Both together: 23.8%
-#> For 70% joint confidence: finish within 4.071 periods and cost within 407.111 (each at P70)
+#> Finish within 3 periods: 27.0%
+#> Cost within 300: 27.0%
+#> Both together: 27.0%
+#> For 70% joint confidence: finish within 4.058 periods and cost within 405.842 (each at P70)
 ```

@@ -9,9 +9,9 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.
 - **Monte Carlo Simulation**
   ([`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md)):
 
-  Simulates total cost or duration from normal, triangular or uniform
-  task distributions, optionally correlated. Returns an S3 object with
-  `print`, `summary` and `plot` methods.
+  Simulates total cost or duration from normal, lognormal, triangular,
+  PERT or uniform task distributions, optionally correlated. Returns an
+  S3 object with `print`, `summary` and `plot` methods.
 
 - **Second Moment Method**
   ([`smm()`](https://paulgovan.github.io/PRA/reference/smm.md)):
@@ -31,9 +31,13 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.
   [`eac()`](https://paulgovan.github.io/PRA/reference/eac.md),
   [`etc()`](https://paulgovan.github.io/PRA/reference/etc.md),
   [`tcpi()`](https://paulgovan.github.io/PRA/reference/tcpi.md),
-  [`vac()`](https://paulgovan.github.io/PRA/reference/vac.md)):
+  [`vac()`](https://paulgovan.github.io/PRA/reference/vac.md),
+  [`earned_schedule()`](https://paulgovan.github.io/PRA/reference/earned_schedule.md),
+  [`earned_value()`](https://paulgovan.github.io/PRA/reference/earned_value.md),
+  [`cost_baseline()`](https://paulgovan.github.io/PRA/reference/cost_baseline.md)):
 
-  Full suite of EVM performance metrics and forecasting functions.
+  EVM performance metrics and forecasts from period totals, earned
+  schedule, and earned value measured against a project schedule.
 
 - **Contingency Analysis**
   ([`contingency()`](https://paulgovan.github.io/PRA/reference/contingency.md)):
@@ -81,16 +85,20 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.
 
 - **Critical Path and Schedule Risk Analysis**
   ([`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md),
+  [`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md),
   [`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md),
   [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md),
+  [`sra_intervene()`](https://paulgovan.github.io/PRA/reference/sra_intervene.md),
   [`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md)):
 
   Deterministic critical path method with FS/SS/FF/SF links and lags,
   and Monte Carlo schedule risk analysis of resource-loaded schedules:
   uncertain durations and resource productivity, discrete risk events,
   optional resource leveling, criticality and cruciality indices, cost
-  S-curves, resource profiles and joint cost and schedule confidence.
-  Each returns an S3 object with `print`, `summary` and `plot` methods.
+  S-curves, resource profiles, comparison of risk responses, and joint
+  cost and schedule confidence. Supports working calendars, date
+  constraints and progress. Each returns an S3 object with `print`,
+  `summary` and `plot` methods.
 
 - **Probabilistic Networks**
   ([`prob_net()`](https://paulgovan.github.io/PRA/reference/prob_net.md),

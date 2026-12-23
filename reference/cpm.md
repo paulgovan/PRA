@@ -32,7 +32,11 @@ An S3 object of class `"cpm"`, a list with:
 - activities:
 
   Data frame with one row per activity: `id`, `name`, `duration`, `ES`,
-  `EF`, `LS`, `LF`, `total_float`, `free_float` and `critical`.
+  `EF`, `LS`, `LF`, `total_float`, `free_float` and `critical`. When any
+  activity has a deadline, also `deadline` and `deadline_margin`
+  (deadline minus `EF`, negative when missed); when the schedule has a
+  `start_date` and a `time_unit` of days or weeks, also `start_date` and
+  `finish_date`.
 
 - finish:
 
@@ -75,6 +79,12 @@ the mirror constraint of each outgoing link. Total float is late start
 minus early start, and an activity is critical when its total float is
 zero (within a small numerical tolerance). Free float is the slack
 before an activity delays any successor's early dates.
+
+**Progress.** For a schedule with progress from
+[`schedule_update()`](https://paulgovan.github.io/PRA/reference/schedule_update.md),
+completed activities keep their actual dates, are never critical and
+have `NA` float, and the remaining work is scheduled from the status
+date.
 
 **Resource leveling.** With `level = TRUE` activities are scheduled by
 the serial schedule-generation scheme (Kolisch, 1996): repeatedly take
