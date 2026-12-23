@@ -29,6 +29,7 @@
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [mcs()] for the full distribution of the total.
 #' @examples
 #'
 #' # Set the mean vector, variance vector, and correlation matrix for a toy project.
@@ -265,6 +266,7 @@ print.summary.smm <- function(x, ...) {
 #' @return Invisibly returns `x`.
 #' @importFrom graphics polygon abline legend lines
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [smm()].
 #' @examples
 #' plot(smm(c(10, 15, 20), c(4, 9, 16)))
 #' @export

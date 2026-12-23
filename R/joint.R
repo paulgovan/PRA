@@ -339,6 +339,7 @@ print.summary.joint_confidence <- function(x, ...) {
 #' @param ... Additional arguments passed to [graphics::plot()].
 #' @return Invisibly returns `x`.
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [joint_confidence()].
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("A", "B")),

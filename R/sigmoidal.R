@@ -24,6 +24,7 @@
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [predict_sigmoidal()] and [plot_sigmoidal()] to use the fit.
 #' @examples
 #' # Set up a data frame of time and completion percentage data
 #' data <- data.frame(time = 1:10, completion = c(5, 15, 40, 60, 70, 75, 80, 85, 90, 95))
@@ -128,6 +129,7 @@ fit_sigmoidal <- function(data, x_col, y_col, model_type) {
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [fit_sigmoidal()] to fit the curve; [plot_sigmoidal()] to draw it.
 #' @examples
 #' # Set up a data frame of time and completion percentage data
 #' data <- data.frame(time = 1:10, completion = c(5, 15, 40, 60, 70, 75, 80, 85, 90, 95))
@@ -282,6 +284,7 @@ predict_sigmoidal <- function(fit, x_range, model_type, conf_level = NULL) {
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [fit_sigmoidal()] to fit the curve; [predict_sigmoidal()] for the values.
 #'
 #' @examples
 #' # Set up a data frame of time and completion percentage data

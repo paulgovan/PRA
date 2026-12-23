@@ -42,5 +42,6 @@ construction project risk management. No. 172534. Cham, Switzerland: Springer, 2
 }
 \seealso{
 \code{\link{pv}}, \code{\link{ev}}, \code{\link{sv}}, \code{\link{cv}},
-\code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}
+\code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}.
+For the same measure from a project schedule, use \code{\link{earned_value}}.
 }

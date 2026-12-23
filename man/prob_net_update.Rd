@@ -60,3 +60,7 @@ updated_graph <- prob_net_update(
 )
 
 }
+\seealso{
+\code{\link[=prob_net_learn]{prob_net_learn()}} to condition on observations; \code{\link[=prob_net_sim]{prob_net_sim()}} to
+simulate the result; \code{\link[=sra_intervene]{sra_intervene()}} to intervene on a schedule.
+}

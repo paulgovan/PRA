@@ -34,3 +34,6 @@ proj <- project_schedule(
 )
 plot(proj)
 }
+\seealso{
+\code{\link[=project_schedule]{project_schedule()}}.
+}

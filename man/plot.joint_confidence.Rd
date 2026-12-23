@@ -40,3 +40,6 @@ proj <- project_schedule(
 )
 plot(joint_confidence(sra(proj, num_sims = 1000)))
 }
+\seealso{
+\code{\link[=joint_confidence]{joint_confidence()}}.
+}

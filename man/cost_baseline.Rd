@@ -33,3 +33,6 @@ base <- cost_baseline(proj)
 base
 pv(bac = 4000, schedule = base$fraction, time_period = 7)
 }
+\seealso{
+\code{\link[=earned_value]{earned_value()}}, which measures progress against this baseline.
+}

@@ -47,3 +47,6 @@ task_dists <- list(
 )
 plot(mcs(1000, task_dists))
 }
+\seealso{
+\code{\link[=mcs]{mcs()}}.
+}

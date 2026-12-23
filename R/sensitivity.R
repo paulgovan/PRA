@@ -19,10 +19,8 @@
 #' @srrstats {G3.1a} *Documentation describes usage of correlation matrix in examples.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
 #'
-#' @param task_dists A list of lists describing each task distribution. Each inner
-#' list should contain the type of distribution and its parameters. Supported distributions
-#' are "normal", "triangular", "uniform", "pert", and "lognormal", specified as in
-#' [mcs()].
+#' @param task_dists A list with one distribution per task, as for [mcs()]. See
+#' [pra_distributions] for the types and their parameters.
 #' @param cor_mat The correlation matrix for the tasks (Optional). If provided, it
 #' should be a square matrix with dimensions equal to the number of tasks. If not
 #' provided, tasks are assumed to be independent.
@@ -37,6 +35,8 @@
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [pra_distributions] for distribution formats; [mcs()] to simulate the
+#'   total; [sra()] for the drivers of a schedule network.
 #' @examples
 #' # Set the task distributions for a toy project.
 #' task_dists <- list(

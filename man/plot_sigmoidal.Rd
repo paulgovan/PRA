@@ -86,3 +86,6 @@ plot_sigmoidal(fit, data, "time", "completion", "logistic",
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
 }
+\seealso{
+\code{\link[=fit_sigmoidal]{fit_sigmoidal()}} to fit the curve; \code{\link[=predict_sigmoidal]{predict_sigmoidal()}} for the values.
+}

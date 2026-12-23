@@ -9,20 +9,9 @@ mcs(num_sims, task_dists, cor_mat = NULL)
 \arguments{
 \item{num_sims}{The number of simulations to run.}
 
-\item{task_dists}{A list of lists describing each task distribution with its parameters.
-Each task distribution should be specified as a list with a "type" field (indicating
-the distribution type: "normal", "triangular", "uniform", "pert", or "lognormal")
-and the corresponding parameters: for "normal" (mean, sd), for "triangular" and
-"pert" (a = minimum, b = most likely, c = maximum), for "uniform" (min, max), and
-for "lognormal" (meanlog, sdlog), the mean and standard deviation of the logarithm
-as in \code{\link[stats:Lognormal]{stats::rlnorm()}}. For example:
-list(
-list(type = "normal", mean = 10, sd = 2),
-list(type = "triangular", a = 5, b = 10, c = 15),
-list(type = "uniform", min = 8, max = 12),
-list(type = "pert", a = 5, b = 10, c = 15),
-list(type = "lognormal", meanlog = 2, sdlog = 0.3)
-)}
+\item{task_dists}{A list with one distribution per task, such as
+\code{list(type = "triangular", a = 5, b = 10, c = 15)}. See \link{pra_distributions} for
+the types and their parameters.}
 
 \item{cor_mat}{The correlation matrix for the tasks (Optional). If not provided,
 tasks are assumed to be independent.}
@@ -86,4 +75,9 @@ legend("topright", legend = c("Total Duration Distribution"), fill = c("skyblue"
 \references{
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+}
+\seealso{
+\link{pra_distributions} for distribution formats; \code{\link[=contingency]{contingency()}} and
+\code{\link[=sensitivity]{sensitivity()}} to use the result; \code{\link[=cor_matrix]{cor_matrix()}} to build a correlation matrix;
+\code{\link[=smm]{smm()}} when only means and variances are known; \code{\link[=sra]{sra()}} when tasks run in parallel.
 }

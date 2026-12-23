@@ -84,46 +84,13 @@ and how strongly each activity drives the finish, the impact of each risk,
 and the uncertainty in the cost S-curve and resource usage over time.
 }
 \details{
-\strong{Activity measures.}
-\itemize{
-\item \emph{Criticality index}: the proportion of iterations in which the activity
-is critical (zero total float, or on the driving path when leveled).
-\item \emph{Duration sensitivity}: Spearman rank correlation between the activity's
-sampled duration and the project finish.
-\item \emph{Cruciality index}: criticality index times duration sensitivity
-(Williams, 1992), which ranks activities by how much they actually move
-the finish date.
-\item \emph{Schedule sensitivity index (SSI)}: criticality index times the ratio of
-the activity's duration standard deviation to the project finish standard
-deviation (PMI, 2009).
-}
+\strong{Measures.} See \link{sra_measures} for how the activity and risk measures are
+defined.
 
-Measures based on duration spread are \code{NA} for activities whose duration
-never varies.
-
-\strong{Risk measures.} Each risk's \emph{effect} is how far the P80 finish and P80 cost
-fall when that risk is prevented and everything else is left as drawn, which is
-what a response that eliminates the risk is worth (see \code{\link[=sra_intervene]{sra_intervene()}}). Risks
-are ranked by it. The \emph{conditional impact} is the mean finish (or cost) in
-iterations where the risk occurred minus the mean where it did not; it is \code{NA}
-when the risk always or never occurred. The two differ for risks that share a
-cause: the conditional impact credits a risk with the effects of others that
-tend to occur alongside it. Effects reschedule the project once per risk, so with
-\code{level = TRUE} they are computed only when \code{importance = TRUE}, and risks are
-otherwise ranked by conditional impact.
-
-\strong{Risk networks.} When the schedule has a \code{risk_net} (see
-\code{\link[=project_schedule]{project_schedule()}}), its nodes are sampled jointly with \code{\link[=prob_net_sim]{prob_net_sim()}}
-in every iteration, so risks that share a root cause occur together, and
-their \code{risk_effects} scale the productivity and cost rates of the resources
-they name. A root cause's effect includes every risk it drives. Only event
-nodes (0 or 1) have effects, since a severity has no natural "prevented" value;
-use \code{\link[=sra_intervene]{sra_intervene()}} to set one.
-
-\strong{Merge bias.} Where paths converge, the finish is driven by the longest of
-several uncertain paths, so the mean simulated finish usually exceeds the
-deterministic finish even when every duration is symmetric. This is why a
-network analysis differs from summing task durations with \code{\link[=mcs]{mcs()}}.
+\strong{Merge bias.} Where paths converge, the mean simulated finish usually exceeds
+the deterministic finish even when every duration is symmetric, because the
+longest of several uncertain paths sets the date. Summing durations with \code{\link[=mcs]{mcs()}}
+misses this.
 
 \strong{Time-phasing.} Each activity's cost (resource cost, fixed cost and its
 share of risk costs) is spread linearly over its scheduled dates. Resource
@@ -203,4 +170,9 @@ Management. Newtown Square, PA: PMI, 2009.
 
 Vanhoucke, Mario. Measuring time: Improving project performance using
 earned value management. Springer, 2009.
+}
+\seealso{
+\link{sra_measures} for definitions; \code{\link[=contingency]{contingency()}} and \code{\link[=joint_confidence]{joint_confidence()}} to
+use the result; \code{\link[=sra_intervene]{sra_intervene()}} to compare risk responses; \code{\link[=cpm]{cpm()}} for the
+deterministic schedule.
 }

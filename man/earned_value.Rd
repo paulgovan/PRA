@@ -77,3 +77,9 @@ Lipke, Walter. Schedule is different. The Measurable News (Summer 2003):
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering
 and construction project risk management. Cham, Switzerland: Springer, 2020.
 }
+\seealso{
+\code{\link[=cost_baseline]{cost_baseline()}} for the plan it is measured against;
+\code{\link[=earned_schedule]{earned_schedule()}} when only period totals are available; \code{\link[=schedule_update]{schedule_update()}} to
+forecast the remaining work; the guide
+\href{https://paulgovan.github.io/PRA/articles/howto-late.html}{How to report whether a project is late}.
+}

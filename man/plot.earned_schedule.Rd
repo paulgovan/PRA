@@ -29,3 +29,6 @@ horizontal distance back to the plan, which is the schedule variance in time.
 \examples{
 plot(earned_schedule(c(0.2, 0.5, 0.8, 1), 0.4, 2))
 }
+\seealso{
+\code{\link[=earned_schedule]{earned_schedule()}}.
+}

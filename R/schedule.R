@@ -57,6 +57,72 @@ dist_baseline <- function(dist) {
 }
 
 
+#' Risk Effect Format.
+#'
+#' How the nodes of a risk network change the productivity and cost rates of
+#' resources. This is the format of the `risk_effects` argument of
+#' [project_schedule()].
+#'
+#' @details
+#' `risk_effects` is a list of effects. Each effect is a list with:
+#' * `node`: a node id in `risk_net`;
+#' * `resources`: the resource ids it affects;
+#' * `effect`: `"productivity"` (multiplies the resources' productivity, so
+#'   a value of 0.8 makes their work take 1 / 0.8 = 1.25 times longer) or
+#'   `"rate"` (multiplies their cost rate);
+#' * `magnitude`: either a distribution for the multiplier (see
+#'   [pra_distributions]), drawn once per iteration and applied whenever the node's
+#'   sampled value is non-zero (for a 0/1 risk node, when the risk occurs), or the
+#'   string `"node"`, which uses the node's own sampled value as the multiplier in
+#'   every iteration (for severity nodes).
+#'
+#' **Reach.** One effect can name several resources, and every activity assigned to
+#' an affected resource feels it, so a single risk can reach many activities.
+#' Work-driven activities use the multiplier inside `work / (units * productivity)`;
+#' any other activity has its duration divided by the smallest multiplier among its
+#' assigned resources.
+#'
+#' **Combining.** Multipliers from several effects on one resource multiply
+#' together. Productivity multipliers must be positive and rate multipliers
+#' non-negative.
+#'
+#' **Baseline.** Effects act for the whole project and are not applied to the
+#' deterministic baseline in [cpm()]. They differ from `productivity_dists`, which
+#' apply only to work-driven activities, because a duration distribution already
+#' includes ordinary productivity variation.
+#'
+#' @seealso [project_schedule()], which takes these effects, [prob_net()] for the
+#'   network, and [sra()] for the results.
+#' @examples
+#' net <- prob_net(
+#'   data.frame(id = "Shortage"),
+#'   data.frame(source = character(), target = character()),
+#'   list(Shortage = list(type = "discrete", values = c(1, 0), probs = c(0.4, 0.6)))
+#' )
+#' # A labor shortage slows the crew and raises what it costs
+#' effects <- list(
+#'   list(
+#'     node = "Shortage", resources = "crew", effect = "productivity",
+#'     magnitude = list(type = "pert", a = 0.6, b = 0.8, c = 0.95)
+#'   ),
+#'   list(
+#'     node = "Shortage", resources = "crew", effect = "rate",
+#'     magnitude = list(type = "uniform", min = 1.1, max = 1.3)
+#'   )
+#' )
+#' proj <- project_schedule(
+#'   data.frame(id = c("A", "B"), duration = c(5, 8)),
+#'   data.frame(source = "A", target = "B"),
+#'   resources = data.frame(id = "crew", rate = 1000),
+#'   assignments = data.frame(activity = c("A", "B"), resource = "crew", units = 1),
+#'   risk_net = net, risk_effects = effects
+#' )
+#' set.seed(42)
+#' sra(proj, num_sims = 500)$risk_net_stats
+#' @name risk_effects
+NULL
+
+
 #' Build a Project Schedule for Critical Path and Schedule Risk Analysis.
 #'
 #' Assembles and validates a resource-loaded project schedule: activities,
@@ -98,30 +164,8 @@ dist_baseline <- function(dist) {
 #'
 #' **Risk networks.** `risk_net` is a [prob_net()] of root causes and risk
 #' events, sampled jointly in every [sra()] iteration so that risks sharing a
-#' cause occur together. `risk_effects` connects its nodes to resources; one
-#' effect can name several resources, and every activity assigned to an
-#' affected resource feels it, so a single risk reaches many tasks. Each
-#' effect is a list with:
-#' * `node`: a node id in `risk_net`;
-#' * `resources`: the resource ids it affects;
-#' * `effect`: `"productivity"` (multiplies the resources' productivity, so
-#'   a value of 0.8 makes their work take 1 / 0.8 = 1.25 times longer) or
-#'   `"rate"` (multiplies their cost rate);
-#' * `magnitude`: either a distribution specification for the multiplier,
-#'   drawn once per iteration and applied whenever the node's sampled value is
-#'   non-zero (for a 0/1 risk node, when the risk occurs), or the string
-#'   `"node"`, which uses the node's own sampled value as the multiplier in
-#'   every iteration (for severity nodes).
-#'
-#' A productivity multiplier slows every activity assigned to the resource.
-#' Work-driven activities use it inside `work / (units * productivity)`; any
-#' other activity has its duration divided by the smallest multiplier among
-#' its assigned resources. Baseline `productivity_dists` still apply only to
-#' work-driven activities, since a duration distribution already includes
-#' ordinary productivity variation. Multipliers from several effects on one
-#' resource multiply together. Productivity multipliers must be positive and
-#' rate multipliers non-negative. Risk-network effects act for the whole
-#' project and are not applied to the deterministic baseline in [cpm()].
+#' cause occur together. `risk_effects` says what its nodes do to the resources;
+#' see [risk_effects] for the format.
 #'
 #' **Date constraints.** `start_no_earlier` holds an activity back until the given
 #' time, such as a delivery or permit date. `deadline` is the time an activity
@@ -138,13 +182,8 @@ dist_baseline <- function(dist) {
 #' the whole project; calendars for individual activities or resources are not
 #' supported.
 #'
-#' **Distributions.** Distribution specifications use the same format as
-#' [mcs()]: a list with a `type` of `"normal"` (`mean`, `sd`), `"triangular"`
-#' (`a` = min, `b` = mode, `c` = max), `"uniform"` (`min`, `max`), `"pert"`
-#' (`a`, `b`, `c`, the Beta-PERT distribution) or `"lognormal"` (`meanlog`,
-#' `sdlog`, as in [stats::rlnorm()]). Sampled durations are
-#' truncated at zero. Productivity multipliers must use a bounded type
-#' (triangular, uniform or PERT) with a positive minimum.
+#' **Distributions.** See [pra_distributions] for the types and their parameters.
+#' Sampled durations are truncated at zero.
 #'
 #' @param activities A data frame with one row per activity and columns `id`
 #'   (required, unique), `name` (optional label, defaults to `id`), `duration`
@@ -173,7 +212,7 @@ dist_baseline <- function(dist) {
 #'   effects reach the schedule through `risk_effects`. Every node must have a
 #'   distribution.
 #' @param risk_effects Optional list of effects linking `risk_net` nodes to
-#'   resources; see Details.
+#'   resources; see [risk_effects].
 #' @param cor_mat Optional correlation matrix among the activities in
 #'   `duration_dists`, in the order of `names(duration_dists)` or with
 #'   matching dimnames. Must be positive definite. Induced by a Gaussian
@@ -214,6 +253,9 @@ dist_baseline <- function(dist) {
 #' @srrstats {G2.16} *Implements checks for Inf values.*
 #' @srrstats {G3.1} *Correlation among activity durations is user-controlled via cor_mat.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
+#' @seealso [cpm()] and [sra()] to analyze the schedule; [schedule_update()] to
+#'   record progress; [pra_distributions] and [risk_effects] for input formats; the guide
+#'   [How to add a working calendar and deadlines](https://paulgovan.github.io/PRA/articles/howto-calendar.html).
 #' @examples
 #' activities <- data.frame(
 #'   id = c("A", "B", "C", "D"),

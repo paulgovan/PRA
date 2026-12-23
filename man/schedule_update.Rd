@@ -64,3 +64,8 @@ cpm(now)
 set.seed(1)
 sra(now, num_sims = 1000)
 }
+\seealso{
+\code{\link[=project_schedule]{project_schedule()}} to build the schedule; \code{\link[=earned_value]{earned_value()}} to measure
+performance against the plan; the guide
+\href{https://paulgovan.github.io/PRA/articles/howto-progress.html}{How to update a schedule with progress}.
+}

@@ -41,6 +41,11 @@ articles:
   - network
 
 reference:
+- title: Input formats
+  desc: How to describe uncertainty and risk effects in the functions below.
+  contents:
+  - pra_distributions
+  - risk_effects
 - title: Uncertainty and contingency
   desc: Propagate task-level uncertainty to project totals, reserves and drivers.
   contents:
@@ -56,6 +61,7 @@ reference:
   - schedule_update
   - cpm
   - sra
+  - sra_measures
   - sra_intervene
   - joint_confidence
 - title: Earned value management

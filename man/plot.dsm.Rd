@@ -28,3 +28,6 @@ S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
 colnames(S) <- c("Design", "Build", "Test")
 plot(parent_dsm(S))
 }
+\seealso{
+\code{\link[=parent_dsm]{parent_dsm()}} and \code{\link[=grandparent_dsm]{grandparent_dsm()}}.
+}

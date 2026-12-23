@@ -13,6 +13,8 @@
 #'
 #' @return Called for its side effect (starts the MCP server process). Does
 #'   not return under normal operation.
+#' @seealso [pra_tools()] for the tools it serves; the guide
+#'   [How to connect PRA to Claude](https://paulgovan.github.io/PRA/articles/howto-claude.html).
 #'
 #' @examples
 #' \dontrun{

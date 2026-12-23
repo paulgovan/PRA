@@ -36,3 +36,6 @@ durations are non-negative and the normal is not. Use \code{\link[=plot.mcs]{plo
 \examples{
 plot(smm(c(10, 15, 20), c(4, 9, 16)))
 }
+\seealso{
+\code{\link[=smm]{smm()}}.
+}

@@ -70,6 +70,7 @@ sched_plot_network <- function(project, fill, labels, main, highlight = NULL,
 #' @param ... Additional arguments passed to [graphics::plot()].
 #' @return Invisibly returns `x`.
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [project_schedule()].
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("A", "B", "C", "D"), duration = c(3, 5, 4, 2)),
@@ -107,6 +108,7 @@ plot.pra_schedule <- function(x, main = NULL, node_cex = 3, label_cex = 0.7, ...
 #' @param ... Additional arguments passed to [graphics::plot()].
 #' @return Invisibly returns `x`.
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [cpm()].
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("A", "B", "C", "D"), duration = c(3, 5, 4, 2)),
@@ -198,6 +200,7 @@ plot.cpm <- function(x, type = c("gantt", "network"), main = NULL, ...) {
 #' @param ... Additional arguments passed to the underlying plotting function.
 #' @return Invisibly returns `x`.
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [sra()] and [sra_measures].
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("A", "B", "C", "D"), duration = c(3, 5, 4, 2)),

@@ -33,3 +33,7 @@ pra_mcp_server()
 }
 
 }
+\seealso{
+\code{\link[=pra_tools]{pra_tools()}} for the tools it serves; the guide
+\href{https://paulgovan.github.io/PRA/articles/howto-claude.html}{How to connect PRA to Claude}.
+}

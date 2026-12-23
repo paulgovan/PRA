@@ -93,7 +93,7 @@ Results have `print()`, `summary()` and `plot()` methods. Three plot methods off
 
 ## Distribution Formats
 
-Distributions are lists with a `type`. These work in `mcs()`, `sensitivity()`, the `duration_dists` of `project_schedule()`, and the nodes of `prob_net()`:
+Distributions are lists with a `type`. These work in `mcs()`, `sensitivity()`, the `duration_dists` of `project_schedule()`, and the nodes of `prob_net()`. The full rules, and which types each argument accepts, are on the [`pra_distributions`](https://paulgovan.github.io/PRA/reference/pra_distributions.html) help page.
 
 ```r
 list(type = "normal",     mean = 10, sd = 2)
@@ -115,7 +115,7 @@ list(type = "aggregate",    nodes = c("F", "G", "H"))
 
 ## Risk Effect Format
 
-Used in the `risk_effects` of `project_schedule()` to connect a risk network to resources:
+Used in the `risk_effects` of `project_schedule()` to connect a risk network to resources. The [`risk_effects`](https://paulgovan.github.io/PRA/reference/risk_effects.html) help page explains each field.
 
 ```r
 list(node = "Labor", resources = c("MEP subcontractor", "Finishing crew"),

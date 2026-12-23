@@ -69,7 +69,7 @@ effects reach the schedule through \code{risk_effects}. Every node must have a
 distribution.}
 
 \item{risk_effects}{Optional list of effects linking \code{risk_net} nodes to
-resources; see Details.}
+resources; see \link{risk_effects}.}
 
 \item{workdays}{Optional working days of the week, as names (\code{"Mon"}) or
 numbers from 1 (Monday) to 7. \code{NULL} works every day. See Details.}
@@ -125,32 +125,8 @@ it occurs, shared equally among the affected activities for time-phasing).
 
 \strong{Risk networks.} \code{risk_net} is a \code{\link[=prob_net]{prob_net()}} of root causes and risk
 events, sampled jointly in every \code{\link[=sra]{sra()}} iteration so that risks sharing a
-cause occur together. \code{risk_effects} connects its nodes to resources; one
-effect can name several resources, and every activity assigned to an
-affected resource feels it, so a single risk reaches many tasks. Each
-effect is a list with:
-\itemize{
-\item \code{node}: a node id in \code{risk_net};
-\item \code{resources}: the resource ids it affects;
-\item \code{effect}: \code{"productivity"} (multiplies the resources' productivity, so
-a value of 0.8 makes their work take 1 / 0.8 = 1.25 times longer) or
-\code{"rate"} (multiplies their cost rate);
-\item \code{magnitude}: either a distribution specification for the multiplier,
-drawn once per iteration and applied whenever the node's sampled value is
-non-zero (for a 0/1 risk node, when the risk occurs), or the string
-\code{"node"}, which uses the node's own sampled value as the multiplier in
-every iteration (for severity nodes).
-}
-
-A productivity multiplier slows every activity assigned to the resource.
-Work-driven activities use it inside \code{work / (units * productivity)}; any
-other activity has its duration divided by the smallest multiplier among
-its assigned resources. Baseline \code{productivity_dists} still apply only to
-work-driven activities, since a duration distribution already includes
-ordinary productivity variation. Multipliers from several effects on one
-resource multiply together. Productivity multipliers must be positive and
-rate multipliers non-negative. Risk-network effects act for the whole
-project and are not applied to the deterministic baseline in \code{\link[=cpm]{cpm()}}.
+cause occur together. \code{risk_effects} says what its nodes do to the resources;
+see \link{risk_effects} for the format.
 
 \strong{Date constraints.} \code{start_no_earlier} holds an activity back until the given
 time, such as a delivery or permit date. \code{deadline} is the time an activity
@@ -167,13 +143,8 @@ day worked, so five days from a Monday finish on Friday. One calendar applies to
 the whole project; calendars for individual activities or resources are not
 supported.
 
-\strong{Distributions.} Distribution specifications use the same format as
-\code{\link[=mcs]{mcs()}}: a list with a \code{type} of \code{"normal"} (\code{mean}, \code{sd}), \code{"triangular"}
-(\code{a} = min, \code{b} = mode, \code{c} = max), \code{"uniform"} (\code{min}, \code{max}), \code{"pert"}
-(\code{a}, \code{b}, \code{c}, the Beta-PERT distribution) or \code{"lognormal"} (\code{meanlog},
-\code{sdlog}, as in \code{\link[stats:Lognormal]{stats::rlnorm()}}). Sampled durations are
-truncated at zero. Productivity multipliers must use a bounded type
-(triangular, uniform or PERT) with a positive minimum.
+\strong{Distributions.} See \link{pra_distributions} for the types and their parameters.
+Sampled durations are truncated at zero.
 }
 \examples{
 activities <- data.frame(
@@ -213,4 +184,9 @@ and construction project risk management. Cham, Switzerland: Springer, 2020.
 Kolisch, Rainer. Serial and parallel resource-constrained project
 scheduling methods revisited: Theory and computation. European Journal of
 Operational Research 90.2 (1996): 320-333.
+}
+\seealso{
+\code{\link[=cpm]{cpm()}} and \code{\link[=sra]{sra()}} to analyze the schedule; \code{\link[=schedule_update]{schedule_update()}} to
+record progress; \link{pra_distributions} and \link{risk_effects} for input formats; the guide
+\href{https://paulgovan.github.io/PRA/articles/howto-calendar.html}{How to add a working calendar and deadlines}.
 }
