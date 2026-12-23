@@ -28,13 +28,19 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/get-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/network.html">Causal Networks for Project Portfolio Risk Analysis</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Tutorial</h6></li>
+    <li><a class="dropdown-item" href="../articles/get-started.html">Get started: your first project risk analysis</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Worked examples and background</h6></li>
     <li><a class="dropdown-item" href="../articles/pra.html">Quantitative Project Risk Analysis with PRA</a></li>
     <li><a class="dropdown-item" href="../articles/schedule-risk.html">Case Study: Schedule Risk Analysis of a Resource-Loaded Project with Causal Networks</a></li>
+    <li><a class="dropdown-item" href="../articles/network.html">Causal Networks for Project Portfolio Risk Analysis</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -80,9 +86,10 @@ Bayesian conditioning along causal chains. <strong>PRA</strong> also
 exposes its core analytical functions as tools over the Model Context
 Protocol (MCP), so that large-language-model agents can run project risk
 analyses directly.</p>
-<p>This vignette walks through every module in turn, with working code
-drawn from a single R session, and closes with an integrated case
-study.</p>
+<p>New to <strong>PRA</strong>? Start with the short tutorial,
+<code><a href="../articles/get-started.html">vignette("get-started", package = "PRA")</a></code>. This vignette
+walks through every module in turn, with working code drawn from a
+single R session, and closes with an integrated case study.</p>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -275,20 +282,19 @@ than the integrated whole. The <strong>ProjectManagement</strong>
 package <span class="citation">(<a href="#ref-ProjectManagement">Gonçalves-Dosantos et al. 2022</a>)</span>
 is the closest in spirit: it implements deterministic and stochastic
 scheduling, PERT/CPM, critical-path identification, and Monte Carlo
-simulation over activity durations, and is complementary to the
-schedule-network extension planned for <strong>PRA</strong> (see the <a href="#sec-summary">Summary</a>), but it does not provide earned value
-management, noisy-OR risk updating, learning curves, dependency
-structure matrices, or probabilistic networks. The <strong>plan</strong>
-package <span class="citation">(<a href="#ref-plan">Kelley
-2023</a>)</span> produces Gantt and burn-down charts for project
-visualization but performs no risk quantification. More generally,
-decision-analysis packages such as <strong>decisionSupport</strong>
-<span class="citation">(<a href="#ref-decisionSupport">Luedeling et al.
-2023</a>)</span> apply Monte Carlo simulation to cost–benefit models
-under uncertainty, but are not organized around project-schedule or
-earned-value constructs. None of these packages, nor any single package
-on CRAN, spans the foundational project risk workflow that
-<strong>PRA</strong> unifies.</p>
+simulation over activity durations, and so overlaps with
+<strong>PRA</strong>’s own <a href="#sec-schedule-network">schedule
+network analysis</a>, but it does not provide earned value management,
+noisy-OR risk updating, learning curves, dependency structure matrices,
+or probabilistic networks. The <strong>plan</strong> package <span class="citation">(<a href="#ref-plan">Kelley 2023</a>)</span> produces
+Gantt and burn-down charts for project visualization but performs no
+risk quantification. More generally, decision-analysis packages such as
+<strong>decisionSupport</strong> <span class="citation">(<a href="#ref-decisionSupport">Luedeling et al. 2023</a>)</span> apply
+Monte Carlo simulation to cost–benefit models under uncertainty, but are
+not organized around project-schedule or earned-value constructs. None
+of these packages, nor any single package on CRAN, spans the
+foundational project risk workflow that <strong>PRA</strong>
+unifies.</p>
 <p>The gap is not limited to R: open-source tooling for integrated
 project risk analysis remains sparse across languages, and no package in
 another ecosystem matches <strong>PRA</strong>’s combined scope either.
@@ -602,7 +608,7 @@ variance, sorted ascending so the largest driver appears at the top.
 mitigation resources should be directed there first.</p>
 </div>
 <div class="section level3">
-<h3 id="schedule-network-risk">Schedule Network Risk<a class="anchor" aria-label="anchor" href="#schedule-network-risk"></a>
+<h3 id="sec-schedule-network">Schedule Network Risk<a class="anchor" aria-label="anchor" href="#sec-schedule-network"></a>
 </h3>
 <p><code><a href="../reference/mcs.html">mcs()</a></code> and <code><a href="../reference/sensitivity.html">sensitivity()</a></code> treat the project
 as a sum of task durations, which is exact for a single chain of tasks.
@@ -726,10 +732,11 @@ takes the planned value from the schedule itself.</p>
 </h2>
 <p>Sigmoidal (S-curve) models capture the characteristic pattern of
 project progress: slow start, rapid acceleration, and plateau
-approaching 100% completion. <strong>PRA</strong> provides two model
-types, Logistic and Gompertz, fitted via the Levenberg–Marquardt
-nonlinear least-squares algorithm in <strong>minpack.lm</strong> <span class="citation">(<a href="#ref-Elzhov2016">Elzhov et al.
-2016</a>)</span>. The Logistic model has the closed form
+approaching 100% completion. <strong>PRA</strong> provides Logistic
+(also available as Pearl) and Gompertz models, fitted via the
+Levenberg–Marquardt nonlinear least-squares algorithm in
+<strong>minpack.lm</strong> <span class="citation">(<a href="#ref-Elzhov2016">Elzhov et al. 2016</a>)</span>. The Logistic
+model has the closed form
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mi>K</mi><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo>−</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">y(t) = \frac{K}{1 + \exp\bigl(-r(t - t_0)\bigr)},</annotation></semantics></math>
 while the Gompertz model is
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>A</mi><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo>−</mo><mi>b</mi><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>c</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">y(t) = A\exp\bigl(-b\exp(-ct)\bigr).</annotation></semantics></math>
@@ -905,10 +912,11 @@ resources or risk exposure rather than how their costs propagate.</p>
 <p><code><a href="../reference/prob_net.html">prob_net()</a></code> constructs the network from a node data
 frame, a links data frame, and a named list of distributions.
 Distributions may be <code>normal</code>, <code>lognormal</code>,
-<code>uniform</code>, <code>discrete</code>, or <code>conditional</code>
-(switching between two sub-distributions depending on a discrete parent
-node); <code>aggregate</code> nodes sum their parents. A probabilistic
-network encodes a joint distribution over nodes
+<code>uniform</code>, <code>triangular</code>, <code>pert</code>,
+<code>discrete</code>, or <code>conditional</code> (switching between
+two sub-distributions depending on a discrete parent node);
+<code>aggregate</code> nodes sum their parents. A probabilistic network
+encodes a joint distribution over nodes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">X_1,\ldots,X_n</annotation></semantics></math>
 that factorizes according to the DAG’s parent structure,
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>p</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∣</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">p(x_1, \ldots, x_n) = \prod_{i=1}^{n} p\bigl(x_i \mid \mathrm{pa}(x_i)\bigr),</annotation></semantics></math>

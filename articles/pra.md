@@ -12,6 +12,8 @@ chains. **PRA** also exposes its core analytical functions as tools over
 the Model Context Protocol (MCP), so that large-language-model agents
 can run project risk analyses directly.
 
+New to **PRA**? Start with the short tutorial,
+[`vignette("get-started", package = "PRA")`](https://paulgovan.github.io/PRA/articles/get-started.md).
 This vignette walks through every module in turn, with working code
 drawn from a single R session, and closes with an integrated case study.
 
@@ -120,14 +122,13 @@ than the integrated whole. The **ProjectManagement** package
 ([Gonçalves-Dosantos et al. 2022](#ref-ProjectManagement)) is the
 closest in spirit: it implements deterministic and stochastic
 scheduling, PERT/CPM, critical-path identification, and Monte Carlo
-simulation over activity durations, and is complementary to the
-schedule-network extension planned for **PRA** (see the
-[Summary](#sec-summary)), but it does not provide earned value
-management, noisy-OR risk updating, learning curves, dependency
-structure matrices, or probabilistic networks. The **plan** package
-([Kelley 2023](#ref-plan)) produces Gantt and burn-down charts for
-project visualization but performs no risk quantification. More
-generally, decision-analysis packages such as **decisionSupport**
+simulation over activity durations, and so overlaps with **PRA**’s own
+[schedule network analysis](#sec-schedule-network), but it does not
+provide earned value management, noisy-OR risk updating, learning
+curves, dependency structure matrices, or probabilistic networks. The
+**plan** package ([Kelley 2023](#ref-plan)) produces Gantt and burn-down
+charts for project visualization but performs no risk quantification.
+More generally, decision-analysis packages such as **decisionSupport**
 ([Luedeling et al. 2023](#ref-decisionSupport)) apply Monte Carlo
 simulation to cost–benefit models under uncertainty, but are not
 organized around project-schedule or earned-value constructs. None of
@@ -615,10 +616,10 @@ takes the planned value from the schedule itself.
 
 Sigmoidal (S-curve) models capture the characteristic pattern of project
 progress: slow start, rapid acceleration, and plateau approaching 100%
-completion. **PRA** provides two model types, Logistic and Gompertz,
-fitted via the Levenberg–Marquardt nonlinear least-squares algorithm in
-**minpack.lm** ([Elzhov et al. 2016](#ref-Elzhov2016)). The Logistic
-model has the closed form
+completion. **PRA** provides Logistic (also available as Pearl) and
+Gompertz models, fitted via the Levenberg–Marquardt nonlinear
+least-squares algorithm in **minpack.lm** ([Elzhov et al.
+2016](#ref-Elzhov2016)). The Logistic model has the closed form
 ``` math
 y(t) = \frac{K}{1 + \exp\bigl(-r(t - t_0)\bigr)},
 ```
@@ -806,11 +807,11 @@ exposure rather than how their costs propagate.
 [`prob_net()`](https://paulgovan.github.io/PRA/reference/prob_net.md)
 constructs the network from a node data frame, a links data frame, and a
 named list of distributions. Distributions may be `normal`, `lognormal`,
-`uniform`, `discrete`, or `conditional` (switching between two
-sub-distributions depending on a discrete parent node); `aggregate`
-nodes sum their parents. A probabilistic network encodes a joint
-distribution over nodes $`X_1,\ldots,X_n`$ that factorizes according to
-the DAG’s parent structure,
+`uniform`, `triangular`, `pert`, `discrete`, or `conditional` (switching
+between two sub-distributions depending on a discrete parent node);
+`aggregate` nodes sum their parents. A probabilistic network encodes a
+joint distribution over nodes $`X_1,\ldots,X_n`$ that factorizes
+according to the DAG’s parent structure,
 ``` math
 p(x_1, \ldots, x_n) = \prod_{i=1}^{n} p\bigl(x_i \mid \mathrm{pa}(x_i)\bigr),
 ```

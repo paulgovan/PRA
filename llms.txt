@@ -13,6 +13,11 @@ tools over the [Model Context Protocol
 (MCP)](https://modelcontextprotocol.io), and the package ships a set of
 Agent Skills that tell an agent when and how to call each tool.
 
+**New to PRA?** Follow the [Get started
+tutorial](https://paulgovan.github.io/PRA/articles/get-started.html). It
+takes you from rough estimates to a date you can defend, and needs no
+statistics.
+
 ## Key Features
 
 ### Analytical Methods
@@ -177,16 +182,20 @@ list.files(system.file("skills", package = "PRA"))
 
 ## More Resources
 
-For a complete walkthrough of every module, with worked examples and an
-end-to-end case study, see the vignette:
-
-``` r
-
-vignette("pra", package = "PRA")
-```
-
-It is also available online at
-<https://paulgovan.github.io/PRA/articles/pra.html>.
+- **Learn:** the [Get started
+  tutorial](https://paulgovan.github.io/PRA/articles/get-started.html),
+  or
+  [`vignette("get-started", package = "PRA")`](https://paulgovan.github.io/PRA/articles/get-started.md)
+- **Understand:** the online book, [Project Risk Analysis: A Practical
+  Guide](https://paulgovan.github.io/PRA/book/)
+- **See full analyses:** the [overview of every
+  module](https://paulgovan.github.io/PRA/articles/pra.html), a
+  [schedule risk case
+  study](https://paulgovan.github.io/PRA/articles/schedule-risk.html),
+  and [causal networks for a
+  portfolio](https://paulgovan.github.io/PRA/articles/network.html)
+- **Look things up:** the [function
+  reference](https://paulgovan.github.io/PRA/reference/index.html)
 
 This project was inspired by the book [Data Analysis for Engineering and
 Project Risk Managment](https://doi.org/10.1007/978-3-030-14251-3) by
@@ -433,12 +442,21 @@ Print, summary, plot and predict methods for the classes above.
 
 # Articles
 
-### All vignettes
+### Tutorial
 
-- [Causal Networks for Project Portfolio Risk
-  Analysis](https://paulgovan.github.io/PRA/articles/network.md):
+Learn the basics by analyzing a small project from start to finish.
+
+- [Get started: your first project risk
+  analysis](https://paulgovan.github.io/PRA/articles/get-started.md):
+
+### Worked examples and background
+
+Full analyses, with the reasoning and methods behind them.
+
 - [Quantitative Project Risk Analysis with
   PRA](https://paulgovan.github.io/PRA/articles/pra.md):
 - [Case Study: Schedule Risk Analysis of a Resource-Loaded Project with
   Causal
   Networks](https://paulgovan.github.io/PRA/articles/schedule-risk.md):
+- [Causal Networks for Project Portfolio Risk
+  Analysis](https://paulgovan.github.io/PRA/articles/network.md):

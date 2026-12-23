@@ -31,13 +31,19 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/get-started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/network.html">Causal Networks for Project Portfolio Risk Analysis</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Tutorial</h6></li>
+    <li><a class="dropdown-item" href="articles/get-started.html">Get started: your first project risk analysis</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Worked examples and background</h6></li>
     <li><a class="dropdown-item" href="articles/pra.html">Quantitative Project Risk Analysis with PRA</a></li>
     <li><a class="dropdown-item" href="articles/schedule-risk.html">Case Study: Schedule Risk Analysis of a Resource-Loaded Project with Causal Networks</a></li>
+    <li><a class="dropdown-item" href="articles/network.html">Causal Networks for Project Portfolio Risk Analysis</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -68,6 +74,7 @@
 </h2>
 <p>Welcome to <strong>PRA</strong>! This project provides a set of tools for performing Project Risk Analysis (PRA) using various quantitative methods. It is designed to help project analysts assess and manage risks associated with project schedules, costs, and performance.</p>
 <p>PRA can be used as a traditional R package with direct function calls, or driven by AI agents: the core analytical functions are exposed as tools over the <a href="https://modelcontextprotocol.io" class="external-link">Model Context Protocol (MCP)</a>, and the package ships a set of Agent Skills that tell an agent when and how to call each tool.</p>
+<p><strong>New to PRA?</strong> Follow the <a href="https://paulgovan.github.io/PRA/articles/get-started.html">Get started tutorial</a>. It takes you from rough estimates to a date you can defend, and needs no statistics.</p>
 </div>
 <div class="section level2">
 <h2 id="key-features">Key Features<a class="anchor" aria-label="anchor" href="#key-features"></a>
@@ -170,10 +177,20 @@ plot of chunk unnamed-chunk-5
 <div class="section level2">
 <h2 id="more-resources">More Resources<a class="anchor" aria-label="anchor" href="#more-resources"></a>
 </h2>
-<p>For a complete walkthrough of every module, with worked examples and an end-to-end case study, see the vignette:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"pra"</span>, package <span class="op">=</span> <span class="st">"PRA"</span><span class="op">)</span></span></code></pre></div>
-<p>It is also available online at <a href="https://paulgovan.github.io/PRA/articles/pra.html" class="uri">https://paulgovan.github.io/PRA/articles/pra.html</a>.</p>
+<ul>
+<li>
+<strong>Learn:</strong> the <a href="https://paulgovan.github.io/PRA/articles/get-started.html">Get started tutorial</a>, or <code><a href="articles/get-started.html">vignette("get-started", package = "PRA")</a></code>
+</li>
+<li>
+<strong>Understand:</strong> the online book, <a href="https://paulgovan.github.io/PRA/book/">Project Risk Analysis: A Practical Guide</a>
+</li>
+<li>
+<strong>See full analyses:</strong> the <a href="https://paulgovan.github.io/PRA/articles/pra.html">overview of every module</a>, a <a href="https://paulgovan.github.io/PRA/articles/schedule-risk.html">schedule risk case study</a>, and <a href="https://paulgovan.github.io/PRA/articles/network.html">causal networks for a portfolio</a>
+</li>
+<li>
+<strong>Look things up:</strong> the <a href="https://paulgovan.github.io/PRA/reference/index.html">function reference</a>
+</li>
+</ul>
 <p>This project was inspired by the book <a href="https://doi.org/10.1007/978-3-030-14251-3" class="external-link">Data Analysis for Engineering and Project Risk Managment</a> by Ivan Damnjanovic and Ken Reinschmidt and is highly recommended.</p>
 </div>
 <div class="section level2">

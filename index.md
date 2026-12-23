@@ -13,6 +13,11 @@ tools over the [Model Context Protocol
 (MCP)](https://modelcontextprotocol.io), and the package ships a set of
 Agent Skills that tell an agent when and how to call each tool.
 
+**New to PRA?** Follow the [Get started
+tutorial](https://paulgovan.github.io/PRA/articles/get-started.html). It
+takes you from rough estimates to a date you can defend, and needs no
+statistics.
+
 ## Key Features
 
 ### Analytical Methods
@@ -177,16 +182,20 @@ list.files(system.file("skills", package = "PRA"))
 
 ## More Resources
 
-For a complete walkthrough of every module, with worked examples and an
-end-to-end case study, see the vignette:
-
-``` r
-
-vignette("pra", package = "PRA")
-```
-
-It is also available online at
-<https://paulgovan.github.io/PRA/articles/pra.html>.
+- **Learn:** the [Get started
+  tutorial](https://paulgovan.github.io/PRA/articles/get-started.html),
+  or
+  [`vignette("get-started", package = "PRA")`](https://paulgovan.github.io/PRA/articles/get-started.md)
+- **Understand:** the online book, [Project Risk Analysis: A Practical
+  Guide](https://paulgovan.github.io/PRA/book/)
+- **See full analyses:** the [overview of every
+  module](https://paulgovan.github.io/PRA/articles/pra.html), a
+  [schedule risk case
+  study](https://paulgovan.github.io/PRA/articles/schedule-risk.html),
+  and [causal networks for a
+  portfolio](https://paulgovan.github.io/PRA/articles/network.html)
+- **Look things up:** the [function
+  reference](https://paulgovan.github.io/PRA/reference/index.html)
 
 This project was inspired by the book [Data Analysis for Engineering and
 Project Risk Managment](https://doi.org/10.1007/978-3-030-14251-3) by
