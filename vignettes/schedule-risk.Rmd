@@ -147,7 +147,7 @@ constraint in force:
 
 ```{r sra}
 set.seed(2027)
-risk <- sra(proj, num_sims = n_lev, level = TRUE)
+risk <- sra(proj, num_sims = n_lev, level = TRUE, importance = TRUE)
 risk
 ```
 
@@ -233,12 +233,14 @@ activity it affects, and its cost impact is added to project cost.
 risk$risk_stats
 ```
 
-A risk's finish impact is the mean finish in iterations where it occurred
-minus the mean where it did not. Its cost impact is the same difference in
-total cost, so it includes the extra resource cost of the delay as well as
-the risk's own cost. These impacts rank where risk responses pay off most:
+A risk's *effect* is how far the P80 finish and cost fall when that risk is
+prevented and every other draw is left alone, which is what a response that
+eliminates it would be worth. Risks are ranked by it. The *conditional impact*
+is the mean in iterations where the risk occurred minus the mean where it did
+not. For independent risks like these the two tell the same story; the next
+sections show when they do not.
 
-```{r risk-tornado, fig.cap = "Risk events ranked by mean finish impact."}
+```{r risk-tornado, fig.cap = "Risk events ranked by the P80 finish saved by preventing each one."}
 plot(risk, type = "tornado", metric = "risk")
 ```
 
@@ -564,7 +566,9 @@ of supply pressure compares runs with the risk forced on and forced off:
 do_on  <- run(do_net("Supply", 1))
 do_off <- run(do_net("Supply", 0))
 supply <- function(stats) {
-  unlist(stats[stats$id == "Supply", c("finish_impact", "cost_impact")])
+  row <- stats[stats$id == "Supply", ]
+  c(finish_impact = row$conditional_finish_impact,
+    cost_impact   = row$conditional_cost_impact)
 }
 effect <- rbind(
   "Traditional (independent risks)" = supply(indep$risk_net_stats),
@@ -605,6 +609,33 @@ the boom at all, so it cannot say what insulating the project from it would
 be worth. Risk responses should be ranked by interventional effects, which
 only a causal model can supply.
 
+## Comparing responses
+
+`sra_intervene()` packages the "doing" comparison. Name the risks each response
+settles and the value it forces on them; the function evaluates every response
+on the same random draws, so differences come from the response and not from
+sampling noise. A response can also carry its own cost, here a premium for
+securing labor early and for ordering steel ahead:
+
+```{r responses}
+set.seed(2027)
+responses <- sra_intervene(with_net(boom_net),
+  do = list(
+    "Secure labor" = list(Labor = 0),
+    "Pre-order steel" = list(Supply = 0),
+    "Both" = list(Labor = 0, Supply = 0)
+  ),
+  response_cost = c("Secure labor" = 60000, "Pre-order steel" = 40000,
+                    "Both" = 100000),
+  num_sims = n_sims, level = TRUE
+)
+responses
+```
+
+```{r responses-plot, fig.cap = "Finish under each response. Pre-ordering steel leaves the finish unchanged, so its curve lies on the baseline."}
+plot(responses)
+```
+
 ## Cost and resources over time
 
 Each activity's cost is its resource cost (units × rate × duration) plus
@@ -642,10 +673,64 @@ With a single crane, the P80 finish moves from
 `r round(risk$percentiles[["80%"]], 1)` weeks. That is the figure to weigh
 against the cost of a second crane.
 
+# Dates, deadlines and progress
+
+The schedule so far runs seven days a week. `workdays` and `holidays` give it a
+working calendar, and activities can carry a `start_no_earlier` date and a
+`deadline`. Times are unchanged, because the calendar only decides which dates
+they fall on:
+
+```{r calendar}
+activities <- bp$schedule_activities
+activities$deadline <- NA
+activities$deadline[activities$id == "T4"] <- "2027-11-26"
+
+build <- function(...) {
+  project_schedule(
+    activities, bp$schedule_links, bp$duration_dists, bp$schedule_resources,
+    bp$productivity_dists, bp$schedule_assignments, bp$risk_register,
+    cor_mat = bp$cor_mat[1:5, 1:5], start_date = bp$start_date,
+    time_unit = "weeks", ...
+  )
+}
+dated <- build(workdays = c("Mon", "Tue", "Wed", "Thu", "Fri"))
+cpm(dated)$activities[, c("id", "start_date", "finish_date", "deadline_margin")]
+```
+
+Once work is under way, `schedule_update()` records what has happened and
+reschedules what is left. Suppose that at week 9, site
+preparation has finished two weeks late and the foundations are one week in:
+
+```{r progress}
+plan <- cpm(dated)$activities
+late <- plan$EF[1] + 2
+now <- schedule_update(dated, status = late + 1, progress = data.frame(
+  activity = c("T1", "T2"),
+  actual_start = c(0, late),
+  actual_finish = c(late, NA),
+  remaining = c(NA, plan$duration[2] - 1)
+))
+set.seed(2027)
+updated <- sra(now, num_sims = n_sims)
+updated
+updated$activity_stats[, c("id", "criticality", "prob_deadline")]
+```
+
+Completed work is certain, so the remaining spread comes only from work still to
+do. `earned_value()` compares progress and actual cost with the original plan. It
+reports schedule performance in time as well as in cost, so a project that is
+late still shows as late when it finishes:
+
+```{r earned-value}
+earned_value(now, at = late + 1,
+             percent_complete = c(T1 = 1, T2 = 1 / plan$duration[2]),
+             actual_cost = 480000)
+```
+
 # Limitations
 
-* Time runs in weeks from a common start. Working calendars and date
-  constraints are not modelled.
+* One working calendar applies to the whole project. Calendars for individual
+  activities or resources are not supported.
 * Duration correlation uses a Gaussian copula, which preserves every
   marginal distribution. Productivity draws and risk register events are
   independent; dependence between risks enters only through the causal risk
@@ -666,6 +751,8 @@ scheduling. *Proceedings of the Eastern Joint Computer Conference*, 160–173.
 Kolisch, R. (1996). Serial and parallel resource-constrained project
 scheduling methods revisited: Theory and computation. *European Journal of
 Operational Research*, 90(2), 320–333.
+
+Lipke, W. (2003). Schedule is different. *The Measurable News*, 31–34.
 
 National Aeronautics and Space Administration (2015). *NASA Cost Estimating
 Handbook, Version 4.0*, Appendix J: Joint Cost and Schedule Confidence Level

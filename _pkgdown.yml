@@ -27,11 +27,17 @@ reference:
   desc: Resource-loaded schedules, Monte Carlo schedule risk, and joint cost and schedule confidence.
   contents:
   - project_schedule
+  - schedule_update
   - cpm
   - sra
+  - sra_intervene
   - joint_confidence
 - title: Earned value management
+  desc: Performance and forecasts from period totals, or against a project schedule.
   contents:
+  - earned_value
+  - cost_baseline
+  - earned_schedule
   - pv
   - ev
   - ac

@@ -12,7 +12,7 @@
   `sra()` runs the Monte Carlo analysis, rescheduling the network in every
   iteration, and reports finish and cost percentiles, the probability of
   meeting the deterministic plan, criticality, sensitivity, cruciality and
-  schedule sensitivity indices per activity, risk-event rankings, a cost
+  schedule sensitivity indices per activity, risk rankings, a cost
   S-curve band and resource-usage bands. `contingency()` works directly on its
   result.
 - **Risk networks feed the schedule through resources.** `project_schedule()`
@@ -21,23 +21,49 @@
   jointly in every iteration, so risks sharing a cause occur together, and
   each effect scales the productivity or cost rate of the resources it names.
   Every activity assigned to an affected resource slows down, so one risk
-  reaches many tasks. Effect magnitudes are a distribution or the sampled
+  reaches many tasks. Risks are ranked by `finish_effect`, the P80 finish saved
+  by preventing each one, rather than by comparing iterations where it did and
+  did not occur, which overstates risks that share a cause. That comparison is
+  still reported as `conditional_finish_impact`. Effect magnitudes are a
+  distribution or the sampled
   value of a severity node. `sra()` reports per-node statistics in
   `risk_net_stats`. Adding a network leaves earlier random draws unchanged
   for a given seed.
+- **Comparing risk responses.** `sra_intervene()` forces risks to chosen values,
+  such as prevented, and reports what each response would save on the finish and
+  cost, net of what it costs to carry out. Every response is evaluated on the same
+  random draws.
+- **Working calendars.** `project_schedule()` accepts `workdays` and `holidays`.
+  Durations are then in working time, and `cpm()`, `sra()`, plots and date
+  arguments skip non-working days. `cpm()` reports start and finish dates for any
+  schedule with a `start_date`.
+- **Date constraints.** Activities may have a `start_no_earlier` time and a
+  `deadline`, as numbers or dates. `cpm()` reports the margin against each deadline
+  and `sra()` the probability of meeting it.
+- **Progress.** `schedule_update()` records what has started and finished by a status
+  date. `cpm()` and `sra()` then reschedule only the remaining work.
+- **Earned schedule and time-phased earned value.** `earned_schedule()` measures
+  schedule performance in time rather than cost. `cost_baseline()` spreads a
+  schedule's budget over time, and `earned_value()` measures progress and actual
+  cost against it, activity by activity.
+- **PERT and lognormal distributions** are now accepted by `mcs()`, `sensitivity()`
+  and activity durations. `prob_net()` nodes also accept triangular and PERT
+  distributions.
 - **Joint cost and schedule confidence.** `joint_confidence()` takes an `sra()`
   result and gives the probability of meeting a finish date and a budget
   together, along with the finish and cost pairs that reach a chosen joint
-  confidence level (70% by default). The finish may be a calendar date. It has `print()`, `summary()` and `plot()`
-  methods, and `summary()` of an `sra()` result now reports the joint
-  probability of meeting the deterministic plan.
+  confidence level (70% by default). The finish may be a calendar date. It has
+  `print()`, `summary()` and `plot()` methods, and `summary()` of an `sra()`
+  result reports the joint probability of meeting the deterministic plan.
 - New plot views: network diagrams with the critical path or criticality
   shading, Gantt charts with float or P10-P90 finish ranges, the finish
   histogram and cumulative probability curve, tornado charts by cruciality,
   criticality, SSI, sensitivity or risk impact, the cost S-curve, and resource
   histograms against capacity. Axes show dates when a start date is given.
-- New MCP tools `cpm_tool`, `sra_tool` and `joint_confidence_tool`, and a `pra-schedule-risk` agent
-  skill. `contingency_tool` also accepts the latest `sra_tool` result.
+- New MCP tools `cpm_tool`, `sra_tool`, `joint_confidence_tool`,
+  `sra_intervene_tool`, `earned_value_tool` and `prob_net_tool`, and a
+  `pra-schedule-risk` agent skill. `contingency_tool` also accepts the latest
+  `sra_tool` result, and `evm_analysis_tool` adds earned schedule.
 - `building_project` gains a resource-loaded schedule: activities with
   overlapping SS/FF logic, resources with capacities and rates, assignments,
   a work-driven fit-out activity with uncertain crew productivity, and a

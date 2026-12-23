@@ -8,16 +8,18 @@
 #' @section Key modules:
 #' \describe{
 #'   \item{**Monte Carlo Simulation** (`mcs()`)}{
-#'     Simulates total cost or duration from normal, triangular or uniform task
-#'     distributions, optionally correlated. Returns an S3 object with `print`,
+#'     Simulates total cost or duration from normal, lognormal, triangular,
+#'     PERT or uniform task distributions, optionally correlated. Returns an S3 object with `print`,
 #'     `summary` and `plot` methods.}
 #'   \item{**Second Moment Method** (`smm()`)}{
 #'     Analytical first- and second-moment propagation of uncertainty without
 #'     simulation. Returns an S3 object with `print`, `summary` and `plot`
 #'     methods.}
 #'   \item{**Earned Value Management** (`pv()`, `ev()`, `ac()`, `sv()`, `cv()`,
-#'     `spi()`, `cpi()`, `eac()`, `etc()`, `tcpi()`, `vac()`)}{
-#'     Full suite of EVM performance metrics and forecasting functions.}
+#'     `spi()`, `cpi()`, `eac()`, `etc()`, `tcpi()`, `vac()`, `earned_schedule()`,
+#'     `earned_value()`, `cost_baseline()`)}{
+#'     EVM performance metrics and forecasts from period totals, earned schedule,
+#'     and earned value measured against a project schedule.}
 #'   \item{**Contingency Analysis** (`contingency()`)}{
 #'     Derives cost or schedule contingency from simulation output at a
 #'     user-specified confidence level.}
@@ -41,13 +43,16 @@
 #'     risk-resource matrix. Returns an S3 object with
 #'     `print`, `summary` and `plot` methods.}
 #'   \item{**Critical Path and Schedule Risk Analysis** (`project_schedule()`,
-#'     `cpm()`, `sra()`, `joint_confidence()`)}{
+#'     `schedule_update()`, `cpm()`, `sra()`, `sra_intervene()`,
+#'     `joint_confidence()`)}{
 #'     Deterministic critical path method with FS/SS/FF/SF links and lags, and
 #'     Monte Carlo schedule risk analysis of resource-loaded schedules:
 #'     uncertain durations and resource productivity, discrete risk events,
 #'     optional resource leveling, criticality and cruciality indices, cost
-#'     S-curves, resource profiles and joint cost and schedule confidence. Each returns an S3 object with `print`,
-#'     `summary` and `plot` methods.}
+#'     S-curves, resource profiles, comparison of risk responses, and joint cost
+#'     and schedule confidence. Supports working calendars, date constraints and
+#'     progress. Each returns an S3 object with `print`, `summary` and `plot`
+#'     methods.}
 #'   \item{**Probabilistic Networks** (`prob_net()`, `prob_net_sim()`,
 #'     `prob_net_learn()`, `prob_net_update()`)}{
 #'     Forward simulation and Bayesian conditioning over a causal network of

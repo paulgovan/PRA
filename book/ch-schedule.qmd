@@ -147,7 +147,7 @@ Each path alone has a 50% chance of finishing in 10 weeks. The project needs *bo
 `sra()` samples every uncertain quantity in each iteration, reschedules the network with CPM, and records the result. Here we keep the crane constraint in every iteration:
 
 ```{r}
-risk <- sra(proj, num_sims = 10000, level = TRUE)
+risk <- sra(proj, num_sims = 10000, level = TRUE, importance = TRUE)
 risk
 ```
 
@@ -217,10 +217,10 @@ The two events in the register (adverse weather and late design changes) each oc
 risk$risk_stats
 ```
 
-`finish_impact` is the mean finish when the risk occurred minus the mean when it didn't. Rank risk responses by it:
+`finish_effect` is how far the P80 finish falls when the risk is prevented and everything else is left as drawn. That's what eliminating the risk would be worth, so rank risk responses by it. (`conditional_finish_impact` is the simpler comparison: the mean finish when the risk occurred minus the mean when it didn't.)
 
 ```{r}
-#| fig-cap: "Risk events ranked by their mean impact on the finish."
+#| fig-cap: "Risk events ranked by the P80 finish saved by preventing each one."
 plot(risk, type = "tornado", metric = "risk")
 ```
 
@@ -286,7 +286,7 @@ proj_boom <- project_schedule(
   risk_effects       = boom_effects
 )
 
-risk_boom <- sra(proj_boom, num_sims = 10000, level = TRUE)
+risk_boom <- sra(proj_boom, num_sims = 10000, level = TRUE, importance = TRUE)
 rbind(register_only = risk$percentiles, with_network = risk_boom$percentiles)
 ```
 
@@ -299,8 +299,47 @@ risk_boom$risk_net_stats
 ::: {.callout-warning}
 ## Seeing Is Not Doing (Again)
 
-`Supply` only raises cost rates, yet it shows a finish impact. That's not a bug: `finish_impact` compares iterations where a node fired with those where it didn't, so `Supply` borrows some of `Labor`'s delay through their shared parent, `Boom`. This is the *seeing* comparison from @sec-network. Before deciding which risk to mitigate, ask what happens when you *intervene* on it, which is a different question.
+`Supply` only raises cost rates, yet it shows a `conditional_finish_impact`. That's not a bug: the conditional impact compares iterations where a node fired with those where it didn't, so `Supply` borrows some of `Labor`'s delay through their shared parent, `Boom`. This is the *seeing* comparison from @sec-network. Before deciding which risk to mitigate, ask what happens when you *intervene* on it, which is a different question.
 :::
+
+`sra_intervene()` asks that question directly. It forces risks to a value, cuts them off from their causes, and reschedules the same random draws, so the change is due to the response alone:
+
+```{r}
+set.seed(2027)
+sra_intervene(proj_boom,
+  do = list(
+    "Secure labor" = list(Labor = 0),
+    "Pre-order steel" = list(Supply = 0)
+  ),
+  response_cost = c("Secure labor" = 60000, "Pre-order steel" = 40000),
+  num_sims = 5000, level = TRUE
+)
+```
+
+Securing labor buys time. Pre-ordering steel buys none, whatever the conditional comparison suggested.
+
+## When the Project Is Under Way
+
+A schedule isn't a one-time document. `schedule_update()` records what has actually happened by a status date, and `cpm()` and `sra()` then reschedule only the work that's left. Say site preparation took two weeks longer than planned, and the foundations have been going for a week:
+
+```{r}
+plan <- cpm(proj)$activities
+late <- plan$EF[1] + 2
+now <- schedule_update(proj, status = late + 1, progress = data.frame(
+  activity = c("T1", "T2"),
+  actual_start = c(0, late),
+  actual_finish = c(late, NA),
+  remaining = c(NA, plan$duration[2] - 1)
+))
+set.seed(2027)
+updated <- sra(now, num_sims = 5000)
+updated$percentiles
+updated$activity_stats[, c("id", "criticality")]
+```
+
+T1 is history now: certain, and no longer critical. Everything still to come keeps its uncertainty.
+
+Two more options make the output fit for a real project meeting. Give `project_schedule()` your `workdays` and `holidays` and the dates skip weekends and shutdowns. Add a `deadline` column to the activities and `sra()` reports the probability of meeting each one.
 
 ## The Core Functions
 
@@ -308,7 +347,10 @@ risk_boom$risk_net_stats
 |----------|---------|
 | `project_schedule()` | Validates and assembles activities, links, distributions, resources, assignments, risks and risk networks |
 | `cpm()` | Deterministic critical path schedule, optionally resource-leveled |
+| `schedule_update()` | Records progress, so that only the remaining work is rescheduled |
 | `sra()` | Monte Carlo schedule risk analysis: reruns CPM in every iteration |
+| `sra_intervene()` | Compares risk responses by the finish and cost each would save |
+| `joint_confidence()` | Probability of being on time and on budget together |
 | `plot()` | Network, Gantt, finish, CDF, tornado, cost and resource views of all three |
 
 ## Summary

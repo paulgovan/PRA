@@ -21,7 +21,8 @@
 #'
 #' @param task_dists A list of lists describing each task distribution. Each inner
 #' list should contain the type of distribution and its parameters. Supported distributions
-#' are "normal", "triangular", and "uniform".
+#' are "normal", "triangular", "uniform", "pert", and "lognormal", specified as in
+#' [mcs()].
 #' @param cor_mat The correlation matrix for the tasks (Optional). If provided, it
 #' should be a square matrix with dimensions equal to the number of tasks. If not
 #' provided, tasks are assumed to be independent.
@@ -93,7 +94,8 @@ sensitivity <- function(task_dists, cor_mat = NULL) {
     stop("task_dists must be a non-empty list")
   }
 
-  # The triangular variance is symmetric in (a, b, c), so parameters in another
+  # The triangular variance is symmetric in (a, b, c) (the PERT variance is not,
+  # so a misordered PERT is an error), so triangular parameters in another
   # order, such as (min, max, mode), still give correct indices here. mcs()
   # rejects them, so warn, but keep code that relies on this working.
   for (i in seq_along(task_dists)) {
@@ -115,17 +117,9 @@ sensitivity <- function(task_dists, cor_mat = NULL) {
   num_tasks <- length(task_dists)
 
   # Extract variances from task distributions
-  task_variances <- sapply(task_dists, function(dist) {
-    if (dist$type == "normal") {
-      return(dist$sd^2)
-    } else if (dist$type == "triangular") {
-      return((dist$a^2 + dist$b^2 + dist$c^2 - dist$a * dist$b - dist$a * dist$c - dist$b * dist$c) / 18)
-    } else if (dist$type == "uniform") {
-      return((dist$max - dist$min)^2 / 12)
-    } else {
-      stop("Unsupported distribution type.")
-    }
-  })
+  task_variances <- vapply(
+    task_dists, function(dist) pra_dist_moments(dist)[["var"]], numeric(1)
+  )
 
   # Create the covariance matrix
   if (!is.null(cor_mat)) {

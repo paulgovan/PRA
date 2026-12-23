@@ -45,11 +45,12 @@ check_ids <- function(ids, label) {
 
 
 # Internal: the deterministic (baseline) value of a duration distribution: the
-# mode for triangular and PERT, the mean otherwise.
+# mode for triangular and PERT, the median for lognormal, the mean otherwise.
 dist_baseline <- function(dist) {
   switch(dist$type,
     triangular = dist$b,
     pert = dist$b,
+    lognormal = exp(dist$meanlog),
     normal = dist$mean,
     uniform = (dist$min + dist$max) / 2
   )
@@ -69,7 +70,8 @@ dist_baseline <- function(dist) {
 #' * a fixed `duration` in `activities`;
 #' * an entry in `duration_dists` (its `duration`, if also given, is used as
 #'   the deterministic baseline; otherwise the baseline is the mode of a
-#'   triangular or PERT distribution, or the mean of a normal or uniform one);
+#'   triangular or PERT distribution, the median of a lognormal one, or the mean
+#'   of a normal or uniform one);
 #' * work assignments (`work` in `assignments`), in which case the activity is
 #'   *resource-driven*: its duration is the longest of `work / (units *
 #'   productivity)` across its work assignments, with productivity 1 in the
@@ -121,18 +123,35 @@ dist_baseline <- function(dist) {
 #' rate multipliers non-negative. Risk-network effects act for the whole
 #' project and are not applied to the deterministic baseline in [cpm()].
 #'
+#' **Date constraints.** `start_no_earlier` holds an activity back until the given
+#' time, such as a delivery or permit date. `deadline` is the time an activity
+#' should be finished by. It never moves the schedule or changes the critical
+#' path; [cpm()] reports the margin and [sra()] the probability of meeting it.
+#' Both columns take numbers of time units from the start or, for a dated
+#' schedule, dates.
+#'
+#' **Working calendar.** With `workdays` or `holidays`, durations and lags are in
+#' working time: one `"days"` unit is a working day and one `"weeks"` unit is as
+#' many working days as `workdays` has. The calendar turns that time into dates
+#' and does not change durations, float or resource use. A finish date is the last
+#' day worked, so five days from a Monday finish on Friday. One calendar applies to
+#' the whole project; calendars for individual activities or resources are not
+#' supported.
+#'
 #' **Distributions.** Distribution specifications use the same format as
 #' [mcs()]: a list with a `type` of `"normal"` (`mean`, `sd`), `"triangular"`
-#' (`a` = min, `b` = mode, `c` = max), `"uniform"` (`min`, `max`) or `"pert"`
-#' (`a`, `b`, `c`, the Beta-PERT distribution). Sampled durations are
+#' (`a` = min, `b` = mode, `c` = max), `"uniform"` (`min`, `max`), `"pert"`
+#' (`a`, `b`, `c`, the Beta-PERT distribution) or `"lognormal"` (`meanlog`,
+#' `sdlog`, as in [stats::rlnorm()]). Sampled durations are
 #' truncated at zero. Productivity multipliers must use a bounded type
 #' (triangular, uniform or PERT) with a positive minimum.
 #'
 #' @param activities A data frame with one row per activity and columns `id`
 #'   (required, unique), `name` (optional label, defaults to `id`), `duration`
 #'   (non-negative baseline duration; may be `NA` for activities whose duration
-#'   comes from a distribution or work assignments) and `fixed_cost`
-#'   (optional non-resource cost, default 0).
+#'   comes from a distribution or work assignments), `fixed_cost`
+#'   (optional non-resource cost, default 0), and the optional date constraints
+#'   `start_no_earlier` and `deadline` (`NA` for none; see Details).
 #' @param links A data frame of precedence links with columns `source` and
 #'   `target` (activity ids), and optional `type` (`"FS"`, `"SS"`, `"FF"` or
 #'   `"SF"`, case-insensitive, default `"FS"`) and `lag` (default 0). `NULL`
@@ -160,10 +179,14 @@ dist_baseline <- function(dist) {
 #'   matching dimnames. Must be positive definite. Induced by a Gaussian
 #'   copula, as in [mcs()].
 #' @param start_date Optional project start `Date` (or a string coercible by
-#'   [as.Date()]) used to label plot axes. Time is otherwise measured in
-#'   abstract `time_unit`s from zero; calendars are not modelled.
+#'   [as.Date()]). With a `time_unit` of days or weeks, results are also given as
+#'   dates, and dates are accepted wherever a time is.
 #' @param time_unit Character label for the time unit, such as `"days"` or
-#'   `"weeks"`. Used for labels only.
+#'   `"weeks"`.
+#' @param workdays Optional working days of the week, as names (`"Mon"`) or
+#'   numbers from 1 (Monday) to 7. `NULL` works every day. See Details.
+#' @param holidays Optional vector of `Date`s, or text such as `"2027-12-25"`,
+#'   on which no work is done.
 #' @return An S3 object of class `"pra_schedule"`: a list holding the
 #'   validated and normalized inputs together with the topological order and
 #'   adjacency matrix of the activity network. Objects of this class have
@@ -226,7 +249,8 @@ project_schedule <- function(activities, links = NULL, duration_dists = NULL,
                              resources = NULL, productivity_dists = NULL,
                              assignments = NULL, risks = NULL, cor_mat = NULL,
                              start_date = NULL, time_unit = "periods",
-                             risk_net = NULL, risk_effects = NULL) {
+                             risk_net = NULL, risk_effects = NULL,
+                             workdays = NULL, holidays = NULL) {
   # ---- Activities ----
   if (!is.data.frame(activities) || nrow(activities) == 0) {
     stop("activities must be a non-empty data frame")
@@ -292,7 +316,6 @@ project_schedule <- function(activities, links = NULL, duration_dists = NULL,
   )
   pred <- lapply(seq_len(n), function(j) which(to_idx == j))
   succ <- lapply(seq_len(n), function(i) which(from_idx == i))
-  pred_act <- lapply(pred, function(l) unique(from_idx[l]))
   adj <- matrix(0, n, n, dimnames = list(ids, ids))
   adj[cbind(from_idx, to_idx)] <- 1
 
@@ -357,7 +380,7 @@ project_schedule <- function(activities, links = NULL, duration_dists = NULL,
       what <- paste0("productivity_dists[['", nm, "']]")
       validate_dist_spec(productivity_dists[[nm]], what)
       pd <- productivity_dists[[nm]]
-      if (identical(pd$type, "normal")) {
+      if (pd$type %in% c("normal", "lognormal")) {
         stop(paste(what, "must use a bounded type (triangular, uniform or pert)"))
       }
       lower <- if (pd$type == "uniform") pd$min else pd$a
@@ -552,7 +575,7 @@ project_schedule <- function(activities, links = NULL, duration_dists = NULL,
       } else {
         what <- paste(lbl, "magnitude")
         validate_dist_spec(mag, what)
-        if (identical(mag$type, "normal")) {
+        if (mag$type %in% c("normal", "lognormal")) {
           stop(paste(what, "must use a bounded type (triangular, uniform or pert)"))
         }
         lower <- if (mag$type == "uniform") mag$min else mag$a
@@ -597,17 +620,40 @@ project_schedule <- function(activities, links = NULL, duration_dists = NULL,
     stop("time_unit must be a single string")
   }
 
+  # ---- Calendar ----
+  if (!is.null(workdays)) workdays <- parse_workdays(workdays)
+  if (!is.null(holidays)) {
+    holidays <- tryCatch(as.Date(holidays), error = function(e) NA)
+    if (anyNA(holidays)) {
+      stop("holidays must be dates, or text like 2027-12-25")
+    }
+    if (length(holidays) == 0) holidays <- NULL
+  }
+  when <- list(start_date = start_date, time_unit = time_unit,
+               workdays = workdays, holidays = holidays)
+  if (sched_has_calendar(when) && !sched_is_dated(when)) {
+    stop("workdays and holidays need a start_date and a time_unit of days or weeks")
+  }
+
+  # ---- Constraints ----
+  constraint <- function(name, edge) {
+    v <- if (name %in% names(activities)) activities[[name]] else rep(NA_real_, n)
+    sched_time_column(v, when, paste("activity", name), edge)
+  }
+  start_no_earlier <- constraint("start_no_earlier", "start")
+  deadline <- constraint("deadline", "finish")
+
   result <- list(
     activities = data.frame(
       id = ids, name = act_name, duration = baseline,
       fixed_cost = as.numeric(fixed_cost), driver = driver,
+      start_no_earlier = start_no_earlier, deadline = deadline,
       stringsAsFactors = FALSE
     ),
     links = links_n,
     order = order,
     pred = pred,
     succ = succ,
-    pred_act = pred_act,
     adjacency_matrix = adj,
     duration_dists = duration_dists,
     dist_idx = dist_idx,
@@ -620,8 +666,11 @@ project_schedule <- function(activities, links = NULL, duration_dists = NULL,
     risk_effects = effects_n,
     cor_mat = cor_mat,
     start_date = start_date,
-    time_unit = time_unit
+    time_unit = time_unit,
+    workdays = workdays,
+    holidays = holidays
   )
+  result$engine <- sched_engine(result)
   class(result) <- "pra_schedule"
   result
 }
@@ -651,7 +700,19 @@ print.pra_schedule <- function(x, ...) {
   }
   cat("Time unit:", x$time_unit)
   if (!is.null(x$start_date)) cat("  Start:", format(x$start_date))
-  cat("\n\n")
+  cat("\n")
+  if (sched_has_calendar(x)) {
+    days <- if (is.null(x$workdays)) 1:7 else x$workdays
+    cat("Working days:",
+        paste(c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[days], collapse = " "),
+        if (length(x$holidays) > 0) paste0("(", length(x$holidays), " holidays)"), "\n")
+  }
+  if (!is.null(x$progress)) {
+    cat("Status:", format(signif(x$progress$status, 4)), x$time_unit,
+        sched_date_note(x$progress$status, x), " Complete:", sum(x$engine$complete),
+        "  In progress:", sum(x$engine$started & !x$engine$complete), "\n")
+  }
+  cat("\n")
   show <- data.frame(
     id = a$id, name = a$name, duration = a$duration, driver = a$driver,
     predecessors = vapply(seq_len(nrow(a)), function(j) {
@@ -665,6 +726,9 @@ print.pra_schedule <- function(x, ...) {
     stringsAsFactors = FALSE
   )
   if (all(show$name == show$id)) show$name <- NULL
+  for (col in c("start_no_earlier", "deadline")) {
+    if (any(!is.na(a[[col]]))) show[[col]] <- signif(a[[col]], 4)
+  }
   print(show, row.names = FALSE)
   invisible(x)
 }

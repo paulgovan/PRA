@@ -590,12 +590,12 @@ after <- sra(make_schedule(bp$schedule_resources, make_net(0.4), effects),
 
 rbind(before = before$percentiles, after = after$percentiles)
 rbind(
-  before = before$risk_net_stats[before$risk_net_stats$id == "Supply", c("occurrence", "finish_impact")],
-  after  = after$risk_net_stats[after$risk_net_stats$id == "Supply", c("occurrence", "finish_impact")]
+  before = before$risk_net_stats[before$risk_net_stats$id == "Supply", c("occurrence", "conditional_finish_impact")],
+  after  = after$risk_net_stats[after$risk_net_stats$id == "Supply", c("occurrence", "conditional_finish_impact")]
 )
 ```
 
-**Interpretation.** Making the shortage less likely during a boom pulls the P80 in. `Supply` occurs just as often as before, yet its finish impact falls. It never affected the schedule directly: its "impact" was delay borrowed from `Labor` through their shared cause, `Boom`. Weakening the `Boom → Labor` link weakens that borrowed association too. This is why a conditional comparison is a poor guide to which risk to mitigate, and why interventions are the right question for that decision.
+**Interpretation.** Making the shortage less likely during a boom pulls the P80 in. `Supply` occurs just as often as before, yet its conditional finish impact falls. It never affected the schedule directly: its "impact" was delay borrowed from `Labor` through their shared cause, `Boom`. Weakening the `Boom → Labor` link weakens that borrowed association too. This is why a conditional comparison is a poor guide to which risk to mitigate, and why interventions are the right question for that decision.
 
 ---
 

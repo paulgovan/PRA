@@ -20,8 +20,9 @@
 \item{type}{The view to draw; see Description.}
 
 \item{metric}{For \code{type = "tornado"}: \code{"cruciality"} (default),
-\code{"criticality"}, \code{"ssi"}, \code{"sensitivity"}, or \code{"risk"} for the finish
-impact of each risk event.}
+\code{"criticality"}, \code{"ssi"}, \code{"sensitivity"}, or \code{"risk"} for how much
+preventing each risk event would save (or its conditional finish impact
+when \code{x} was run without \code{importance}; see \code{\link[=sra]{sra()}}).}
 
 \item{resource}{For \code{type = "resources"}: resource ids to draw. Defaults
 to all resources, one panel each.}

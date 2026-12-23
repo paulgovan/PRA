@@ -4,8 +4,8 @@ description: >
   Compute and update the probability of a risk event from root causes, and turn
   risk probabilities into project cost distributions, using the PRA package. Use
   when a user has a risk register with root-cause probabilities and wants a
-  prior risk probability, a Bayesian update after observing causes, or a
-  cost-impact distribution.
+  prior risk probability, a Bayesian update after observing causes, a
+  cost-impact distribution, or to model risks that share causes as a network.
 ---
 
 # When to use
@@ -29,6 +29,23 @@ over independent root causes. All three arrays are the same length:
 `risk_post_prob_tool(..., observed_causes_json)` updates P(R) after observing
 cause states. `observed_causes_json` uses `1` (occurred), `0` (did not occur),
 `null` (still unknown), e.g. `[1, null]`.
+
+# Risks that share causes
+
+`prob_net_tool(nodes_json, observe_json, do_json, num_sims)` simulates a causal
+network. Use it when one cause drives several risks or risks lead to one another:
+
+```json
+[{"id":"Storm","dist":{"type":"discrete","values":[1,0],"probs":[0.2,0.8]}},
+ {"id":"Delay","dist":{"type":"conditional","condition":"Storm",
+   "true_dist":{"type":"uniform","min":5,"max":10},
+   "false_dist":{"type":"uniform","min":0,"max":2}}}]
+```
+
+- `observe_json`, such as `{"Storm":1}`: something was **learned**. Causes and
+  consequences are both updated.
+- `do_json`, such as `{"Storm":0}`: something will be **done**. Only consequences
+  change. Use this to judge a mitigation, never `observe_json`.
 
 # Cost distributions
 

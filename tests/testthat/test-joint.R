@@ -175,7 +175,7 @@ test_that("finish targets can be dates and reported dates round-trip", {
   expect_output(print(summary(by_date)), "date")
   # A date read off the balanced pair still gives the requested confidence.
   pair <- joint_confidence(wk, confidence = 0.8)$pair
-  d <- as.Date(PRA:::jcl_date_label(pair$finish, wk$project), "%d %b %Y")
+  d <- as.Date(PRA:::sched_date_label(pair$finish, wk$project), "%d %b %Y")
   expect_gte(joint_confidence(wk, finish = d, cost = pair$cost)$prob_joint, 0.8)
 
   expect_error(joint_confidence(wk, finish = as.Date(NA)), "one non-missing Date")

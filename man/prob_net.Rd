@@ -19,6 +19,7 @@ discrete probabilities, continuous probability distributions, conditional distri
 \item "discrete": Specifies \code{values} and \code{probs}.
 \item "normal": Specifies \code{mean} and \code{sd}.
 \item "lognormal": Specifies \code{meanlog} and \code{sdlog}.
+\item "triangular" and "pert": Specify \code{a} (minimum), \code{b} (most likely) and \code{c} (maximum).
 \item "uniform": Specifies \code{min} and \code{max}.
 \item "conditional": Specifies a \code{condition} (a discrete or conditional node) and two distributions (\code{true_dist}, \code{false_dist}).
 The conditional distributions can themselves be discrete or continuous.

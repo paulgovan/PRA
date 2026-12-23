@@ -38,6 +38,10 @@ check_flag <- function(v, label) {
 #' small numerical tolerance). Free float is the slack before an activity
 #' delays any successor's early dates.
 #'
+#' **Progress.** For a schedule with progress from [schedule_update()], completed
+#' activities keep their actual dates, are never critical and have `NA` float, and
+#' the remaining work is scheduled from the status date.
+#'
 #' **Resource leveling.** With `level = TRUE` activities are scheduled by the
 #' serial schedule-generation scheme (Kolisch, 1996): repeatedly take the
 #' eligible activity with the smallest unconstrained late start and place it at
@@ -53,7 +57,10 @@ check_flag <- function(v, label) {
 #' \describe{
 #'   \item{activities}{Data frame with one row per activity: `id`, `name`,
 #'     `duration`, `ES`, `EF`, `LS`, `LF`, `total_float`, `free_float` and
-#'     `critical`.}
+#'     `critical`. When any activity has a deadline, also `deadline` and
+#'     `deadline_margin` (deadline minus `EF`, negative when missed); when the
+#'     schedule has a `start_date` and a `time_unit` of days or weeks, also
+#'     `start_date` and `finish_date`.}
 #'   \item{finish}{Project finish time.}
 #'   \item{critical_path}{Ids of critical activities in start order.}
 #'   \item{cost}{Deterministic project cost: resource cost plus fixed cost.}
@@ -91,7 +98,7 @@ cpm <- function(x, level = FALSE) {
   check_flag(level, "level")
 
   a <- x$activities
-  D <- matrix(a$duration, nrow = 1)
+  D <- sched_progress_durations(matrix(a$duration, nrow = 1), x)$D
   run <- sched_run(D, x, level = level)
   ES <- run$ES[1, ]
   EF <- run$EF[1, ]
@@ -104,19 +111,29 @@ cpm <- function(x, level = FALSE) {
     TF <- run$TF[1, ]
     FF <- sched_free_float(D, run$ES, run$EF, x, run$finish)[1, ]
     tol <- sched_tol(finish)
-    TF[abs(TF) <= tol] <- 0
-    FF[abs(FF) <= tol] <- 0
+    TF[!is.na(TF) & abs(TF) <= tol] <- 0
+    FF[!is.na(FF) & abs(FF) <= tol] <- 0
   }
   critical <- run$critical[1, ]
 
   tab <- data.frame(
-    id = a$id, name = a$name, duration = a$duration,
+    id = a$id, name = a$name, duration = D[1, ],
     ES = ES, EF = EF, LS = LS, LF = LF,
     total_float = TF, free_float = FF, critical = critical,
     stringsAsFactors = FALSE
   )
+  if (any(!is.na(a$deadline))) {
+    tab$deadline <- a$deadline
+    tab$deadline_margin <- a$deadline - EF
+  }
+  if (sched_is_dated(x)) {
+    tab$start_date <- sched_time_to_date(ES, x, "start")
+    tab$finish_date <- sched_time_to_date(EF, x, "finish")
+    # A milestone happens on one day, the day the work before it ends.
+    tab$start_date <- pmin(tab$start_date, tab$finish_date)
+  }
   cp <- tab$id[critical][order(ES[critical], EF[critical])]
-  cost <- sum(a$fixed_cost + a$duration * sched_cost_rate(x))
+  cost <- sum(a$fixed_cost + D[1, ] * sched_cost_rate(x))
 
   result <- list(
     activities = tab,
@@ -147,10 +164,11 @@ cpm <- function(x, level = FALSE) {
 #' @method print cpm
 print.cpm <- function(x, digits = 4, ...) {
   cat("Critical Path Method", if (x$leveled) "(resource-leveled)", "\n")
-  cat("Project finish:", format(signif(x$finish, digits), scientific = FALSE), x$project$time_unit, "\n")
+  cat("Project finish:", format(signif(x$finish, digits), scientific = FALSE),
+      x$project$time_unit, sched_date_note(x$finish, x$project), "\n")
   cat("Critical path:", paste(x$critical_path, collapse = " -> "), "\n\n")
   tab <- x$activities
-  tab$name <- NULL
+  tab[c("name", "start_date", "finish_date")] <- NULL
   num <- vapply(tab, is.numeric, logical(1))
   tab[num] <- lapply(tab[num], signif, digits = digits)
   if (x$leveled) tab[c("LS", "LF", "total_float", "free_float")] <- NULL
@@ -185,9 +203,9 @@ summary.cpm <- function(object, ...) {
     num_activities = nrow(tab),
     num_critical = sum(tab$critical),
     num_near_critical = if (object$leveled) NA_integer_ else
-      sum(!tab$critical & tf <= 0.1 * object$finish),
-    total_float_sum = if (object$leveled) NA_real_ else sum(tf),
-    max_float = if (object$leveled) NA_real_ else max(tf),
+      sum(!tab$critical & tf <= 0.1 * object$finish, na.rm = TRUE),
+    total_float_sum = if (object$leveled) NA_real_ else sum(tf, na.rm = TRUE),
+    max_float = if (object$leveled) NA_real_ else max(tf, 0, na.rm = TRUE),
     leveled = object$leveled,
     time_unit = object$project$time_unit
   )

@@ -38,11 +38,11 @@ pra_tools <- function() {
     # ---- Monte Carlo Simulation ----
     ellmer::tool(
       mcs_tool,
-      "Run a Monte Carlo simulation to estimate total project cost or duration. Use when the user provides task-level uncertainty distributions (normal, triangular, uniform) and wants the range of possible project outcomes. Returns mean, standard deviation, and key percentiles (P5, P50, P95). Follow up with contingency_tool or sensitivity_tool.",
+      "Run a Monte Carlo simulation to estimate total project cost or duration. Use when the user provides task-level uncertainty distributions (normal, triangular, uniform, pert, lognormal) and wants the range of possible project outcomes. Returns mean, standard deviation, and key percentiles (P5, P50, P95). Follow up with contingency_tool or sensitivity_tool.",
       arguments = list(
         num_sims = ellmer::type_integer("Number of simulations to run, typically 10000."),
         task_dists_json = ellmer::type_string(
-          "JSON array of task distributions. Each element is an object with 'type' and parameters. Example: [{\"type\":\"normal\",\"mean\":10,\"sd\":2},{\"type\":\"triangular\",\"a\":5,\"b\":10,\"c\":15},{\"type\":\"uniform\",\"min\":8,\"max\":12}]"
+          "JSON array of task distributions. Each element is an object with 'type' and parameters. Example: [{\"type\":\"normal\",\"mean\":10,\"sd\":2},{\"type\":\"triangular\",\"a\":5,\"b\":10,\"c\":15},{\"type\":\"uniform\",\"min\":8,\"max\":12},{\"type\":\"pert\",\"a\":5,\"b\":10,\"c\":15},{\"type\":\"lognormal\",\"meanlog\":2,\"sdlog\":0.3}]"
         ),
         cor_mat_json = ellmer::type_string(
           "Optional JSON 2D array for the correlation matrix. Use 'null' or omit if tasks are independent. Example for 3 tasks: [[1,0.5,0.3],[0.5,1,0.4],[0.3,0.4,1]]"
@@ -197,7 +197,7 @@ pra_tools <- function() {
       "Compute the deterministic critical path schedule of a project network: early/late start and finish, total and free float, critical path, and deterministic cost. Supports FS/SS/FF/SF links with lags, resource-driven durations and optional resource leveling against capacity. Use before sra_tool to show the baseline plan.",
       arguments = list(
         activities_json = ellmer::type_string(
-          "JSON array of activities. Each has 'id' and usually 'duration'; optional 'name', 'fixed_cost', and 'dist' (a duration distribution: normal {mean,sd}, triangular {a=min,b=mode,c=max}, uniform {min,max} or pert {a,b,c}). Example: [{\"id\":\"A\",\"duration\":5},{\"id\":\"B\",\"duration\":3,\"dist\":{\"type\":\"triangular\",\"a\":2,\"b\":3,\"c\":6}}]"
+          "JSON array of activities. Each has 'id' and usually 'duration'; optional 'name', 'fixed_cost', and 'dist' (a duration distribution: normal {mean,sd}, triangular {a=min,b=mode,c=max}, uniform {min,max}, pert {a,b,c} or lognormal {meanlog,sdlog}), 'start_no_earlier' and 'deadline' (numbers, or dates like '2027-03-01' when calendar_json gives a start date). Example: [{\"id\":\"A\",\"duration\":5},{\"id\":\"B\",\"duration\":3,\"dist\":{\"type\":\"triangular\",\"a\":2,\"b\":3,\"c\":6}}]"
         ),
         links_json = ellmer::type_string(
           "Optional JSON array of precedence links {source, target, type, lag}; type is FS (default), SS, FF or SF. Example: [{\"source\":\"A\",\"target\":\"B\",\"type\":\"SS\",\"lag\":2}]. Use 'null' for none."
@@ -209,7 +209,13 @@ pra_tools <- function() {
           "Optional JSON array of assignments {activity, resource, units, work}; 'work' (optional) makes the activity's duration work / (units * productivity). Use 'null' for none."
         ),
         level = ellmer::type_enum("Level resources against capacity ('true') or not ('false', default).", values = c("true", "false")),
-        time_unit = ellmer::type_string("Label for the time unit, e.g. 'days' or 'weeks'. Default 'periods'.")
+        time_unit = ellmer::type_string("Label for the time unit, e.g. 'days' or 'weeks'. Default 'periods'."),
+        calendar_json = ellmer::type_string(
+          "Optional JSON object giving real dates: {start_date, workdays, holidays}. Needs time_unit 'days' or 'weeks'. With workdays or holidays, durations are working time. Example: {\"start_date\":\"2027-01-04\",\"workdays\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"holidays\":[\"2027-01-18\"]}. Use 'null' for none."
+        ),
+        progress_json = ellmer::type_string(
+          "Optional JSON object for a project under way: {status, activities}, where status is the status time or date and activities lists each started activity as {activity, actual_start, actual_finish} if complete or {activity, actual_start, remaining} if in progress. Only the remaining work is then rescheduled. Use 'null' for a project not yet started."
+        )
       ),
       annotations = ellmer::tool_annotations(title = "Critical Path Method")
     ),
@@ -217,7 +223,7 @@ pra_tools <- function() {
     # ---- Schedule Risk Analysis ----
     ellmer::tool(
       sra_tool,
-      "Run a Monte Carlo schedule risk analysis on a project network (CPM with uncertain durations, resource productivity and discrete risk events). Use instead of mcs_tool whenever the user has precedence logic between activities, parallel paths, resources, or a risk register. Returns finish and cost percentiles, the probability of meeting the deterministic finish, criticality/cruciality per activity, and risk rankings. Follow up with contingency_tool for a schedule reserve and, when the schedule has costs, joint_confidence_tool.",
+      "Run a Monte Carlo schedule risk analysis on a project network (CPM with uncertain durations, resource productivity and discrete risk events). Use instead of mcs_tool whenever the user has precedence logic between activities, parallel paths, resources, or a risk register. Returns finish and cost percentiles, the probability of meeting the deterministic finish, criticality/cruciality per activity, and risk rankings. Follow up with contingency_tool for a schedule reserve and, when the schedule has costs, joint_confidence_tool. Use sra_intervene_tool to compare risk responses.",
       arguments = list(
         num_sims = ellmer::type_integer("Number of iterations, typically 10000 (fewer, e.g. 2000, when level = 'true')."),
         activities_json = ellmer::type_string("JSON array of activities, as in cpm_tool. Give uncertain activities a 'dist'."),
@@ -229,7 +235,16 @@ pra_tools <- function() {
         ),
         cor_mat_json = ellmer::type_string("Optional JSON 2D correlation matrix among the activities that have a 'dist', in the order they appear. Use 'null' for independent durations."),
         level = ellmer::type_enum("Level resources against capacity in every iteration ('true') or not ('false', default).", values = c("true", "false")),
-        time_unit = ellmer::type_string("Label for the time unit, e.g. 'days' or 'weeks'. Default 'periods'.")
+        time_unit = ellmer::type_string("Label for the time unit, e.g. 'days' or 'weeks'. Default 'periods'."),
+        calendar_json = ellmer::type_string(
+          "Optional JSON object giving real dates: {start_date, workdays, holidays}. Needs time_unit 'days' or 'weeks'. With workdays or holidays, durations are working time. Example: {\"start_date\":\"2027-01-04\",\"workdays\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"holidays\":[\"2027-01-18\"]}. Use 'null' for none."
+        ),
+        progress_json = ellmer::type_string(
+          "Optional JSON object for a project under way: {status, activities}, where status is the status time or date and activities lists each started activity as {activity, actual_start, actual_finish} if complete or {activity, actual_start, remaining} if in progress. Only the remaining work is then rescheduled. Use 'null' for a project not yet started."
+        ),
+        risk_net_json = ellmer::type_string(
+          "Optional JSON object for risks that share causes and act through resources: {nodes, effects}. 'nodes' is as in prob_net_tool. Each effect is {node, resources, effect, magnitude}: effect is 'productivity' (below 1 slows every activity using the resource) or 'rate' (above 1 raises its cost), and magnitude is a triangular, uniform or pert multiplier distribution, or 'node' to use the node's own value. Use 'null' for none."
+        )
       ),
       annotations = ellmer::tool_annotations(title = "Schedule Risk Analysis")
     ),
@@ -239,11 +254,52 @@ pra_tools <- function() {
       joint_confidence_tool,
       "Calculate the probability of meeting a finish date AND a budget together (joint confidence level, JCL), and the finish and cost needed for a chosen joint confidence. MUST be called after sra_tool on a schedule with costs (resource rates, fixed costs or risk cost impacts). Use whenever the user asks about being both on time and on budget: separate finish and cost percentiles overstate it.",
       arguments = list(
-        finish = ellmer::type_number("Target finish in the schedule's time unit. Omit to use the deterministic finish.", required = FALSE),
+        finish = ellmer::type_string("Target finish: a number in the schedule's time unit, or a date like 2027-03-01 when the schedule has a start date. Omit to use the deterministic finish.", required = FALSE),
         cost = ellmer::type_number("Target cost. Omit to use the deterministic cost.", required = FALSE),
         confidence = ellmer::type_number("Joint confidence level to plan for, between 0 and 1 (default 0.70).", required = FALSE)
       ),
       annotations = ellmer::tool_annotations(title = "Joint Cost and Schedule Confidence")
+    ),
+
+    # ---- Risk Response Comparison ----
+    ellmer::tool(
+      sra_intervene_tool,
+      "Compare risk responses by what each would save on the project finish and cost. MUST be called after sra_tool on a schedule with risks or a risk network. Use whenever the user asks what mitigating, preventing or accepting a risk is worth, or which response to choose: comparing iterations where a risk did and did not occur overstates risks that share a cause.",
+      arguments = list(
+        responses_json = ellmer::type_string(
+          "JSON object of responses, each an object of risk or node ids and the value to force (0 = prevented, 1 = certain). Example: {\"Expedite permit\":{\"Late permit\":0},\"Do both\":{\"Late permit\":0,\"Rework\":0}}"
+        ),
+        response_costs_json = ellmer::type_string("Optional JSON object of what each response costs to carry out. Example: {\"Expedite permit\":5000}. Use 'null' for none."),
+        num_sims = ellmer::type_integer("Number of iterations. Omit to use the same number as the last sra_tool run.", required = FALSE)
+      ),
+      annotations = ellmer::tool_annotations(title = "Risk Response Comparison")
+    ),
+
+    # ---- Earned Value Against a Schedule ----
+    ellmer::tool(
+      earned_value_tool,
+      "Earned value management against the plan last given to cpm_tool or sra_tool. MUST be called after one of them on a schedule with costs. Use instead of evm_analysis_tool when the user has an activity schedule: planned value comes from the plan itself, and schedule performance is also reported in time (earned schedule), with a forecast finish.",
+      arguments = list(
+        at = ellmer::type_string("Status time: a number in the schedule's time unit, or a date like 2027-03-01 when the schedule has a start date."),
+        percent_complete_json = ellmer::type_string("JSON object of proportion complete by activity id, 0 to 1. Activities left out have not started. Example: {\"A\":1,\"B\":0.4}"),
+        actual_cost_json = ellmer::type_string("Actual cost to date: one number, or a JSON object of cost by activity id.")
+      ),
+      annotations = ellmer::tool_annotations(title = "Earned Value Against a Schedule")
+    ),
+
+    # ---- Probabilistic Risk Network ----
+    ellmer::tool(
+      prob_net_tool,
+      "Simulate a causal network of risks, and ask how evidence or action changes it. Use when risks share causes or lead to one another. Give observe_json for 'we have learned that X happened' (updates causes as well as consequences) and do_json for 'we will force X' (changes consequences only). Do not use observe_json to judge the value of a mitigation.",
+      arguments = list(
+        nodes_json = ellmer::type_string(
+          "JSON array of nodes {id, dist}. dist types: discrete {values, probs}; conditional {condition, true_dist, false_dist}, where condition is a parent node and true_dist applies when it equals 1; aggregate {nodes}, the sum of other nodes; and normal, uniform, triangular, pert, lognormal. Example: [{\"id\":\"Storm\",\"dist\":{\"type\":\"discrete\",\"values\":[1,0],\"probs\":[0.2,0.8]}},{\"id\":\"Delay\",\"dist\":{\"type\":\"conditional\",\"condition\":\"Storm\",\"true_dist\":{\"type\":\"uniform\",\"min\":5,\"max\":10},\"false_dist\":{\"type\":\"uniform\",\"min\":0,\"max\":2}}}]"
+        ),
+        observe_json = ellmer::type_string("Optional JSON object of observed values for discrete nodes. Example: {\"Storm\":1}. Use 'null' for none."),
+        do_json = ellmer::type_string("Optional JSON object of values to force on nodes. Example: {\"Storm\":0}. Use 'null' for none."),
+        num_sims = ellmer::type_integer("Number of samples, typically 10000.", required = FALSE)
+      ),
+      annotations = ellmer::tool_annotations(title = "Probabilistic Risk Network")
     )
   )
 }
@@ -367,11 +423,13 @@ validate_task_dists <- function(task_dists, tool_name = "mcs_tool") {
   if (!is.list(task_dists) || length(task_dists) == 0) {
     stop(tool_name, ": task_dists_json must be a non-empty JSON array of distribution objects.", call. = FALSE)
   }
-  valid_types <- c("normal", "triangular", "uniform")
+  valid_types <- pra_dist_types
   required_params <- list(
     normal = c("mean", "sd"),
     triangular = c("a", "b", "c"),
-    uniform = c("min", "max")
+    uniform = c("min", "max"),
+    pert = c("a", "b", "c"),
+    lognormal = c("meanlog", "sdlog")
   )
   for (i in seq_along(task_dists)) {
     d <- task_dists[[i]]
@@ -728,6 +786,14 @@ evm_analysis_tool <- function(bac, schedule_json, time_period, actual_per_comple
   etc_val <- etc(bac, ev_val, cpi_val)
   vac_val <- vac(bac, eac_typical)
   tcpi_val <- tcpi(bac, ev_val, ac_val, "bac")
+  # Schedule performance in time needs a complete, cumulative plan.
+  es_rows <- if (!is.unsorted(schedule) && abs(schedule[length(schedule)] - 1) < 1e-6) {
+    es <- earned_schedule(schedule, actual_per_complete, time_period)
+    es_pairs(es, "periods")
+  }
+  es_text <- if (!is.null(es_rows)) {
+    paste0("\n\nEarned Schedule:\n", do.call(format_result_table, es_rows))
+  }
 
   text <- paste0(
     "Earned Value Management Analysis:\n\n",
@@ -742,7 +808,8 @@ evm_analysis_tool <- function(bac, schedule_json, time_period, actual_per_comple
       `EAC (Typical)` = eac_typical, `EAC (Atypical)` = eac_atypical,
       `EAC (Combined)` = eac_combined, `Estimate to Complete (ETC)` = etc_val,
       `Variance at Completion (VAC)` = vac_val, `TCPI (to meet BAC)` = tcpi_val
-    )
+    ),
+    es_text
   )
 
   html <- tryCatch(
@@ -780,6 +847,9 @@ evm_analysis_tool <- function(bac, schedule_json, time_period, actual_per_comple
         "<h5>Core Metrics</h5>", core_tbl,
         "<h5>Performance</h5>", perf_tbl,
         "<h5>Forecasts</h5>", forecast_tbl,
+        if (!is.null(es_rows)) {
+          paste0("<h5>Earned Schedule</h5>", do.call(html_result_table, es_rows))
+        },
         plot_img
       )
     },
@@ -1033,7 +1103,7 @@ fit_and_predict_sigmoidal_tool <- function(x_json, y_json, model_type,
 
   # Format predictions table
   pred_df <- data.frame(x = predict_x, predicted = round(preds, 4))
-  pred_lines <- paste(utils::capture.output(print(pred_df, row.names = FALSE)), collapse = "\n")
+  pred_lines <- paste(capture_wide(print(pred_df, row.names = FALSE)), collapse = "\n")
 
   text <- paste0(
     "Learning Curve Fit (", model_type, " model):\n\n",
@@ -1084,7 +1154,7 @@ parent_dsm_tool <- function(matrix_json) {
   if (!is.matrix(mat)) mat <- as.matrix(as.data.frame(mat))
   result <- parent_dsm(mat)
   result_mat <- result$matrix
-  lines <- paste(utils::capture.output(print(result_mat)), collapse = "\n")
+  lines <- paste(capture_wide(print(result_mat)), collapse = "\n")
 
   text <- paste0("Parent DSM (Resource-Task Dependencies):\n\n", lines)
 
@@ -1109,7 +1179,7 @@ grandparent_dsm_tool <- function(s_matrix_json, r_matrix_json) {
   if (!is.matrix(r_mat)) r_mat <- as.matrix(as.data.frame(r_mat))
   result <- grandparent_dsm(s_mat, r_mat)
   result_mat <- result$matrix
-  lines <- paste(utils::capture.output(print(result_mat)), collapse = "\n")
+  lines <- paste(capture_wide(print(result_mat)), collapse = "\n")
 
   text <- paste0("Grandparent DSM (Risk-Resource-Task Dependencies):\n\n", lines)
 
@@ -1171,7 +1241,8 @@ record_field <- function(records, field, default = NA) {
 schedule_from_json <- function(activities_json, links_json, resources_json,
                                assignments_json, risks_json = "null",
                                cor_mat_json = "null", time_unit = "periods",
-                               tool_name = "cpm_tool") {
+                               tool_name = "cpm_tool", calendar_json = "null",
+                               progress_json = "null", risk_net_json = "null") {
   acts <- parse_json_records(activities_json, "activities_json", tool_name)
   if (length(acts) == 0) {
     stop(tool_name, ": activities_json must list at least one activity.", call. = FALSE)
@@ -1181,6 +1252,8 @@ schedule_from_json <- function(activities_json, links_json, resources_json,
     name = record_field(acts, "name", NA_character_),
     duration = record_field(acts, "duration", NA_real_),
     fixed_cost = record_field(acts, "fixed_cost", 0),
+    start_no_earlier = record_field(acts, "start_no_earlier", NA_character_),
+    deadline = record_field(acts, "deadline", NA_character_),
     stringsAsFactors = FALSE
   )
   dists <- lapply(acts, `[[`, "dist")
@@ -1240,12 +1313,113 @@ schedule_from_json <- function(activities_json, links_json, resources_json,
   if (!is.null(cor_mat)) cor_mat <- as.matrix(as.data.frame(cor_mat))
   if (!is.null(cor_mat)) dimnames(cor_mat) <- NULL
 
-  project_schedule(activities, links,
+  calendar <- parse_json_object(calendar_json, "calendar_json", tool_name)
+  rnet <- parse_json_object(risk_net_json, "risk_net_json", tool_name)
+  proj <- project_schedule(activities, links,
     duration_dists = duration_dists, resources = resources,
     productivity_dists = productivity_dists, assignments = assignments,
     risks = risks, cor_mat = cor_mat,
-    time_unit = if (is.null(time_unit) || identical(time_unit, "")) "periods" else time_unit
+    time_unit = if (is.null(time_unit) || identical(time_unit, "")) "periods" else time_unit,
+    start_date = unlist(calendar$start_date), workdays = unlist(calendar$workdays),
+    holidays = unlist(calendar$holidays),
+    risk_net = if (!is.null(rnet)) net_from_json(rnet$nodes, tool_name),
+    risk_effects = if (length(rnet$effects) > 0) {
+      lapply(rnet$effects, function(e) {
+        e$resources <- as.character(unlist(e$resources))
+        e
+      })
+    }
   )
+
+  prog <- parse_json_object(progress_json, "progress_json", tool_name)
+  if (!is.null(prog)) {
+    if (is.null(prog$status)) {
+      stop(tool_name, ": progress_json must have a 'status' time or date.", call. = FALSE)
+    }
+    begun <- prog$activities
+    proj <- schedule_update(proj, tool_time(prog$status), if (length(begun) > 0) {
+      data.frame(
+        activity = record_field(begun, "activity", NA_character_),
+        actual_start = record_field(begun, "actual_start", NA_character_),
+        actual_finish = record_field(begun, "actual_finish", NA_character_),
+        remaining = record_field(begun, "remaining", NA_real_),
+        stringsAsFactors = FALSE
+      )
+    })
+  }
+  proj
+}
+
+# Internal: captured output with room for wide tables, which would otherwise
+# wrap and separate a row's columns.
+capture_wide <- function(expr) {
+  op <- options(width = 200)
+  on.exit(options(op))
+  utils::capture.output(expr)
+}
+
+# Internal: parse a JSON object (or accept a named R list) into a named list.
+parse_json_object <- function(x, param_name, tool_name) {
+  if (is.null(x) || (is.list(x) && length(x) == 0)) return(NULL)
+  if (!is.list(x) && !is.null(names(x))) x <- as.list(x)
+  if (!is.list(x)) {
+    txt <- trimws(gsub("\u201c|\u201d", "\"", paste(x, collapse = "")))
+    if (txt %in% c("", "null", "{}")) return(NULL)
+    check_package("jsonlite")
+    x <- tryCatch(
+      jsonlite::fromJSON(txt, simplifyVector = FALSE),
+      error = function(e) {
+        stop(sprintf("%s: invalid JSON for %s: %s", tool_name, param_name, e$message),
+             call. = FALSE)
+      }
+    )
+  }
+  if (!is.list(x) || is.null(names(x))) {
+    stop(sprintf("%s: %s must be a JSON object.", tool_name, param_name), call. = FALSE)
+  }
+  x
+}
+
+# Internal: a time argument that may be a number or a date.
+tool_time <- function(v) {
+  v <- unlist(v)
+  if (is.null(v) || identical(v, "") || identical(v, "null")) return(NULL)
+  num <- suppressWarnings(as.numeric(v[1]))
+  if (!is.na(num)) return(num)
+  d <- as.Date(as.character(v[1]), format = "%Y-%m-%d")
+  if (is.na(d)) {
+    stop("'", v[1], "' is neither a number nor a date like 2027-03-01.", call. = FALSE)
+  }
+  d
+}
+
+# Internal: build a prob_net() from JSON nodes {id, dist}. The links follow from
+# the distributions, and nodes are put in an order that respects them.
+net_from_json <- function(nodes, tool_name) {
+  if (length(nodes) == 0) {
+    stop(tool_name, ": the risk network must list at least one node.", call. = FALSE)
+  }
+  flatten <- function(d) {
+    for (f in c("values", "probs", "nodes")) if (!is.null(d[[f]])) d[[f]] <- unlist(d[[f]])
+    for (f in c("true_dist", "false_dist")) if (!is.null(d[[f]])) d[[f]] <- flatten(d[[f]])
+    d
+  }
+  ids <- record_field(nodes, "id", NA_character_)
+  dists <- lapply(nodes, function(n) flatten(n$dist))
+  if (anyNA(ids) || any(vapply(dists, is.null, logical(1)))) {
+    stop(tool_name, ": every network node needs an 'id' and a 'dist'.", call. = FALSE)
+  }
+  names(dists) <- ids
+  parents <- declared_parents(dists)
+  links <- data.frame(
+    source = as.character(unlist(parents)), target = rep(names(parents), lengths(parents)),
+    stringsAsFactors = FALSE
+  )
+  if (all(links$source %in% ids)) {
+    ord <- sched_topo_order(ids, match(links$source, ids), match(links$target, ids))
+    ids <- ids[ord]
+  }
+  prob_net(data.frame(id = ids, stringsAsFactors = FALSE), links, dists[ids])
 }
 
 # Internal: interpret a "true"/"false" tool flag.
@@ -1256,22 +1430,27 @@ tool_flag <- function(x) {
 #' @keywords internal
 cpm_tool <- function(activities_json, links_json = "null", resources_json = "null",
                      assignments_json = "null", level = "false",
-                     time_unit = "periods") {
+                     time_unit = "periods", calendar_json = "null",
+                     progress_json = "null") {
   proj <- schedule_from_json(activities_json, links_json, resources_json,
-    assignments_json, time_unit = time_unit, tool_name = "cpm_tool"
+    assignments_json, time_unit = time_unit, tool_name = "cpm_tool",
+    calendar_json = calendar_json, progress_json = progress_json
   )
   result <- cpm(proj, level = tool_flag(level))
+  .pra_agent_env$last_plan <- result
   tab <- result$activities
   tab$name <- NULL
   num <- vapply(tab, is.numeric, logical(1))
   tab[num] <- lapply(tab[num], function(v) round(v, 3))
   if (result$leveled) tab[c("LS", "LF", "total_float", "free_float")] <- NULL
-  lines <- paste(utils::capture.output(print(tab, row.names = FALSE)), collapse = "\n")
+  lines <- paste(capture_wide(print(tab, row.names = FALSE)), collapse = "\n")
 
+  finish_text <- paste(c(format(round(result$finish, 3)), proj$time_unit,
+                         sched_date_note(result$finish, proj)), collapse = " ")
   text <- paste0(
     "Critical Path Method", if (result$leveled) " (resource-leveled)", ":\n\n",
     format_result_table(
-      `Project Finish` = paste(format(round(result$finish, 3)), proj$time_unit),
+      `Project Finish` = finish_text,
       `Critical Path` = paste(result$critical_path, collapse = " -> "),
       `Deterministic Cost` = result$cost
     ),
@@ -1282,7 +1461,7 @@ cpm_tool <- function(activities_json, links_json = "null", resources_json = "nul
     {
       paste0(
         html_result_table(
-          `Project Finish` = paste(format(round(result$finish, 3)), proj$time_unit),
+          `Project Finish` = finish_text,
           `Critical Path` = paste(result$critical_path, collapse = " &rarr; "),
           `Deterministic Cost` = result$cost
         ),
@@ -1299,18 +1478,22 @@ cpm_tool <- function(activities_json, links_json = "null", resources_json = "nul
 sra_tool <- function(num_sims, activities_json, links_json = "null",
                      resources_json = "null", assignments_json = "null",
                      risks_json = "null", cor_mat_json = "null",
-                     level = "false", time_unit = "periods") {
+                     level = "false", time_unit = "periods",
+                     calendar_json = "null", progress_json = "null",
+                     risk_net_json = "null") {
   num_sims <- as.integer(unlist(num_sims))[1]
   if (is.na(num_sims) || num_sims < 2) {
     stop("sra_tool: num_sims must be an integer of at least 2.", call. = FALSE)
   }
   proj <- schedule_from_json(activities_json, links_json, resources_json,
     assignments_json, risks_json, cor_mat_json,
-    time_unit = time_unit, tool_name = "sra_tool"
+    time_unit = time_unit, tool_name = "sra_tool", calendar_json = calendar_json,
+    progress_json = progress_json, risk_net_json = risk_net_json
   )
   result <- sra(proj, num_sims = num_sims, level = tool_flag(level))
   # Stored where contingency_tool looks for the latest simulation.
   .pra_agent_env$last_mcs <- result
+  .pra_agent_env$last_plan <- result$deterministic
 
   tu <- proj$time_unit
   pc <- result$percentiles
@@ -1323,15 +1506,29 @@ sra_tool <- function(num_sims, activities_json, links_json = "null",
     finish_p50 = round(act$finish_p50, 2),
     finish_p90 = round(act$finish_p90, 2)
   )
-  act_lines <- paste(utils::capture.output(print(act_tab, row.names = FALSE)), collapse = "\n")
-  risk_lines <- ""
-  if (nrow(result$risk_stats) > 0) {
-    rk <- result$risk_stats[order(result$risk_stats$rank), ]
-    rk$finish_impact <- round(rk$finish_impact, 3)
-    rk$cost_impact <- round(rk$cost_impact, 0)
+  if ("prob_deadline" %in% names(act)) act_tab$prob_deadline <- round(act$prob_deadline, 3)
+  act_lines <- paste(capture_wide(print(act_tab, row.names = FALSE)), collapse = "\n")
+  risk_table <- function(rk, title) {
+    if (is.null(rk) || nrow(rk) == 0) return("")
+    rk <- rk[order(rk$rank), ]
+    # Leveled runs have no effects, so drop the empty columns.
+    rk <- rk[, !vapply(rk, function(v) all(is.na(v)), logical(1)), drop = FALSE]
+    money <- grepl("^(cost_effect|conditional_cost)", names(rk))
+    num <- vapply(rk, is.numeric, logical(1))
+    rk[num & money] <- lapply(rk[num & money], round, 0)
+    rk[num & !money] <- lapply(rk[num & !money], round, 3)
+    paste0("\n\n", title, ":\n",
+           paste(capture_wide(print(rk, row.names = FALSE)), collapse = "\n"))
+  }
+  risk_lines <- paste0(
+    risk_table(result$risk_stats, "Risk Events"),
+    risk_table(result$risk_net_stats, "Risk Network Nodes")
+  )
+  if (nzchar(risk_lines)) {
     risk_lines <- paste0(
-      "\n\nRisk Events (by mean finish impact):\n",
-      paste(utils::capture.output(print(rk, row.names = FALSE)), collapse = "\n")
+      risk_lines, "\n\nfinish_effect and cost_effect are the P80 saved by preventing ",
+      "the risk; conditional impacts are the mean when it occurs minus the mean when ",
+      "it does not, and overstate risks that share a cause."
     )
   }
   has_cost <- any(result$cost_distribution != 0)
@@ -1344,6 +1541,13 @@ sra_tool <- function(num_sims, activities_json, links_json = "null",
     `P10 Finish` = pc[["10%"]], `P50 Finish` = pc[["50%"]],
     `P80 Finish` = pc[["80%"]], `P90 Finish` = pc[["90%"]]
   )
+  if (sched_is_dated(proj)) {
+    summary_pairs <- c(summary_pairs, list(
+      `Deterministic Finish Date` = sched_date_label(result$deterministic$finish, proj),
+      `P50 Finish Date` = sched_date_label(pc[["50%"]], proj),
+      `P80 Finish Date` = sched_date_label(pc[["80%"]], proj)
+    ))
+  }
   if (has_cost) {
     cp <- result$cost_percentiles
     summary_pairs <- c(summary_pairs, list(
@@ -1387,7 +1591,7 @@ joint_confidence_tool <- function(finish = NULL, cost = NULL, confidence = 0.70)
   }
   num <- function(v) if (is.null(v)) NULL else as.numeric(unlist(v))
   if (is.null(confidence)) confidence <- 0.70
-  result <- joint_confidence(last, finish = num(finish), cost = num(cost),
+  result <- joint_confidence(last, finish = tool_time(finish), cost = num(cost),
                              confidence = num(confidence))
 
   tu <- result$time_unit
@@ -1410,4 +1614,144 @@ joint_confidence_tool <- function(finish = NULL, cost = NULL, confidence = 0.70)
     error = function(e) NULL
   )
   tool_result(text, title = "Joint Cost and Schedule Confidence", html = html)
+}
+
+
+# ---- Risk response comparison ----
+#' @keywords internal
+sra_intervene_tool <- function(responses_json, response_costs_json = "null", num_sims = NULL) {
+  last <- .pra_agent_env$last_mcs
+  if (!inherits(last, "sra")) {
+    return("Error: Run sra_tool first. Comparing responses requires a schedule with risks.")
+  }
+  do <- parse_json_object(responses_json, "responses_json", "sra_intervene_tool")
+  if (is.null(do)) {
+    stop("sra_intervene_tool: responses_json must give at least one response.", call. = FALSE)
+  }
+  # A single response given without a name of its own.
+  if (!any(vapply(do, is.list, logical(1)))) do <- list(Response = do)
+  costs <- parse_json_object(response_costs_json, "response_costs_json", "sra_intervene_tool")
+  num_sims <- as.integer(unlist(num_sims))
+  result <- sra_intervene(last$project,
+    do = do, level = last$leveled,
+    num_sims = if (length(num_sims) == 0 || is.na(num_sims[1])) last$num_sims else num_sims[1],
+    response_cost = if (is.null(costs)) 0 else unlist(costs)
+  )
+
+  text <- paste(capture_wide(print(result)), collapse = "\n")
+  html <- tryCatch(
+    paste0("<pre>", text, "</pre>", plot_to_html(function() plot(result))),
+    error = function(e) NULL
+  )
+  tool_result(text, title = "Risk Response Comparison", html = html)
+}
+
+# ---- Earned value against a schedule ----
+# Internal: earned schedule measures as labelled table rows.
+es_pairs <- function(es, unit, project = NULL) {
+  num <- function(v) paste(format(round(v, 2)), unit)
+  rows <- list(
+    `Earned Schedule (ES)` = num(es$es),
+    `Schedule Variance, time (SV(t))` = num(es$sv_t),
+    `Schedule Performance, time (SPI(t))` = es$spi_t,
+    `Planned Duration` = num(es$planned_duration)
+  )
+  rows$`Forecast Duration (EAC(t))` <- if (is.na(es$eac_t)) "undefined" else num(es$eac_t)
+  if (!is.null(project) && !is.na(es$eac_t) && sched_is_dated(project)) {
+    rows$`Forecast Finish Date` <- sched_date_label(es$eac_t, project)
+  }
+  rows
+}
+
+#' @keywords internal
+earned_value_tool <- function(at, percent_complete_json, actual_cost_json) {
+  plan <- .pra_agent_env$last_plan
+  if (is.null(plan)) {
+    return("Error: Run cpm_tool or sra_tool first. Earned value is measured against that plan.")
+  }
+  pct <- unlist(parse_json_object(percent_complete_json, "percent_complete_json",
+                                  "earned_value_tool"))
+  if (is.null(pct)) {
+    stop("earned_value_tool: percent_complete_json must name at least one activity.",
+         call. = FALSE)
+  }
+  cost <- suppressWarnings(as.numeric(actual_cost_json))
+  if (length(cost) != 1 || is.na(cost) || !is.null(names(actual_cost_json))) {
+    cost <- unlist(parse_json_object(actual_cost_json, "actual_cost_json", "earned_value_tool"))
+  }
+  r <- earned_value(plan, at = tool_time(at), percent_complete = pct, actual_cost = cost)
+
+  show <- function(v) if (is.na(v)) "undefined" else v
+  pairs <- list(
+    `Budget at Completion (BAC)` = r$bac, `Planned Value (PV)` = r$pv,
+    `Earned Value (EV)` = r$ev, `Actual Cost (AC)` = r$ac,
+    `Cost Variance (CV)` = r$cv, `Cost Performance Index (CPI)` = show(r$cpi),
+    `Estimate at Completion (EAC)` = show(r$eac), `Schedule Variance (SV)` = r$sv,
+    `Schedule Performance Index (SPI)` = show(r$spi)
+  )
+  pairs <- c(pairs, es_pairs(r$schedule, r$project$time_unit, r$project))
+  behind <- summary(r)$behind
+  text <- paste0(
+    "Earned Value Management Against the Schedule:\n\n", do.call(format_result_table, pairs),
+    if (nrow(behind) > 0) {
+      paste0("\n\nActivities behind plan: ", paste(behind$id, collapse = ", "))
+    }
+  )
+  html <- tryCatch(
+    paste0(do.call(html_result_table, pairs), plot_to_html(function() plot(r))),
+    error = function(e) NULL
+  )
+  tool_result(text, title = "Earned Value Against a Schedule", html = html)
+}
+
+# ---- Probabilistic risk network ----
+#' @keywords internal
+prob_net_tool <- function(nodes_json, observe_json = "null", do_json = "null",
+                          num_sims = 10000) {
+  name <- "prob_net_tool"
+  net <- net_from_json(parse_json_records(nodes_json, "nodes_json", name), name)
+  n <- as.integer(unlist(num_sims))[1]
+  if (is.na(n) || n < 1 || n > 1e6) {
+    stop(name, ": num_sims must be between 1 and 1000000.", call. = FALSE)
+  }
+  see <- parse_json_object(observe_json, "observe_json", name)
+  do <- parse_json_object(do_json, "do_json", name)
+  if (!is.null(see) && !is.null(do)) {
+    stop(name, ": give observe_json or do_json, not both.", call. = FALSE)
+  }
+  ids <- as.character(net$nodes$id)
+  unknown <- setdiff(names(c(see, do)), ids)
+  if (length(unknown) > 0) {
+    stop(name, ": unknown node(s): ", paste(unknown, collapse = ", "), call. = FALSE)
+  }
+
+  noise <- prob_net_noise(net, n)
+  cases <- list(Baseline = prob_net_eval(net, noise))
+  if (!is.null(see)) {
+    cases$Observed <- stats::setNames(
+      as.list(prob_net_learn(net, lapply(see, as.numeric), num_samples = n)), ids)
+  }
+  if (!is.null(do)) cases$Intervention <- prob_net_eval(net, noise, lapply(do, as.numeric))
+
+  stats_for <- function(v) {
+    if (all(v %in% c(0, 1))) return(sprintf("P(=1) %.1f%%", 100 * mean(v)))
+    q <- stats::quantile(v, c(0.1, 0.5, 0.9), names = FALSE)
+    sprintf("mean %s (P10 %s, P50 %s, P90 %s)", format(signif(mean(v), 4)),
+            format(signif(q[1], 4)), format(signif(q[2], 4)), format(signif(q[3], 4)))
+  }
+  tab <- data.frame(node = ids, stringsAsFactors = FALSE)
+  for (k in names(cases)) tab[[k]] <- vapply(ids, function(i) stats_for(cases[[k]][[i]]), "")
+  given <- function(v) paste(names(v), unlist(v), sep = " = ", collapse = ", ")
+  text <- paste0(
+    "Probabilistic Risk Network (", format(n, big.mark = ",", scientific = FALSE), " samples)",
+    if (!is.null(see)) paste0("\nObserved: ", given(see)),
+    if (!is.null(do)) paste0("\nIntervention: do(", given(do), ")"),
+    "\n\n", paste(capture_wide(print(tab, row.names = FALSE, right = FALSE)),
+                  collapse = "\n")
+  )
+  html <- tryCatch(
+    paste0("<pre>", text, "</pre>", plot_to_html(function() plot(net))),
+    error = function(e) NULL
+  )
+  tool_result(text, title = "Probabilistic Risk Network", html = html)
 }

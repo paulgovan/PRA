@@ -62,6 +62,9 @@ All EVM functions accept numeric scalars or vectors as noted.
 | `etc(bac*, ev*, cpi)` | Budget at Completion; Earned Value; Cost Performance Index | Estimate to Complete | @sec-evm |
 | `tcpi(bac*, ev*, ac*, target, eac)` | BAC, EV, AC; `target` = "bac" or "eac" (default "bac"); `eac` required when `target = "eac"` | To-Complete Performance Index | @sec-evm |
 | `vac(bac*, eac*)` | Budget at Completion; Estimate at Completion | Variance at Completion (BAC − EAC) | @sec-evm |
+| `earned_schedule(schedule*, actual_per_complete*, time_period*)` | Cumulative schedule proportions; fraction complete; current period | S3 object of class `earned_schedule` with `$es`, `$sv_t`, `$spi_t`, `$eac_t` | @sec-evm |
+| `earned_value(x*, at*, percent_complete*, actual_cost*)` | Schedule or `cpm()` result; status time or date; percent complete by activity; actual cost | S3 object of class `earned_value` | @sec-evm |
+| `cost_baseline(x*, by)` | Schedule or `cpm()` result; time step | Data frame of planned cost over time | @sec-evm |
 
 ---
 
@@ -109,6 +112,7 @@ Both constructors return an object of class `dsm`, which has `print()`, `summary
 ```r
 list(type = "discrete",     values = c(1, 0), probs = c(0.7, 0.3))
 list(type = "normal",       mean = 50000, sd = 10000)
+list(type = "triangular",   a = 1, b = 2, c = 5)      # also "pert"
 list(type = "conditional",  condition = "A",
      true_dist  = list(type = "normal", mean = 80000, sd = 20000),
      false_dist = list(type = "normal", mean = 50000, sd = 10000))
@@ -121,9 +125,11 @@ list(type = "aggregate",    nodes = c("F", "G", "H"))
 
 | Function | Key Arguments | Returns | Chapter |
 |----------|--------------|---------|---------|
-| `project_schedule(activities*, links, duration_dists, resources, productivity_dists, assignments, risks, cor_mat, start_date, time_unit, risk_net, risk_effects)` | Activities (id, duration, fixed_cost); links (source, target, type, lag); resources (id, capacity, rate); assignments (activity, resource, units, work); risk register; optional `prob_net` with resource effects | S3 object of class `pra_schedule` | @sec-schedule |
+| `project_schedule(activities*, links, duration_dists, resources, productivity_dists, assignments, risks, cor_mat, start_date, time_unit, risk_net, risk_effects, workdays, holidays)` | Activities (id, duration, fixed_cost, start_no_earlier, deadline); links (source, target, type, lag); resources (id, capacity, rate); assignments (activity, resource, units, work); risk register; optional `prob_net` with resource effects | S3 object of class `pra_schedule` | @sec-schedule |
 | `cpm(x*, level)` | Schedule; `level = TRUE` to respect resource capacity | S3 object of class `cpm` with `$activities` (ES, EF, LS, LF, floats, critical), `$finish`, `$critical_path`, `$cost` | @sec-schedule |
-| `sra(x*, num_sims, level, keep_samples, grid_n)` | Schedule; iterations (default 10 000); leveling flag | S3 object of class `sra` with `$total_distribution`, `$percentiles`, `$activity_stats`, `$risk_stats`, `$risk_net_stats`, `$cost_curve`, `$resource_profile` | @sec-schedule |
+| `schedule_update(x*, status*, progress)` | Schedule; status time or date; data frame of started activities (activity, actual_start, actual_finish, remaining) | The schedule, with only the remaining work left to reschedule | @sec-schedule |
+| `sra(x*, num_sims, level, keep_samples, grid_n, importance)` | Schedule; iterations (default 10 000); leveling flag | S3 object of class `sra` with `$total_distribution`, `$percentiles`, `$activity_stats`, `$risk_stats`, `$risk_net_stats`, `$cost_curve`, `$resource_profile` | @sec-schedule |
+| `sra_intervene(x*, do*, num_sims, level, response_cost)` | Schedule with risks; named list of responses, each a list of risks and the values to force | S3 object of class `sra_intervention` comparing finish and cost with the baseline | @sec-schedule |
 | `joint_confidence(x*, finish, cost, confidence)` | Result of `sra()`; targets, where `finish` may be a `Date` (default the deterministic plan); joint confidence level (default 0.70) | S3 object of class `joint_confidence` with `$prob_finish`, `$prob_cost`, `$prob_joint`, `$pair`, `$frontier` | @sec-schedule |
 | `plot(x, type)` | `type = "finish"`, `"cdf"`, `"gantt"`, `"tornado"`, `"cost"`, `"resources"` or `"network"` for `sra`; `"gantt"` or `"network"` for `cpm` | Base-graphics plot | @sec-schedule |
 

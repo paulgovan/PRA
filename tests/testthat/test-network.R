@@ -904,3 +904,19 @@ test_that("network simulation validates num_samples (G5.2b)", {
     expect_equal(nrow(f(net, num_samples = 5)), 5)
   }
 })
+
+test_that("network nodes can be triangular or PERT", {
+  net <- prob_net(
+    data.frame(id = c("T", "P")), data.frame(source = character(0), target = character(0)),
+    list(T = list(type = "triangular", a = 1, b = 2, c = 6),
+         P = list(type = "pert", a = 1, b = 2, c = 6))
+  )
+  set.seed(5)
+  s <- prob_net_sim(net, 20000)
+  expect_equal(mean(s$T), 3, tolerance = 0.02)
+  expect_equal(mean(s$P), 2.5, tolerance = 0.02)
+  expect_output(print(summary(net)), "pert(1, 2, 6)", fixed = TRUE)
+  bad <- net
+  bad$distributions$P$c <- 0
+  expect_error(prob_net_sim(bad, 5), "The pert distribution must satisfy a <= b <= c")
+})

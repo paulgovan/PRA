@@ -23,13 +23,17 @@
 #' @param num_sims The number of simulations to run.
 #' @param task_dists A list of lists describing each task distribution with its parameters.
 #' Each task distribution should be specified as a list with a "type" field (indicating
-#' the distribution type: "normal", "triangular", or "uniform") and the corresponding
-#' parameters: for "normal" (mean, sd), for "triangular" (a, b, c), and for "uniform"
-#' (min, max). For example:
+#' the distribution type: "normal", "triangular", "uniform", "pert", or "lognormal")
+#' and the corresponding parameters: for "normal" (mean, sd), for "triangular" and
+#' "pert" (a = minimum, b = most likely, c = maximum), for "uniform" (min, max), and
+#' for "lognormal" (meanlog, sdlog), the mean and standard deviation of the logarithm
+#' as in [stats::rlnorm()]. For example:
 #' list(
 #'  list(type = "normal", mean = 10, sd = 2),
 #'  list(type = "triangular", a = 5, b = 10, c = 15),
-#'  list(type = "uniform", min = 8, max = 12)
+#'  list(type = "uniform", min = 8, max = 12),
+#'  list(type = "pert", a = 5, b = 10, c = 15),
+#'  list(type = "lognormal", meanlog = 2, sdlog = 0.3)
 #'  )
 #' @param cor_mat The correlation matrix for the tasks (Optional). If not provided,
 #' tasks are assumed to be independent.
@@ -127,9 +131,7 @@ mcs <- function(num_sims, task_dists, cor_mat = NULL) {
   if (is.null(cor_mat)) {
     # Independent tasks: draw each task directly from its own distribution.
     for (i in seq_along(task_dists)) {
-      task_samples[, i] <- pra_rdist(task_dists[[i]], num_sims,
-        allow = c("normal", "triangular", "uniform")
-      )
+      task_samples[, i] <- pra_rdist(task_dists[[i]], num_sims)
     }
   } else {
     # Correlated tasks: Cholesky decomposition. The Cholesky factor is applied
@@ -143,9 +145,7 @@ mcs <- function(num_sims, task_dists, cor_mat = NULL) {
     u <- stats::pnorm(z %*% chol(cor_mat))
 
     for (i in seq_along(task_dists)) {
-      task_samples[, i] <- pra_qdist(task_dists[[i]], u[, i],
-        allow = c("normal", "triangular", "uniform")
-      )
+      task_samples[, i] <- pra_qdist(task_dists[[i]], u[, i])
     }
   }
 

@@ -117,7 +117,7 @@ test_that("certain and impossible risks behave exactly (G5.8)", {
   expect_true(all(res1$total_distribution == 9))
   expect_true(all(res1$cost_distribution == 500))
   expect_equal(res1$risk_stats$occurrence, 1)
-  expect_true(is.na(res1$risk_stats$finish_impact))
+  expect_true(is.na(res1$risk_stats$conditional_finish_impact))
   res0 <- sra(project_schedule(fixed, lk, risks = never), 50)
   expect_true(all(res0$total_distribution == 7))
   expect_equal(res0$risk_stats$occurrence, 0)
@@ -137,7 +137,7 @@ test_that("risk impacts are measured and ranked", {
   set.seed(11)
   res <- sra(p, 5000)
   rs <- res$risk_stats
-  expect_equal(rs$finish_impact, c(1, 4), tolerance = 0.1)
+  expect_equal(rs$conditional_finish_impact, c(1, 4), tolerance = 0.1)
   expect_equal(rs$rank, c(2L, 1L))
   expect_equal(rs$occurrence, c(0.5, 0.3), tolerance = 0.03)
 })
@@ -355,8 +355,8 @@ test_that("effects apply only when the node is non-zero", {
   expect_equal(st$kind, c("event", "event", "continuous"))
   expect_equal(st$occurrence[1], 0.5, tolerance = 0.05)
   # When E1 occurs, C (6 -> 12) sets the finish; otherwise C's 6 does.
-  expect_equal(st$finish_impact[1], 6, tolerance = 1e-8)
-  expect_true(is.na(st$finish_impact[2]))            # E2 always occurs
+  expect_equal(st$conditional_finish_impact[1], 6, tolerance = 1e-8)
+  expect_true(is.na(st$conditional_finish_impact[2]))            # E2 always occurs
   expect_equal(st$rank[1], 1L)
 })
 
@@ -419,7 +419,7 @@ test_that("a shared root cause makes resource effects occur together", {
   expect_setequal(unique(res$total_distribution), c(10, 20))
   expect_equal(res$samples$risk_net$R1, res$samples$risk_net$R2)
   st <- res$risk_net_stats
-  expect_equal(st$finish_impact, c(10, 10, 10))
+  expect_equal(st$conditional_finish_impact, c(10, 10, 10))
   expect_equal(st$finish_sensitivity, c(1, 1, 1), tolerance = 1e-8)
 })
 

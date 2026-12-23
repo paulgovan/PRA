@@ -4,16 +4,21 @@
 #   normal     (mean, sd)
 #   triangular (a = min, b = mode, c = max)
 #   uniform    (min, max)
-#   pert       (a = min, b = mode, c = max)   -- schedule functions only
+#   pert       (a = min, b = mode, c = max)
+#   lognormal  (meanlog, sdlog)               -- parameters of the logarithm
 # Specifications are sampled by inverse CDF so that a single code path serves
 # both independent draws (u ~ U(0, 1)) and correlated draws (u from a Gaussian
 # copula).
 
 
+# Internal: every distribution type a specification can name.
+pra_dist_types <- c("normal", "triangular", "uniform", "pert", "lognormal")
+
+
 # Internal: inverse CDF of a distribution specification at probabilities `u`.
 # `allow` lists the types the caller accepts; anything else is an error with the
 # message mcs() has always used.
-pra_qdist <- function(dist, u, allow = c("normal", "triangular", "uniform", "pert")) {
+pra_qdist <- function(dist, u, allow = pra_dist_types) {
   type <- dist$type
   if (is.null(type) || !is.character(type) || length(type) != 1 ||
       !type %in% allow) {
@@ -23,7 +28,8 @@ pra_qdist <- function(dist, u, allow = c("normal", "triangular", "uniform", "per
     normal = stats::qnorm(u, mean = dist$mean, sd = dist$sd),
     triangular = mc2d::qtriang(u, min = dist$a, mode = dist$b, max = dist$c),
     uniform = stats::qunif(u, min = dist$min, max = dist$max),
-    pert = mc2d::qpert(u, min = dist$a, mode = dist$b, max = dist$c)
+    pert = mc2d::qpert(u, min = dist$a, mode = dist$b, max = dist$c),
+    lognormal = stats::qlnorm(u, meanlog = dist$meanlog, sdlog = dist$sdlog)
   )
 }
 
@@ -31,7 +37,7 @@ pra_qdist <- function(dist, u, allow = c("normal", "triangular", "uniform", "per
 # Internal: draw `n` values from a distribution specification. Kept separate
 # from pra_qdist() so that independent sampling in mcs() reproduces the exact
 # random streams it has always produced.
-pra_rdist <- function(dist, n, allow = c("normal", "triangular", "uniform", "pert")) {
+pra_rdist <- function(dist, n, allow = pra_dist_types) {
   type <- dist$type
   if (is.null(type) || !is.character(type) || length(type) != 1 ||
       !type %in% allow) {
@@ -41,7 +47,8 @@ pra_rdist <- function(dist, n, allow = c("normal", "triangular", "uniform", "per
     normal = stats::rnorm(n, mean = dist$mean, sd = dist$sd),
     triangular = mc2d::rtriang(n, min = dist$a, mode = dist$b, max = dist$c),
     uniform = stats::runif(n, min = dist$min, max = dist$max),
-    pert = mc2d::rpert(n, min = dist$a, mode = dist$b, max = dist$c)
+    pert = mc2d::rpert(n, min = dist$a, mode = dist$b, max = dist$c),
+    lognormal = stats::rlnorm(n, meanlog = dist$meanlog, sdlog = dist$sdlog)
   )
 }
 
@@ -62,7 +69,11 @@ pra_dist_moments <- function(dist) {
     pert = {
       m <- (dist$a + 4 * dist$b + dist$c) / 6
       c(mean = m, var = (m - dist$a) * (dist$c - m) / 7)
-    }
+    },
+    lognormal = c(
+      mean = exp(dist$meanlog + dist$sdlog^2 / 2),
+      var = expm1(dist$sdlog^2) * exp(2 * dist$meanlog + dist$sdlog^2)
+    )
   )
 }
 
@@ -83,9 +94,10 @@ validate_dist_spec <- function(dist, what) {
     triangular = c("a", "b", "c"),
     uniform = c("min", "max"),
     pert = c("a", "b", "c"),
+    lognormal = c("meanlog", "sdlog"),
     stop(paste0(
       what, " has unsupported type '", type,
-      "'; use normal, triangular, uniform or pert"
+      "'; use normal, triangular, uniform, pert or lognormal"
     ))
   )
   missing <- setdiff(params, names(dist))
@@ -113,6 +125,9 @@ validate_dist_spec <- function(dist, what) {
   if (type == "normal" && dist$sd < 0) {
     stop(paste0(what, " must have a non-negative sd"))
   }
+  if (type == "lognormal" && dist$sdlog < 0) {
+    stop(paste0(what, " must have a non-negative sdlog"))
+  }
   if (type %in% c("triangular", "pert") &&
       !(dist$a <= dist$b && dist$b <= dist$c)) {
     stop(paste0(what, " must satisfy a <= b <= c"))
@@ -125,11 +140,9 @@ validate_dist_spec <- function(dist, what) {
 
 
 # Internal: validate the `task_dists` argument shared by mcs() and
-# sensitivity(), which accept normal, triangular and uniform tasks. Without
-# this check a negative sd reaches the variance formulas in sensitivity() and
+# sensitivity(). Without this check a negative sd reaches the variance formulas in sensitivity() and
 # yields plausible but meaningless shares.
-validate_task_specs <- function(task_dists,
-                                allow = c("normal", "triangular", "uniform")) {
+validate_task_specs <- function(task_dists, allow = pra_dist_types) {
   for (i in seq_along(task_dists)) {
     dist <- task_dists[[i]]
     what <- paste0("task_dists[[", i, "]]")

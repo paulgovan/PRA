@@ -1014,3 +1014,117 @@ test_that("joint_confidence_tool uses the last schedule risk analysis", {
   # contingency_tool still works on the same result afterwards.
   expect_match(tool_text(PRA:::contingency_tool(0.8, 0.5)), "Contingency Reserve")
 })
+
+dated_json <- list(
+  activities = '[{"id":"A","duration":5,"fixed_cost":1000},{"id":"B","duration":3,"fixed_cost":600,"deadline":"2027-01-15","dist":{"type":"uniform","min":2,"max":5}}]',
+  links = '[{"source":"A","target":"B"}]',
+  calendar = '{"start_date":"2027-01-04","workdays":["Mon","Tue","Wed","Thu","Fri"]}'
+)
+
+test_that("schedule tools take calendars, constraints and progress", {
+  skip_if_not_installed("jsonlite")
+  text <- tool_text(PRA:::cpm_tool(dated_json$activities, dated_json$links,
+    time_unit = "days", calendar_json = dated_json$calendar))
+  expect_match(text, "8 days (13 Jan 2027)", fixed = TRUE)
+  expect_match(text, "deadline_margin")
+
+  progress <- '{"status":"2027-01-12","activities":[{"activity":"A","actual_start":"2027-01-04","remaining":2}]}'
+  late <- tool_text(PRA:::cpm_tool(dated_json$activities, dated_json$links,
+    time_unit = "days", calendar_json = dated_json$calendar, progress_json = progress))
+  expect_match(late, "12 days (19 Jan 2027)", fixed = TRUE)
+
+  set.seed(1)
+  risk <- tool_text(PRA:::sra_tool(500, dated_json$activities, dated_json$links,
+    time_unit = "days", calendar_json = dated_json$calendar))
+  expect_match(risk, "P80 Finish Date")
+  expect_match(risk, "prob_deadline")
+  j <- tool_text(PRA:::joint_confidence_tool(finish = "2027-01-15"))
+  expect_match(j, "Target Finish\\s+10 days")
+  expect_error(PRA:::joint_confidence_tool(finish = "soon"), "neither a number nor a date")
+
+  expect_error(PRA:::cpm_tool('[{"id":"A","duration":1}]', progress_json = '{"activities":[]}'),
+               "must have a 'status'")
+  expect_error(PRA:::cpm_tool(dated_json$activities, calendar_json = "[1,2]"),
+               "calendar_json must be a JSON object")
+  expect_error(PRA:::cpm_tool(dated_json$activities, calendar_json = "{oops"),
+               "invalid JSON for calendar_json")
+})
+
+test_that("earned_value_tool measures against the last plan", {
+  skip_if_not_installed("jsonlite")
+  env <- PRA:::.pra_agent_env
+  env$last_plan <- NULL
+  expect_match(PRA:::earned_value_tool(1, '{"A":1}', 5), "Run cpm_tool or sra_tool first")
+  PRA:::cpm_tool(dated_json$activities, dated_json$links, time_unit = "days",
+                 calendar_json = dated_json$calendar)
+  text <- tool_text(PRA:::earned_value_tool("2027-01-08", '{"A":0.6}', "700"))
+  expect_match(text, "Earned Value (EV)", fixed = TRUE)
+  expect_match(text, "Earned Schedule \\(ES\\)\\s+3 days")
+  expect_match(text, "Forecast Finish Date\\s+21 Jan 2027")
+  expect_match(text, "Activities behind plan: A")
+  by_act <- tool_text(PRA:::earned_value_tool(5, '{"A":1}', '{"A":900}'))
+  expect_match(by_act, "Cost Variance \\(CV\\)\\s+100")
+  expect_error(PRA:::earned_value_tool(5, "null", 1), "name at least one activity")
+})
+
+net_json <- '[{"id":"Slow","dist":{"type":"conditional","condition":"Cause","true_dist":{"type":"discrete","values":[1,0],"probs":[0.9,0.1]},"false_dist":{"type":"discrete","values":[1,0],"probs":[0.1,0.9]}}},{"id":"Cause","dist":{"type":"discrete","values":[1,0],"probs":[0.5,0.5]}},{"id":"Cost","dist":{"type":"pert","a":1,"b":2,"c":5}}]'
+
+test_that("prob_net_tool separates seeing from doing", {
+  skip_if_not_installed("jsonlite")
+  pct <- function(text, node, col) {
+    row <- grep(paste0("^ ?", node, " "), strsplit(text, "\n")[[1]], value = TRUE)
+    as.numeric(regmatches(row, gregexpr("[0-9.]+(?=%)", row, perl = TRUE))[[1]][col])
+  }
+  set.seed(1)
+  # Nodes are listed child first; the tool sorts them.
+  see <- tool_text(PRA:::prob_net_tool(net_json, observe_json = '{"Slow":1}'))
+  expect_equal(pct(see, "Cause", 1), 50, tolerance = 0.04)
+  expect_equal(pct(see, "Cause", 2), 90, tolerance = 0.02)
+  do <- tool_text(PRA:::prob_net_tool(net_json, do_json = '{"Slow":1}'))
+  expect_equal(pct(do, "Cause", 2), pct(do, "Cause", 1))
+  expect_match(do, "do(Slow = 1)", fixed = TRUE)
+  expect_match(do, "Cost +mean")
+
+  expect_error(PRA:::prob_net_tool(net_json, '{"Slow":1}', '{"Slow":1}'), "not both")
+  expect_error(PRA:::prob_net_tool(net_json, '{"Nope":1}'), "unknown node")
+  expect_error(PRA:::prob_net_tool(net_json, num_sims = 0), "num_sims must be between")
+  expect_error(PRA:::prob_net_tool("[]"), "at least one node")
+  expect_error(PRA:::prob_net_tool('[{"id":"A"}]'), "needs an 'id' and a 'dist'")
+})
+
+test_that("sra_tool takes a risk network and sra_intervene_tool compares responses", {
+  skip_if_not_installed("jsonlite")
+  PRA:::mcs_tool(100, '[{"type":"normal","mean":10,"sd":2}]')
+  expect_match(PRA:::sra_intervene_tool('{"a":{"Slow":0}}'), "Run sra_tool first")
+  set.seed(2)
+  text <- tool_text(PRA:::sra_tool(2000, '[{"id":"A","duration":10}]',
+    resources_json = '[{"id":"crew","rate":10}]',
+    assignments_json = '[{"activity":"A","resource":"crew","units":1}]',
+    risk_net_json = paste0('{"nodes":', net_json, ',"effects":[{"node":"Slow","resources":["crew"],"effect":"productivity","magnitude":{"type":"uniform","min":0.5,"max":0.5}}]}')
+  ))
+  expect_match(text, "Risk Network Nodes")
+  r <- tool_text(PRA:::sra_intervene_tool('{"Fix it":{"Slow":0}}', '{"Fix it":7}'))
+  expect_match(r, "Fix it\\s+-[45]\\.[0-9]+\\s+-10\\.00")
+  expect_match(r, "include the cost of each response")
+  expect_match(tool_text(PRA:::sra_intervene_tool('{"Slow":0}', num_sims = 50)), "Iterations: 50")
+  expect_error(PRA:::sra_intervene_tool("null"), "at least one response")
+})
+
+test_that("evm_analysis_tool adds earned schedule when the plan is complete", {
+  skip_if_not_installed("jsonlite")
+  full <- tool_text(PRA:::evm_analysis_tool(100, "[0.2,0.5,1]", 2, 0.35, "[25,45,90]"))
+  expect_match(full, "Earned Schedule \\(ES\\)\\s+1.5 periods")
+  part <- tool_text(PRA:::evm_analysis_tool(100, "[0.2,0.5,0.8]", 2, 0.35, "[25,45,90]"))
+  expect_false(grepl("Earned Schedule", part))
+})
+
+test_that("every tool's schema matches its function", {
+  skip_if_not_installed("ellmer")
+  tools <- pra_tools()
+  nms <- vapply(tools, function(t) t@name, character(1))
+  expect_true(all(c("prob_net_tool", "sra_intervene_tool", "earned_value_tool") %in% nms))
+  for (k in seq_along(tools)) {
+    f <- get(nms[k], asNamespace("PRA"))
+    expect_equal(names(tools[[k]]@arguments@properties), names(formals(f)), info = nms[k])
+  }
+})

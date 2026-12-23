@@ -434,7 +434,31 @@ test_that("mcs rejects invalid task distributions with a clear message (G5.2)", 
   expect_error(bad(type = "triangular", a = 15, b = 10, c = 5), "a <= b <= c")
   expect_error(bad(type = "uniform", min = 5, max = 1), "min <= max")
   expect_error(bad(type = "normal", mean = NA_real_, sd = 1), "must not be NA")
-  expect_error(bad(type = "pert", a = 1, b = 2, c = 3), "Unsupported distribution type.*pert")
+  expect_error(bad(type = "beta", a = 1, b = 2), "Unsupported distribution type.*beta")
   expect_error(bad(mean = 1, sd = 1), "single character 'type'")
   expect_error(mcs(100, list(5)), "must be a list with a 'type' field")
+})
+
+test_that("PERT and lognormal tasks match their theoretical moments", {
+  td <- list(
+    list(type = "pert", a = 5, b = 10, c = 18),
+    list(type = "lognormal", meanlog = 2, sdlog = 0.3)
+  )
+  mean_t <- (5 + 4 * 10 + 18) / 6 + exp(2 + 0.3^2 / 2)
+  m <- (5 + 4 * 10 + 18) / 6
+  var_t <- (m - 5) * (18 - m) / 7 + (exp(0.3^2) - 1) * exp(2 * 2 + 0.3^2)
+  set.seed(11)
+  ind <- mcs(40000, td)
+  expect_equal(ind$total_mean, mean_t, tolerance = 0.01)
+  expect_equal(ind$total_variance, var_t, tolerance = 0.05)
+  # Positive correlation leaves the mean alone and raises the variance.
+  cor2 <- mcs(40000, td, matrix(c(1, 0.6, 0.6, 1), 2))
+  expect_equal(cor2$total_mean, mean_t, tolerance = 0.01)
+  expect_gt(cor2$total_variance, 1.3 * var_t)
+
+  s <- sensitivity(td)
+  expect_equal(s, c((m - 5) * (18 - m) / 7, var_t - (m - 5) * (18 - m) / 7) / var_t)
+  expect_error(mcs(10, list(list(type = "lognormal", meanlog = 1, sdlog = -1))),
+               "non-negative sdlog")
+  expect_error(sensitivity(list(list(type = "pert", a = 1, b = 5, c = 3))), "a <= b <= c")
 })
