@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -80,14 +80,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-1ade7394336d1331d49f32fb095297b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-382df9adf107fe6668702790303c0090.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-1ade7394336d1331d49f32fb095297b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-868c16dd3ff1719441578aa0872de989.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-2e2b3da9b32ca9826e83ab6220a1c311.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-868c16dd3ff1719441578aa0872de989.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-326e2e86d68d407743f69d365752d752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-55b78d76560dd1c1f1ad357647413aaa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-326e2e86d68d407743f69d365752d752.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -946,6 +946,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
 </tr>
 <tr class="even">
+<td><code>joint_confidence(x*, finish, cost, confidence)</code></td>
+<td>Result of <code>sra()</code>; targets, where <code>finish</code> may be a <code>Date</code> (default the deterministic plan); joint confidence level (default 0.70)</td>
+<td>S3 object of class <code>joint_confidence</code> with <code>$prob_finish</code>, <code>$prob_cost</code>, <code>$prob_joint</code>, <code>$pair</code>, <code>$frontier</code></td>
+<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
+</tr>
+<tr class="odd">
 <td><code>plot(x, type)</code></td>
 <td><code>type = "finish"</code>, <code>"cdf"</code>, <code>"gantt"</code>, <code>"tornado"</code>, <code>"cost"</code>, <code>"resources"</code> or <code>"network"</code> for <code>sra</code>; <code>"gantt"</code> or <code>"network"</code> for <code>cpm</code></td>
 <td>Base-graphics plot</td>
@@ -1711,24 +1717,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`project_schedule(activities*, links, duration_dists, resources, productivity_dists, assignments, risks, cor_mat, start_date, time_unit, risk_net, risk_effects)`</span> <span class="pp">|</span> Activities (id, duration, fixed_cost); links (source, target, type, lag); resources (id, capacity, rate); assignments (activity, resource, units, work); risk register; optional <span class="in">`prob_net`</span> with resource effects <span class="pp">|</span> S3 object of class <span class="in">`pra_schedule`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
 <span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cpm(x*, level)`</span> <span class="pp">|</span> Schedule; <span class="in">`level = TRUE`</span> to respect resource capacity <span class="pp">|</span> S3 object of class <span class="in">`cpm`</span> with <span class="in">`$activities`</span> (ES, EF, LS, LF, floats, critical), <span class="in">`$finish`</span>, <span class="in">`$critical_path`</span>, <span class="in">`$cost`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
 <span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra(x*, num_sims, level, keep_samples, grid_n)`</span> <span class="pp">|</span> Schedule; iterations (default 10 000); leveling flag <span class="pp">|</span> S3 object of class <span class="in">`sra`</span> with <span class="in">`$total_distribution`</span>, <span class="in">`$percentiles`</span>, <span class="in">`$activity_stats`</span>, <span class="in">`$risk_stats`</span>, <span class="in">`$risk_net_stats`</span>, <span class="in">`$cost_curve`</span>, <span class="in">`$resource_profile`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot(x, type)`</span> <span class="pp">|</span> <span class="in">`type = "finish"`</span>, <span class="in">`"cdf"`</span>, <span class="in">`"gantt"`</span>, <span class="in">`"tornado"`</span>, <span class="in">`"cost"`</span>, <span class="in">`"resources"`</span> or <span class="in">`"network"`</span> for <span class="in">`sra`</span>; <span class="in">`"gantt"`</span> or <span class="in">`"network"`</span> for <span class="in">`cpm`</span> <span class="pp">|</span> Base-graphics plot <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>**Risk effect format** (used in <span class="in">`risk_effects`</span>):</span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Labor"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"MEP subcontractor"</span>, <span class="st">"Finishing crew"</span>),</span>
-<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>     <span class="at">effect =</span> <span class="st">"productivity"</span>,                        <span class="co"># or "rate"</span></span>
-<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>     <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>, <span class="at">a =</span> <span class="fl">0.7</span>, <span class="at">b =</span> <span class="fl">0.85</span>, <span class="at">c =</span> <span class="fl">0.95</span>))</span>
-<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## Agentic Framework</span></span>
-<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra_tools()`</span> <span class="pp">|</span> None <span class="pp">|</span> List of <span class="in">`ellmer`</span> tool definitions wrapping the PRA functions <span class="pp">|</span> @sec-agent <span class="pp">|</span></span>
-<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra_mcp_server()`</span> <span class="pp">|</span> None <span class="pp">|</span> Starts MCP server; register with <span class="in">`claude mcp add`</span> <span class="pp">|</span> @sec-agent <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`joint_confidence(x*, finish, cost, confidence)`</span> <span class="pp">|</span> Result of <span class="in">`sra()`</span>; targets, where <span class="in">`finish`</span> may be a <span class="in">`Date`</span> (default the deterministic plan); joint confidence level (default 0.70) <span class="pp">|</span> S3 object of class <span class="in">`joint_confidence`</span> with <span class="in">`$prob_finish`</span>, <span class="in">`$prob_cost`</span>, <span class="in">`$prob_joint`</span>, <span class="in">`$pair`</span>, <span class="in">`$frontier`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot(x, type)`</span> <span class="pp">|</span> <span class="in">`type = "finish"`</span>, <span class="in">`"cdf"`</span>, <span class="in">`"gantt"`</span>, <span class="in">`"tornado"`</span>, <span class="in">`"cost"`</span>, <span class="in">`"resources"`</span> or <span class="in">`"network"`</span> for <span class="in">`sra`</span>; <span class="in">`"gantt"`</span> or <span class="in">`"network"`</span> for <span class="in">`cpm`</span> <span class="pp">|</span> Base-graphics plot <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>**Risk effect format** (used in <span class="in">`risk_effects`</span>):</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Labor"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"MEP subcontractor"</span>, <span class="st">"Finishing crew"</span>),</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>     <span class="at">effect =</span> <span class="st">"productivity"</span>,                        <span class="co"># or "rate"</span></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>     <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>, <span class="at">a =</span> <span class="fl">0.7</span>, <span class="at">b =</span> <span class="fl">0.85</span>, <span class="at">c =</span> <span class="fl">0.95</span>))</span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a><span class="fu">## Agentic Framework</span></span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra_tools()`</span> <span class="pp">|</span> None <span class="pp">|</span> List of <span class="in">`ellmer`</span> tool definitions wrapping the PRA functions <span class="pp">|</span> @sec-agent <span class="pp">|</span></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra_mcp_server()`</span> <span class="pp">|</span> None <span class="pp">|</span> Starts MCP server; register with <span class="in">`claude mcp add`</span> <span class="pp">|</span> @sec-agent <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
