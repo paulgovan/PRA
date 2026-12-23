@@ -486,17 +486,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#monte-carlo-simulation" id="toc-monte-carlo-simulation" class="nav-link active" data-scroll-target="#monte-carlo-simulation"><span class="header-section-number">C.1</span> Monte Carlo Simulation</a></li>
+  <li><a href="#monte-carlo-simulation-and-contingency" id="toc-monte-carlo-simulation-and-contingency" class="nav-link active" data-scroll-target="#monte-carlo-simulation-and-contingency"><span class="header-section-number">C.1</span> Monte Carlo Simulation and Contingency</a></li>
   <li><a href="#second-moment-method" id="toc-second-moment-method" class="nav-link" data-scroll-target="#second-moment-method"><span class="header-section-number">C.2</span> Second Moment Method</a></li>
-  <li><a href="#sensitivity-analysis" id="toc-sensitivity-analysis" class="nav-link" data-scroll-target="#sensitivity-analysis"><span class="header-section-number">C.3</span> Sensitivity Analysis</a></li>
-  <li><a href="#contingency-correlation" id="toc-contingency-correlation" class="nav-link" data-scroll-target="#contingency-correlation"><span class="header-section-number">C.4</span> Contingency &amp; Correlation</a></li>
-  <li><a href="#earned-value-management" id="toc-earned-value-management" class="nav-link" data-scroll-target="#earned-value-management"><span class="header-section-number">C.5</span> Earned Value Management</a></li>
-  <li><a href="#bayesian-risk" id="toc-bayesian-risk" class="nav-link" data-scroll-target="#bayesian-risk"><span class="header-section-number">C.6</span> Bayesian Risk</a></li>
-  <li><a href="#learning-curves" id="toc-learning-curves" class="nav-link" data-scroll-target="#learning-curves"><span class="header-section-number">C.7</span> Learning Curves</a></li>
-  <li><a href="#design-structure-matrices" id="toc-design-structure-matrices" class="nav-link" data-scroll-target="#design-structure-matrices"><span class="header-section-number">C.8</span> Design Structure Matrices</a></li>
-  <li><a href="#probabilistic-networks" id="toc-probabilistic-networks" class="nav-link" data-scroll-target="#probabilistic-networks"><span class="header-section-number">C.9</span> Probabilistic Networks</a></li>
-  <li><a href="#schedule-risk-analysis" id="toc-schedule-risk-analysis" class="nav-link" data-scroll-target="#schedule-risk-analysis"><span class="header-section-number">C.10</span> Schedule Risk Analysis</a></li>
-  <li><a href="#agentic-framework" id="toc-agentic-framework" class="nav-link" data-scroll-target="#agentic-framework"><span class="header-section-number">C.11</span> Agentic Framework</a></li>
+  <li><a href="#sensitivity-and-correlation" id="toc-sensitivity-and-correlation" class="nav-link" data-scroll-target="#sensitivity-and-correlation"><span class="header-section-number">C.3</span> Sensitivity and Correlation</a></li>
+  <li><a href="#earned-value-management" id="toc-earned-value-management" class="nav-link" data-scroll-target="#earned-value-management"><span class="header-section-number">C.4</span> Earned Value Management</a></li>
+  <li><a href="#bayesian-risk" id="toc-bayesian-risk" class="nav-link" data-scroll-target="#bayesian-risk"><span class="header-section-number">C.5</span> Bayesian Risk</a></li>
+  <li><a href="#learning-curves" id="toc-learning-curves" class="nav-link" data-scroll-target="#learning-curves"><span class="header-section-number">C.6</span> Learning Curves</a></li>
+  <li><a href="#design-structure-matrices" id="toc-design-structure-matrices" class="nav-link" data-scroll-target="#design-structure-matrices"><span class="header-section-number">C.7</span> Design Structure Matrices</a></li>
+  <li><a href="#probabilistic-networks" id="toc-probabilistic-networks" class="nav-link" data-scroll-target="#probabilistic-networks"><span class="header-section-number">C.8</span> Probabilistic Networks</a></li>
+  <li><a href="#critical-path-and-schedule-risk" id="toc-critical-path-and-schedule-risk" class="nav-link" data-scroll-target="#critical-path-and-schedule-risk"><span class="header-section-number">C.9</span> Critical Path and Schedule Risk</a></li>
+  <li><a href="#ai-agents" id="toc-ai-agents" class="nav-link" data-scroll-target="#ai-agents"><span class="header-section-number">C.10</span> AI Agents</a></li>
+  <li><a href="#printing-summarizing-and-plotting" id="toc-printing-summarizing-and-plotting" class="nav-link" data-scroll-target="#printing-summarizing-and-plotting"><span class="header-section-number">C.11</span> Printing, Summarizing and Plotting</a></li>
+  <li><a href="#distribution-formats" id="toc-distribution-formats" class="nav-link" data-scroll-target="#distribution-formats"><span class="header-section-number">C.12</span> Distribution Formats</a></li>
+  <li><a href="#risk-effect-format" id="toc-risk-effect-format" class="nav-link" data-scroll-target="#risk-effect-format"><span class="header-section-number">C.13</span> Risk Effect Format</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/paulgovan/PRA/edit/main/appendix-ref.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/paulgovan/PRA/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -523,511 +525,459 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>A compact reference to every exported function in the <code>PRA</code> package. Arguments marked <code>*</code> are required; all others have defaults.</p>
-<section id="monte-carlo-simulation" class="level2" data-number="C.1">
-<h2 data-number="C.1" class="anchored" data-anchor-id="monte-carlo-simulation"><span class="header-section-number">C.1</span> Monte Carlo Simulation</h2>
+<p>Every function in the <code>PRA</code> package, grouped by method. The tables are generated from the installed package when the book is built, so names and defaults always match the code. An argument shown without a default is required.</p>
+<p>Follow a function’s link for its full help page, which describes each argument and the result. From R, <code>?mcs</code> opens the same page.</p>
+<section id="monte-carlo-simulation-and-contingency" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="monte-carlo-simulation-and-contingency"><span class="header-section-number">C.1</span> Monte Carlo Simulation and Contingency</h2>
+<p>See <a href="ch-mcs.html" class="quarto-xref"><span>Chapter 2</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>mcs(num_sims*, task_dists*, cor_mat)</code></td>
-<td><code>num_sims</code> number of simulations; <code>task_dists</code> list of distribution specs; optional correlation matrix</td>
-<td>S3 object of class <code>mcs</code> with <code>$simulations</code> matrix, <code>$total_distribution</code>, percentiles</td>
-<td><a href="ch-mcs.html" class="quarto-xref"><span>Chapter 2</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/mcs.html"><code>mcs()</code></a></td>
+<td style="text-align: left;">Monte Carlo Simulation</td>
+<td style="text-align: left;"><code>num_sims</code>, <code>task_dists</code>, <code>cor_mat = NULL</code></td>
 </tr>
 <tr class="even">
-<td><code>print.mcs(x)</code></td>
-<td><code>x</code> an <code>mcs</code> object</td>
-<td>Console summary of P50/P80/P95 and task means</td>
-<td><a href="ch-mcs.html" class="quarto-xref"><span>Chapter 2</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/contingency.html"><code>contingency()</code></a></td>
+<td style="text-align: left;">Contingency Calculation</td>
+<td style="text-align: left;"><code>sims</code>, <code>phigh = 0.95</code>, <code>pbase = 0.5</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Distribution spec format</strong> (used by <code>mcs()</code>, <code>sensitivity()</code>, <code>smm()</code>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>,     <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">15</span>)   <span class="co"># a=min, b=mode, c=max</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"uniform"</span>,    <span class="at">min =</span> <span class="dv">8</span>, <span class="at">max =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
 </section>
 <section id="second-moment-method" class="level2" data-number="C.2">
 <h2 data-number="C.2" class="anchored" data-anchor-id="second-moment-method"><span class="header-section-number">C.2</span> Second Moment Method</h2>
+<p>See <a href="ch-smm.html" class="quarto-xref"><span>Chapter 3</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>smm(mean*, var*, cor_mat)</code></td>
-<td>Numeric vectors of task means and variances; optional correlation matrix</td>
-<td>S3 object of class <code>smm</code> with <code>$total_mean</code>, <code>$total_var</code>, <code>$total_sd</code></td>
-<td><a href="ch-smm.html" class="quarto-xref"><span>Chapter 3</span></a></td>
-</tr>
-<tr class="even">
-<td><code>print.smm(x)</code></td>
-<td><code>x</code> an <code>smm</code> object</td>
-<td>Console summary of total mean, SD, and 95% CI</td>
-<td><a href="ch-smm.html" class="quarto-xref"><span>Chapter 3</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/smm.html"><code>smm()</code></a></td>
+<td style="text-align: left;">Second Moment Method Analysis</td>
+<td style="text-align: left;"><code>mean</code>, <code>var</code>, <code>cor_mat = NULL</code></td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
-<section id="sensitivity-analysis" class="level2" data-number="C.3">
-<h2 data-number="C.3" class="anchored" data-anchor-id="sensitivity-analysis"><span class="header-section-number">C.3</span> Sensitivity Analysis</h2>
+<section id="sensitivity-and-correlation" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="sensitivity-and-correlation"><span class="header-section-number">C.3</span> Sensitivity and Correlation</h2>
+<p>See <a href="ch-sensitivity.html" class="quarto-xref"><span>Chapter 4</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>sensitivity(task_dists*, cor_mat)</code></td>
-<td>Same distribution specs as <code>mcs()</code>; optional correlation matrix</td>
-<td>Named numeric vector of sensitivity indices (one per task)</td>
-<td><a href="ch-sensitivity.html" class="quarto-xref"><span>Chapter 4</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/sensitivity.html"><code>sensitivity()</code></a></td>
+<td style="text-align: left;">Sensitivity Analysis</td>
+<td style="text-align: left;"><code>task_dists</code>, <code>cor_mat = NULL</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/cor_matrix.html"><code>cor_matrix()</code></a></td>
+<td style="text-align: left;">Generate Correlation Matrix from Random Samples</td>
+<td style="text-align: left;"><code>num_samples = 100</code>, <code>num_vars = 5</code>, <code>dists</code></td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
-<section id="contingency-correlation" class="level2" data-number="C.4">
-<h2 data-number="C.4" class="anchored" data-anchor-id="contingency-correlation"><span class="header-section-number">C.4</span> Contingency &amp; Correlation</h2>
+<section id="earned-value-management" class="level2" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="earned-value-management"><span class="header-section-number">C.4</span> Earned Value Management</h2>
+<p>See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>contingency(mcs_result*, phigh, pbase)</code></td>
-<td><code>mcs_result</code> from <code>mcs()</code>; <code>phigh</code> target percentile (default 0.95); <code>pbase</code> base percentile (default 0.50)</td>
-<td>Numeric contingency reserve (phigh quantile minus pbase quantile)</td>
-<td><a href="ch-mcs.html" class="quarto-xref"><span>Chapter 2</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/pv.html"><code>pv()</code></a></td>
+<td style="text-align: left;">Planned Value (PV)</td>
+<td style="text-align: left;"><code>bac</code>, <code>schedule</code>, <code>time_period</code></td>
 </tr>
 <tr class="even">
-<td><code>cor_matrix(num_samples, num_vars, dists*)</code></td>
-<td><code>dists</code> list of sampling functions <code>function(n) ...</code>; <code>num_samples</code> (default 100); <code>num_vars</code> (default 5)</td>
-<td>Numeric correlation matrix</td>
-<td><a href="ch-sensitivity.html" class="quarto-xref"><span>Chapter 4</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/ev.html"><code>ev()</code></a></td>
+<td style="text-align: left;">Earned Value (EV)</td>
+<td style="text-align: left;"><code>bac</code>, <code>actual_per_complete</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/ac.html"><code>ac()</code></a></td>
+<td style="text-align: left;">Actual Cost (AC)</td>
+<td style="text-align: left;"><code>actual_costs</code>, <code>time_period</code>, <code>cumulative = TRUE</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/sv.html"><code>sv()</code></a></td>
+<td style="text-align: left;">Schedule Variance (SV)</td>
+<td style="text-align: left;"><code>ev</code>, <code>pv</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/cv.html"><code>cv()</code></a></td>
+<td style="text-align: left;">Cost Variance (CV)</td>
+<td style="text-align: left;"><code>ev</code>, <code>ac</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/spi.html"><code>spi()</code></a></td>
+<td style="text-align: left;">Schedule Performance Index (SPI)</td>
+<td style="text-align: left;"><code>ev</code>, <code>pv</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/cpi.html"><code>cpi()</code></a></td>
+<td style="text-align: left;">Cost Performance Index (CPI)</td>
+<td style="text-align: left;"><code>ev</code>, <code>ac</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/eac.html"><code>eac()</code></a></td>
+<td style="text-align: left;">Estimate at Completion (EAC)</td>
+<td style="text-align: left;"><code>bac</code>, <code>method = "typical"</code>, <code>cpi = NULL</code>, <code>ac = NULL</code>, <code>ev = NULL</code>, <code>spi = NULL</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/etc.html"><code>etc()</code></a></td>
+<td style="text-align: left;">Estimate to Complete (ETC)</td>
+<td style="text-align: left;"><code>bac</code>, <code>ev</code>, <code>cpi = NULL</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/vac.html"><code>vac()</code></a></td>
+<td style="text-align: left;">Variance at Completion (VAC)</td>
+<td style="text-align: left;"><code>bac</code>, <code>eac</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/tcpi.html"><code>tcpi()</code></a></td>
+<td style="text-align: left;">To-Complete Performance Index (TCPI)</td>
+<td style="text-align: left;"><code>bac</code>, <code>ev</code>, <code>ac</code>, <code>target = "bac"</code>, <code>eac = NULL</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/earned_schedule.html"><code>earned_schedule()</code></a></td>
+<td style="text-align: left;">Earned Schedule</td>
+<td style="text-align: left;"><code>schedule</code>, <code>actual_per_complete</code>, <code>time_period</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/earned_value.html"><code>earned_value()</code></a></td>
+<td style="text-align: left;">Earned Value Management Against a Schedule Baseline</td>
+<td style="text-align: left;"><code>x</code>, <code>at</code>, <code>percent_complete</code>, <code>actual_cost</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/cost_baseline.html"><code>cost_baseline()</code></a></td>
+<td style="text-align: left;">Cost Baseline of a Schedule</td>
+<td style="text-align: left;"><code>x</code>, <code>by = 1</code></td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
-<section id="earned-value-management" class="level2" data-number="C.5">
-<h2 data-number="C.5" class="anchored" data-anchor-id="earned-value-management"><span class="header-section-number">C.5</span> Earned Value Management</h2>
-<p>All EVM functions accept numeric scalars or vectors as noted.</p>
+<section id="bayesian-risk" class="level2" data-number="C.5">
+<h2 data-number="C.5" class="anchored" data-anchor-id="bayesian-risk"><span class="header-section-number">C.5</span> Bayesian Risk</h2>
+<p>See <a href="ch-bayes.html" class="quarto-xref"><span>Chapter 6</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>pv(bac*, schedule*, time_period*)</code></td>
-<td>Budget at completion; cumulative schedule proportions; current period (1-based)</td>
-<td>Planned Value</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/risk_prob.html"><code>risk_prob()</code></a></td>
+<td style="text-align: left;">Bayesian Inference for Risk Probability</td>
+<td style="text-align: left;"><code>cause_probs</code>, <code>risks_given_causes</code>, <code>risks_given_not_causes</code></td>
 </tr>
 <tr class="even">
-<td><code>ev(bac*, actual_per_complete*)</code></td>
-<td>Budget at completion; fraction complete (0–1)</td>
-<td>Earned Value</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/risk_post_prob.html"><code>risk_post_prob()</code></a></td>
+<td style="text-align: left;">Posterior Risk Probability</td>
+<td style="text-align: left;"><code>cause_probs</code>, <code>risks_given_causes</code>, <code>risks_given_not_causes</code>, <code>observed_causes</code></td>
 </tr>
 <tr class="odd">
-<td><code>ac(actual_costs*, time_period*, cumulative)</code></td>
-<td>Vector of actual costs per period; current period; whether <code>actual_costs</code> is already cumulative (default <code>TRUE</code>)</td>
-<td>Actual Cost</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/cost_pdf.html"><code>cost_pdf()</code></a></td>
+<td style="text-align: left;">Cost Probability Density</td>
+<td style="text-align: left;"><code>num_sims</code>, <code>risk_probs</code>, <code>means_given_risks</code>, <code>sds_given_risks</code>, <code>base_cost = 0</code></td>
 </tr>
 <tr class="even">
-<td><code>sv(ev*, pv*)</code></td>
-<td>Earned Value; Planned Value</td>
-<td>Schedule Variance (EV − PV)</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>cv(ev*, ac*)</code></td>
-<td>Earned Value; Actual Cost</td>
-<td>Cost Variance (EV − AC)</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="even">
-<td><code>spi(ev*, pv*)</code></td>
-<td>Earned Value; Planned Value</td>
-<td>Schedule Performance Index (EV / PV)</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>cpi(ev*, ac*)</code></td>
-<td>Earned Value; Actual Cost</td>
-<td>Cost Performance Index (EV / AC)</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="even">
-<td><code>eac(bac*, method, cpi, ac, ev, spi)</code></td>
-<td>BAC; <code>method</code> = “typical” / “atypical” / “combined” (default “typical”); <code>cpi</code> required for typical; <code>ac</code>/<code>ev</code> required for atypical; <code>cpi</code>/<code>ac</code>/<code>ev</code>/<code>spi</code> required for combined</td>
-<td>Estimate at Completion</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>etc(bac*, ev*, cpi)</code></td>
-<td>Budget at Completion; Earned Value; Cost Performance Index</td>
-<td>Estimate to Complete</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="even">
-<td><code>tcpi(bac*, ev*, ac*, target, eac)</code></td>
-<td>BAC, EV, AC; <code>target</code> = “bac” or “eac” (default “bac”); <code>eac</code> required when <code>target = "eac"</code></td>
-<td>To-Complete Performance Index</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>vac(bac*, eac*)</code></td>
-<td>Budget at Completion; Estimate at Completion</td>
-<td>Variance at Completion (BAC − EAC)</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="even">
-<td><code>earned_schedule(schedule*, actual_per_complete*, time_period*)</code></td>
-<td>Cumulative schedule proportions; fraction complete; current period</td>
-<td>S3 object of class <code>earned_schedule</code> with <code>$es</code>, <code>$sv_t</code>, <code>$spi_t</code>, <code>$eac_t</code></td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>earned_value(x*, at*, percent_complete*, actual_cost*)</code></td>
-<td>Schedule or <code>cpm()</code> result; status time or date; percent complete by activity; actual cost</td>
-<td>S3 object of class <code>earned_value</code></td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
-</tr>
-<tr class="even">
-<td><code>cost_baseline(x*, by)</code></td>
-<td>Schedule or <code>cpm()</code> result; time step</td>
-<td>Data frame of planned cost over time</td>
-<td><a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/cost_post_pdf.html"><code>cost_post_pdf()</code></a></td>
+<td style="text-align: left;">Posterior Cost Probability Density</td>
+<td style="text-align: left;"><code>num_sims</code>, <code>observed_risks</code>, <code>means_given_risks</code>, <code>sds_given_risks</code>, <code>base_cost = 0</code>, <code>risk_probs = NULL</code></td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
-<section id="bayesian-risk" class="level2" data-number="C.6">
-<h2 data-number="C.6" class="anchored" data-anchor-id="bayesian-risk"><span class="header-section-number">C.6</span> Bayesian Risk</h2>
+<section id="learning-curves" class="level2" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="learning-curves"><span class="header-section-number">C.6</span> Learning Curves</h2>
+<p>See <a href="ch-sigmoidal.html" class="quarto-xref"><span>Chapter 7</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>risk_prob(causes*, given*, not_given*)</code></td>
-<td>Vectors of prior probabilities, likelihoods if cause present/absent</td>
-<td>Prior risk probability (scalar)</td>
-<td><a href="ch-bayes.html" class="quarto-xref"><span>Chapter 6</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/fit_sigmoidal.html"><code>fit_sigmoidal()</code></a></td>
+<td style="text-align: left;">Fit a Sigmoidal Model to Data</td>
+<td style="text-align: left;"><code>data</code>, <code>x_col</code>, <code>y_col</code>, <code>model_type</code></td>
 </tr>
 <tr class="even">
-<td><code>risk_post_prob(causes*, given*, not_given*, observed*)</code></td>
-<td>Same as above plus <code>observed</code> vector (1 = observed, 0 = not, NA = unknown)</td>
-<td>Posterior risk probability after observations</td>
-<td><a href="ch-bayes.html" class="quarto-xref"><span>Chapter 6</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/predict_sigmoidal.html"><code>predict_sigmoidal()</code></a></td>
+<td style="text-align: left;">Predict a Sigmoidal Function Using Fitted Model</td>
+<td style="text-align: left;"><code>fit</code>, <code>x_range</code>, <code>model_type</code>, <code>conf_level = NULL</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/plot_sigmoidal.html"><code>plot_sigmoidal()</code></a></td>
+<td style="text-align: left;">Plot a Fitted Sigmoidal Model</td>
+<td style="text-align: left;"><code>fit</code>, <code>data</code>, <code>x_col</code>, <code>y_col</code>, <code>model_type</code>, <code>conf_level = NULL</code>, <code>n_points = 100</code>, <code>main = NULL</code>, <code>xlab = NULL</code>, <code>ylab = NULL</code>, <code>line_col = "red"</code>, <code>ci_col = "lightblue"</code>, <code>pch = 16</code>, <code>...</code></td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
-<section id="learning-curves" class="level2" data-number="C.7">
-<h2 data-number="C.7" class="anchored" data-anchor-id="learning-curves"><span class="header-section-number">C.7</span> Learning Curves</h2>
+<section id="design-structure-matrices" class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="design-structure-matrices"><span class="header-section-number">C.7</span> Design Structure Matrices</h2>
+<p>See <a href="ch-dsm.html" class="quarto-xref"><span>Chapter 10</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>fit_sigmoidal(data*, x_col*, y_col*, model_type*)</code></td>
-<td><code>data</code> a data frame; <code>x_col</code>/<code>y_col</code> column names as strings; <code>model_type</code> = “logistic” / “gompertz” / “pearl”</td>
-<td>Fitted <code>nls</code> model object</td>
-<td><a href="ch-sigmoidal.html" class="quarto-xref"><span>Chapter 7</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/parent_dsm.html"><code>parent_dsm()</code></a></td>
+<td style="text-align: left;">Resource-based ‘Parent’ Design Structure Matrix (DSM)</td>
+<td style="text-align: left;"><code>S</code></td>
 </tr>
 <tr class="even">
-<td><code>predict_sigmoidal(fit*, x_range*, model_type*, conf_level)</code></td>
-<td>Object from <code>fit_sigmoidal()</code>; new x values; model type; optional confidence level</td>
-<td>Data frame of predictions (with confidence bounds if <code>conf_level</code> set)</td>
-<td><a href="ch-sigmoidal.html" class="quarto-xref"><span>Chapter 7</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>plot_sigmoidal(fit*, data*, x_col*, y_col*, model_type*, conf_level)</code></td>
-<td>Object from <code>fit_sigmoidal()</code>; original data frame and column names; model type; optional confidence level</td>
-<td>Plot of fitted curve with confidence band</td>
-<td><a href="ch-sigmoidal.html" class="quarto-xref"><span>Chapter 7</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/grandparent_dsm.html"><code>grandparent_dsm()</code></a></td>
+<td style="text-align: left;">Risk-based ‘Grandparent’ Design Structure Matrix (DSM)</td>
+<td style="text-align: left;"><code>S</code>, <code>R</code></td>
 </tr>
 </tbody>
 </table>
-<hr>
 </section>
-<section id="design-structure-matrices" class="level2" data-number="C.8">
-<h2 data-number="C.8" class="anchored" data-anchor-id="design-structure-matrices"><span class="header-section-number">C.8</span> Design Structure Matrices</h2>
+<section id="probabilistic-networks" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="probabilistic-networks"><span class="header-section-number">C.8</span> Probabilistic Networks</h2>
+<p>See <a href="ch-network.html" class="quarto-xref"><span>Chapter 8</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>parent_dsm(S*)</code></td>
-<td>Resource-Task matrix S (resources × tasks, binary)</td>
-<td>S3 object of class <code>dsm</code> (<code>$type</code> is <code>"parent"</code>); <code>$matrix</code> is tasks × tasks</td>
-<td><a href="ch-dsm.html" class="quarto-xref"><span>Chapter 10</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/prob_net.html"><code>prob_net()</code></a></td>
+<td style="text-align: left;">Probabilistic Network of Project Risks</td>
+<td style="text-align: left;"><code>nodes</code>, <code>links</code>, <code>distributions = NULL</code></td>
 </tr>
 <tr class="even">
-<td><code>grandparent_dsm(S*, R*)</code></td>
-<td>Resource-Task matrix S; Risk-Resource matrix R (risks × resources, binary)</td>
-<td>S3 object of class <code>dsm</code> (<code>$type</code> is <code>"grandparent"</code>); <code>$matrix</code> is tasks × tasks</td>
-<td><a href="ch-dsm.html" class="quarto-xref"><span>Chapter 10</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/prob_net_sim.html"><code>prob_net_sim()</code></a></td>
+<td style="text-align: left;">Perform Inference on a Probabilistic Network of Project Risks</td>
+<td style="text-align: left;"><code>network</code>, <code>num_samples = 1000</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/prob_net_learn.html"><code>prob_net_learn()</code></a></td>
+<td style="text-align: left;">Perform Bayesian Learning on a Probabilistic Network of Project Risks</td>
+<td style="text-align: left;"><code>network</code>, <code>observations = list()</code>, <code>num_samples = 1000</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/prob_net_update.html"><code>prob_net_update()</code></a></td>
+<td style="text-align: left;">Update a Probabilistic Network of Project Risks</td>
+<td style="text-align: left;"><code>graph</code>, <code>add_links = NULL</code>, <code>remove_links = NULL</code>, <code>update_distributions = NULL</code></td>
 </tr>
 </tbody>
 </table>
-<p>Both constructors return an object of class <code>dsm</code>, which has <code>print()</code>, <code>summary()</code> and <code>plot()</code> methods.</p>
-<hr>
 </section>
-<section id="probabilistic-networks" class="level2" data-number="C.9">
-<h2 data-number="C.9" class="anchored" data-anchor-id="probabilistic-networks"><span class="header-section-number">C.9</span> Probabilistic Networks</h2>
+<section id="critical-path-and-schedule-risk" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="critical-path-and-schedule-risk"><span class="header-section-number">C.9</span> Critical Path and Schedule Risk</h2>
+<p>See <a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>prob_net(nodes*, links*, distributions*)</code></td>
-<td>Data frames of nodes (id, label, group) and links (source, target, value); named list of distributions</td>
-<td>Graph object (list of nodes, links, distributions)</td>
-<td><a href="ch-network.html" class="quarto-xref"><span>Chapter 8</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/project_schedule.html"><code>project_schedule()</code></a></td>
+<td style="text-align: left;">Build a Project Schedule for Critical Path and Schedule Risk Analysis</td>
+<td style="text-align: left;"><code>activities</code>, <code>links = NULL</code>, <code>duration_dists = NULL</code>, <code>resources = NULL</code>, <code>productivity_dists = NULL</code>, <code>assignments = NULL</code>, <code>risks = NULL</code>, <code>cor_mat = NULL</code>, <code>start_date = NULL</code>, <code>time_unit = "periods"</code>, <code>risk_net = NULL</code>, <code>risk_effects = NULL</code>, <code>workdays = NULL</code>, <code>holidays = NULL</code></td>
 </tr>
 <tr class="even">
-<td><code>prob_net_sim(graph*, num_samples)</code></td>
-<td>Graph from <code>prob_net()</code>; number of simulations (default 10 000)</td>
-<td>Named list of sample vectors, one per node</td>
-<td><a href="ch-network.html" class="quarto-xref"><span>Chapter 8</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/schedule_update.html"><code>schedule_update()</code></a></td>
+<td style="text-align: left;">Update a Schedule with Progress</td>
+<td style="text-align: left;"><code>x</code>, <code>status</code>, <code>progress = NULL</code></td>
 </tr>
 <tr class="odd">
-<td><code>prob_net_learn(graph*, observations*, num_samples)</code></td>
-<td>Graph; named list of clamped observations e.g.&nbsp;<code>list(B = "No")</code>; sample count</td>
-<td>Named list of sample vectors with upstream nodes clamped</td>
-<td><a href="ch-network.html" class="quarto-xref"><span>Chapter 8</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/cpm.html"><code>cpm()</code></a></td>
+<td style="text-align: left;">Critical Path Method</td>
+<td style="text-align: left;"><code>x</code>, <code>level = FALSE</code></td>
 </tr>
 <tr class="even">
-<td><code>prob_net_update(graph*, remove_links, update_distributions)</code></td>
-<td>Graph; data frame of edges to remove; named list of replacement distributions</td>
-<td>Modified graph object</td>
-<td><a href="ch-network.html" class="quarto-xref"><span>Chapter 8</span></a></td>
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/sra.html"><code>sra()</code></a></td>
+<td style="text-align: left;">Schedule Risk Analysis</td>
+<td style="text-align: left;"><code>x</code>, <code>num_sims = 10000</code>, <code>level = FALSE</code>, <code>keep_samples = FALSE</code>, <code>grid_n = 100</code>, <code>importance = !level</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/sra_intervene.html"><code>sra_intervene()</code></a></td>
+<td style="text-align: left;">Compare Risk Responses on a Schedule</td>
+<td style="text-align: left;"><code>x</code>, <code>do</code>, <code>num_sims = 10000</code>, <code>level = FALSE</code>, <code>response_cost = 0</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/joint_confidence.html"><code>joint_confidence()</code></a></td>
+<td style="text-align: left;">Joint Cost and Schedule Confidence</td>
+<td style="text-align: left;"><code>x</code>, <code>finish = NULL</code>, <code>cost = NULL</code>, <code>confidence = 0.7</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Node distribution types</strong> (used in <code>distributions</code> list):</p>
+</section>
+<section id="ai-agents" class="level2" data-number="C.10">
+<h2 data-number="C.10" class="anchored" data-anchor-id="ai-agents"><span class="header-section-number">C.10</span> AI Agents</h2>
+<p>See <a href="ch-agent.html" class="quarto-xref"><span>Chapter 12</span></a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 25%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/pra_tools.html"><code>pra_tools()</code></a></td>
+<td style="text-align: left;">Create PRA Tool Definitions for LLM Agent</td>
+<td style="text-align: left;">none</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://paulgovan.github.io/PRA/reference/pra_mcp_server.html"><code>pra_mcp_server()</code></a></td>
+<td style="text-align: left;">Start a PRA MCP Server</td>
+<td style="text-align: left;">none</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="printing-summarizing-and-plotting" class="level2" data-number="C.11">
+<h2 data-number="C.11" class="anchored" data-anchor-id="printing-summarizing-and-plotting"><span class="header-section-number">C.11</span> Printing, Summarizing and Plotting</h2>
+<p>Results have <code>print()</code>, <code>summary()</code> and <code>plot()</code> methods. Three plot methods offer several views, chosen with <code>type</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Result of</th>
+<th>Views</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cpm()</code></td>
+<td><code>"gantt"</code>, <code>"network"</code></td>
+</tr>
+<tr class="even">
+<td><code>sra()</code></td>
+<td><code>"finish"</code>, <code>"cdf"</code>, <code>"gantt"</code>, <code>"tornado"</code>, <code>"cost"</code>, <code>"resources"</code>, <code>"network"</code></td>
+</tr>
+<tr class="odd">
+<td><code>sra_intervene()</code></td>
+<td><code>"finish"</code>, <code>"cost"</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="distribution-formats" class="level2" data-number="C.12">
+<h2 data-number="C.12" class="anchored" data-anchor-id="distribution-formats"><span class="header-section-number">C.12</span> Distribution Formats</h2>
+<p>Distributions are lists with a <code>type</code>. These work in <code>mcs()</code>, <code>sensitivity()</code>, the <code>duration_dists</code> of <code>project_schedule()</code>, and the nodes of <code>prob_net()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>,     <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">15</span>)       <span class="co"># minimum, most likely, maximum</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>,       <span class="at">a =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">15</span>)       <span class="co"># as triangular, less weight on extremes</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"uniform"</span>,    <span class="at">min =</span> <span class="dv">8</span>, <span class="at">max =</span> <span class="dv">12</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"lognormal"</span>,  <span class="at">meanlog =</span> <span class="dv">2</span>, <span class="at">sdlog =</span> <span class="fl">0.3</span>)    <span class="co"># of the logarithm</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>prob_net()</code> nodes have three further types:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>,     <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.3</span>))</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>,       <span class="at">mean =</span> <span class="dv">50000</span>, <span class="at">sd =</span> <span class="dv">10000</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>,   <span class="at">a =</span> <span class="dv">1</span>, <span class="at">b =</span> <span class="dv">2</span>, <span class="at">c =</span> <span class="dv">5</span>)      <span class="co"># also "pert"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>,  <span class="at">condition =</span> <span class="st">"A"</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">80000</span>, <span class="at">sd =</span> <span class="dv">20000</span>),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">50000</span>, <span class="at">sd =</span> <span class="dv">10000</span>))</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"aggregate"</span>,    <span class="at">nodes =</span> <span class="fu">c</span>(<span class="st">"F"</span>, <span class="st">"G"</span>, <span class="st">"H"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>,  <span class="at">condition =</span> <span class="st">"A"</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">80000</span>, <span class="at">sd =</span> <span class="dv">20000</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">50000</span>, <span class="at">sd =</span> <span class="dv">10000</span>))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"aggregate"</span>,    <span class="at">nodes =</span> <span class="fu">c</span>(<span class="st">"F"</span>, <span class="st">"G"</span>, <span class="st">"H"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="schedule-risk-analysis" class="level2" data-number="C.10">
-<h2 data-number="C.10" class="anchored" data-anchor-id="schedule-risk-analysis"><span class="header-section-number">C.10</span> Schedule Risk Analysis</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>project_schedule(activities*, links, duration_dists, resources, productivity_dists, assignments, risks, cor_mat, start_date, time_unit, risk_net, risk_effects, workdays, holidays)</code></td>
-<td>Activities (id, duration, fixed_cost, start_no_earlier, deadline); links (source, target, type, lag); resources (id, capacity, rate); assignments (activity, resource, units, work); risk register; optional <code>prob_net</code> with resource effects</td>
-<td>S3 object of class <code>pra_schedule</code></td>
-<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
-</tr>
-<tr class="even">
-<td><code>cpm(x*, level)</code></td>
-<td>Schedule; <code>level = TRUE</code> to respect resource capacity</td>
-<td>S3 object of class <code>cpm</code> with <code>$activities</code> (ES, EF, LS, LF, floats, critical), <code>$finish</code>, <code>$critical_path</code>, <code>$cost</code></td>
-<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>schedule_update(x*, status*, progress)</code></td>
-<td>Schedule; status time or date; data frame of started activities (activity, actual_start, actual_finish, remaining)</td>
-<td>The schedule, with only the remaining work left to reschedule</td>
-<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
-</tr>
-<tr class="even">
-<td><code>sra(x*, num_sims, level, keep_samples, grid_n, importance)</code></td>
-<td>Schedule; iterations (default 10 000); leveling flag</td>
-<td>S3 object of class <code>sra</code> with <code>$total_distribution</code>, <code>$percentiles</code>, <code>$activity_stats</code>, <code>$risk_stats</code>, <code>$risk_net_stats</code>, <code>$cost_curve</code>, <code>$resource_profile</code></td>
-<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>sra_intervene(x*, do*, num_sims, level, response_cost)</code></td>
-<td>Schedule with risks; named list of responses, each a list of risks and the values to force</td>
-<td>S3 object of class <code>sra_intervention</code> comparing finish and cost with the baseline</td>
-<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
-</tr>
-<tr class="even">
-<td><code>joint_confidence(x*, finish, cost, confidence)</code></td>
-<td>Result of <code>sra()</code>; targets, where <code>finish</code> may be a <code>Date</code> (default the deterministic plan); joint confidence level (default 0.70)</td>
-<td>S3 object of class <code>joint_confidence</code> with <code>$prob_finish</code>, <code>$prob_cost</code>, <code>$prob_joint</code>, <code>$pair</code>, <code>$frontier</code></td>
-<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>plot(x, type)</code></td>
-<td><code>type = "finish"</code>, <code>"cdf"</code>, <code>"gantt"</code>, <code>"tornado"</code>, <code>"cost"</code>, <code>"resources"</code> or <code>"network"</code> for <code>sra</code>; <code>"gantt"</code> or <code>"network"</code> for <code>cpm</code></td>
-<td>Base-graphics plot</td>
-<td><a href="ch-schedule.html" class="quarto-xref"><span>Chapter 9</span></a></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Risk effect format</strong> (used in <code>risk_effects</code>):</p>
+<section id="risk-effect-format" class="level2" data-number="C.13">
+<h2 data-number="C.13" class="anchored" data-anchor-id="risk-effect-format"><span class="header-section-number">C.13</span> Risk Effect Format</h2>
+<p>Used in the <code>risk_effects</code> of <code>project_schedule()</code> to connect a risk network to resources:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Labor"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"MEP subcontractor"</span>, <span class="st">"Finishing crew"</span>),</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">effect =</span> <span class="st">"productivity"</span>,                        <span class="co"># or "rate"</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>, <span class="at">a =</span> <span class="fl">0.7</span>, <span class="at">b =</span> <span class="fl">0.85</span>, <span class="at">c =</span> <span class="fl">0.95</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-</section>
-<section id="agentic-framework" class="level2" data-number="C.11">
-<h2 data-number="C.11" class="anchored" data-anchor-id="agentic-framework"><span class="header-section-number">C.11</span> Agentic Framework</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 23%">
-<col style="width: 33%">
-<col style="width: 21%">
-<col style="width: 21%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Function</th>
-<th>Key Arguments</th>
-<th>Returns</th>
-<th>Chapter</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>pra_tools()</code></td>
-<td>None</td>
-<td>List of <code>ellmer</code> tool definitions wrapping the PRA functions</td>
-<td><a href="ch-agent.html" class="quarto-xref"><span>Chapter 12</span></a></td>
-</tr>
-<tr class="even">
-<td><code>pra_mcp_server()</code></td>
-<td>None</td>
-<td>Starts MCP server; register with <code>claude mcp add</code></td>
-<td><a href="ch-agent.html" class="quarto-xref"><span>Chapter 12</span></a></td>
-</tr>
-</tbody>
-</table>
 
 
 <!-- -->
@@ -1624,155 +1574,129 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Quick Reference {#sec-ref}</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>A compact reference to every exported function in the <span class="in">`PRA`</span> package. Arguments marked <span class="in">`*`</span> are required; all others have defaults.</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Every function in the <span class="in">`PRA`</span> package, grouped by method. The tables are generated from the installed package when the book is built, so names and defaults always match the code. An argument shown without a default is required.</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Monte Carlo Simulation</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>Follow a function's link for its full help page, which describes each argument and the result. From R, <span class="in">`?mcs`</span> opens the same page.</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`mcs(num_sims*, task_dists*, cor_mat)`</span> <span class="pp">|</span> <span class="in">`num_sims`</span> number of simulations; <span class="in">`task_dists`</span> list of distribution specs; optional correlation matrix <span class="pp">|</span> S3 object of class <span class="in">`mcs`</span> with <span class="in">`$simulations`</span> matrix, <span class="in">`$total_distribution`</span>, percentiles <span class="pp">|</span> @sec-mcs <span class="pp">|</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`print.mcs(x)`</span> <span class="pp">|</span> <span class="in">`x`</span> an <span class="in">`mcs`</span> object <span class="pp">|</span> Console summary of P50/P80/P95 and task means <span class="pp">|</span> @sec-mcs <span class="pp">|</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>**Distribution spec format** (used by <span class="in">`mcs()`</span>, <span class="in">`sensitivity()`</span>, <span class="in">`smm()`</span>):</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>,     <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">15</span>)   <span class="co"># a=min, b=mode, c=max</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"uniform"</span>,    <span class="at">min =</span> <span class="dv">8</span>, <span class="at">max =</span> <span class="dv">12</span>)</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Second Moment Method</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`smm(mean*, var*, cor_mat)`</span> <span class="pp">|</span> Numeric vectors of task means and variances; optional correlation matrix <span class="pp">|</span> S3 object of class <span class="in">`smm`</span> with <span class="in">`$total_mean`</span>, <span class="in">`$total_var`</span>, <span class="in">`$total_sd`</span> <span class="pp">|</span> @sec-smm <span class="pp">|</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`print.smm(x)`</span> <span class="pp">|</span> <span class="in">`x`</span> an <span class="in">`smm`</span> object <span class="pp">|</span> Console summary of total mean, SD, and 95% CI <span class="pp">|</span> @sec-smm <span class="pp">|</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Sensitivity Analysis</span></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sensitivity(task_dists*, cor_mat)`</span> <span class="pp">|</span> Same distribution specs as <span class="in">`mcs()`</span>; optional correlation matrix <span class="pp">|</span> Named numeric vector of sensitivity indices (one per task) <span class="pp">|</span> @sec-sensitivity <span class="pp">|</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contingency &amp; Correlation</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`contingency(mcs_result*, phigh, pbase)`</span> <span class="pp">|</span> <span class="in">`mcs_result`</span> from <span class="in">`mcs()`</span>; <span class="in">`phigh`</span> target percentile (default 0.95); <span class="in">`pbase`</span> base percentile (default 0.50) <span class="pp">|</span> Numeric contingency reserve (phigh quantile minus pbase quantile) <span class="pp">|</span> @sec-mcs <span class="pp">|</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cor_matrix(num_samples, num_vars, dists*)`</span> <span class="pp">|</span> <span class="in">`dists`</span> list of sampling functions <span class="in">`function(n) ...`</span>; <span class="in">`num_samples`</span> (default 100); <span class="in">`num_vars`</span> (default 5) <span class="pp">|</span> Numeric correlation matrix <span class="pp">|</span> @sec-sensitivity <span class="pp">|</span></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="fu">## Earned Value Management</span></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>All EVM functions accept numeric scalars or vectors as noted.</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pv(bac*, schedule*, time_period*)`</span> <span class="pp">|</span> Budget at completion; cumulative schedule proportions; current period (1-based) <span class="pp">|</span> Planned Value <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ev(bac*, actual_per_complete*)`</span> <span class="pp">|</span> Budget at completion; fraction complete (0–1) <span class="pp">|</span> Earned Value <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ac(actual_costs*, time_period*, cumulative)`</span> <span class="pp">|</span> Vector of actual costs per period; current period; whether <span class="in">`actual_costs`</span> is already cumulative (default <span class="in">`TRUE`</span>) <span class="pp">|</span> Actual Cost <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sv(ev*, pv*)`</span> <span class="pp">|</span> Earned Value; Planned Value <span class="pp">|</span> Schedule Variance (EV − PV) <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cv(ev*, ac*)`</span> <span class="pp">|</span> Earned Value; Actual Cost <span class="pp">|</span> Cost Variance (EV − AC) <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`spi(ev*, pv*)`</span> <span class="pp">|</span> Earned Value; Planned Value <span class="pp">|</span> Schedule Performance Index (EV / PV) <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cpi(ev*, ac*)`</span> <span class="pp">|</span> Earned Value; Actual Cost <span class="pp">|</span> Cost Performance Index (EV / AC) <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`eac(bac*, method, cpi, ac, ev, spi)`</span> <span class="pp">|</span> BAC; <span class="in">`method`</span> = "typical" / "atypical" / "combined" (default "typical"); <span class="in">`cpi`</span> required for typical; <span class="in">`ac`</span>/<span class="in">`ev`</span> required for atypical; <span class="in">`cpi`</span>/<span class="in">`ac`</span>/<span class="in">`ev`</span>/<span class="in">`spi`</span> required for combined <span class="pp">|</span> Estimate at Completion <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`etc(bac*, ev*, cpi)`</span> <span class="pp">|</span> Budget at Completion; Earned Value; Cost Performance Index <span class="pp">|</span> Estimate to Complete <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`tcpi(bac*, ev*, ac*, target, eac)`</span> <span class="pp">|</span> BAC, EV, AC; <span class="in">`target`</span> = "bac" or "eac" (default "bac"); <span class="in">`eac`</span> required when <span class="in">`target = "eac"`</span> <span class="pp">|</span> To-Complete Performance Index <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`vac(bac*, eac*)`</span> <span class="pp">|</span> Budget at Completion; Estimate at Completion <span class="pp">|</span> Variance at Completion (BAC − EAC) <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`earned_schedule(schedule*, actual_per_complete*, time_period*)`</span> <span class="pp">|</span> Cumulative schedule proportions; fraction complete; current period <span class="pp">|</span> S3 object of class <span class="in">`earned_schedule`</span> with <span class="in">`$es`</span>, <span class="in">`$sv_t`</span>, <span class="in">`$spi_t`</span>, <span class="in">`$eac_t`</span> <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`earned_value(x*, at*, percent_complete*, actual_cost*)`</span> <span class="pp">|</span> Schedule or <span class="in">`cpm()`</span> result; status time or date; percent complete by activity; actual cost <span class="pp">|</span> S3 object of class <span class="in">`earned_value`</span> <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cost_baseline(x*, by)`</span> <span class="pp">|</span> Schedule or <span class="in">`cpm()`</span> result; time step <span class="pp">|</span> Data frame of planned cost over time <span class="pp">|</span> @sec-evm <span class="pp">|</span></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bayesian Risk</span></span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`risk_prob(causes*, given*, not_given*)`</span> <span class="pp">|</span> Vectors of prior probabilities, likelihoods if cause present/absent <span class="pp">|</span> Prior risk probability (scalar) <span class="pp">|</span> @sec-bayes <span class="pp">|</span></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`risk_post_prob(causes*, given*, not_given*, observed*)`</span> <span class="pp">|</span> Same as above plus <span class="in">`observed`</span> vector (1 = observed, 0 = not, NA = unknown) <span class="pp">|</span> Posterior risk probability after observations <span class="pp">|</span> @sec-bayes <span class="pp">|</span></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Curves</span></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`fit_sigmoidal(data*, x_col*, y_col*, model_type*)`</span> <span class="pp">|</span> <span class="in">`data`</span> a data frame; <span class="in">`x_col`</span>/<span class="in">`y_col`</span> column names as strings; <span class="in">`model_type`</span> = "logistic" / "gompertz" / "pearl" <span class="pp">|</span> Fitted <span class="in">`nls`</span> model object <span class="pp">|</span> @sec-sigmoidal <span class="pp">|</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`predict_sigmoidal(fit*, x_range*, model_type*, conf_level)`</span> <span class="pp">|</span> Object from <span class="in">`fit_sigmoidal()`</span>; new x values; model type; optional confidence level <span class="pp">|</span> Data frame of predictions (with confidence bounds if <span class="in">`conf_level`</span> set) <span class="pp">|</span> @sec-sigmoidal <span class="pp">|</span></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot_sigmoidal(fit*, data*, x_col*, y_col*, model_type*, conf_level)`</span> <span class="pp">|</span> Object from <span class="in">`fit_sigmoidal()`</span>; original data frame and column names; model type; optional confidence level <span class="pp">|</span> Plot of fitted curve with confidence band <span class="pp">|</span> @sec-sigmoidal <span class="pp">|</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(PRA)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions by method, with the chapter that covers each group. Anything the</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># package exports that is not listed here is printed under "Other".</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>groups <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Monte Carlo Simulation and Contingency"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-mcs"</span>, <span class="fu">c</span>(<span class="st">"mcs"</span>, <span class="st">"contingency"</span>)),</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Second Moment Method"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-smm"</span>, <span class="st">"smm"</span>),</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Sensitivity and Correlation"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-sensitivity"</span>, <span class="fu">c</span>(<span class="st">"sensitivity"</span>, <span class="st">"cor_matrix"</span>)),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Earned Value Management"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-evm"</span>, <span class="fu">c</span>(</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pv"</span>, <span class="st">"ev"</span>, <span class="st">"ac"</span>, <span class="st">"sv"</span>, <span class="st">"cv"</span>, <span class="st">"spi"</span>, <span class="st">"cpi"</span>, <span class="st">"eac"</span>, <span class="st">"etc"</span>, <span class="st">"vac"</span>, <span class="st">"tcpi"</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"earned_schedule"</span>, <span class="st">"earned_value"</span>, <span class="st">"cost_baseline"</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  )),</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Bayesian Risk"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-bayes"</span>, <span class="fu">c</span>(</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"risk_prob"</span>, <span class="st">"risk_post_prob"</span>, <span class="st">"cost_pdf"</span>, <span class="st">"cost_post_pdf"</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  )),</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Learning Curves"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-sigmoidal"</span>, <span class="fu">c</span>(</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fit_sigmoidal"</span>, <span class="st">"predict_sigmoidal"</span>, <span class="st">"plot_sigmoidal"</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  )),</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Design Structure Matrices"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-dsm"</span>, <span class="fu">c</span>(<span class="st">"parent_dsm"</span>, <span class="st">"grandparent_dsm"</span>)),</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Probabilistic Networks"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-network"</span>, <span class="fu">c</span>(</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"prob_net"</span>, <span class="st">"prob_net_sim"</span>, <span class="st">"prob_net_learn"</span>, <span class="st">"prob_net_update"</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  )),</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Critical Path and Schedule Risk"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-schedule"</span>, <span class="fu">c</span>(</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"project_schedule"</span>, <span class="st">"schedule_update"</span>, <span class="st">"cpm"</span>, <span class="st">"sra"</span>, <span class="st">"sra_intervene"</span>,</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"joint_confidence"</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  )),</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  <span class="st">"AI Agents"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"sec-agent"</span>, <span class="fu">c</span>(<span class="st">"pra_tools"</span>, <span class="st">"pra_mcp_server"</span>))</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>exported <span class="ot">&lt;-</span> <span class="fu">getNamespaceExports</span>(<span class="st">"PRA"</span>)</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>exported <span class="ot">&lt;-</span> <span class="fu">sort</span>(exported[<span class="sc">!</span><span class="fu">grepl</span>(<span class="st">"^(print|summary|plot|predict)</span><span class="sc">\\</span><span class="st">."</span>, exported)])</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>other <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(exported, <span class="fu">unlist</span>(<span class="fu">lapply</span>(groups, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="dv">2</span>)))</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(other) <span class="sc">&gt;</span> <span class="dv">0</span>) groups[[<span class="st">"Other"</span>]] <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="cn">NULL</span>, other)</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Help-page titles, keyed by function name.</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>help_pages <span class="ot">&lt;-</span> tools<span class="sc">::</span><span class="fu">Rd_db</span>(<span class="st">"PRA"</span>)</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>tag <span class="ot">&lt;-</span> <span class="cf">function</span>(rd, name) {</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  tags <span class="ot">&lt;-</span> <span class="fu">vapply</span>(rd, <span class="cf">function</span>(x) <span class="fu">attr</span>(x, <span class="st">"Rd_tag"</span>), <span class="fu">character</span>(<span class="dv">1</span>))</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">vapply</span>(rd[tags <span class="sc">==</span> name], <span class="cf">function</span>(x) <span class="fu">trimws</span>(<span class="fu">paste</span>(<span class="fu">unlist</span>(x), <span class="at">collapse =</span> <span class="st">""</span>)), <span class="fu">character</span>(<span class="dv">1</span>))</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>titles <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">unname</span>(help_pages), <span class="cf">function</span>(rd) {</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  alias <span class="ot">&lt;-</span> <span class="fu">tag</span>(rd, <span class="st">"</span><span class="sc">\\</span><span class="st">alias"</span>)</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">.$"</span>, <span class="st">""</span>, <span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">s+"</span>, <span class="st">" "</span>, <span class="fu">tag</span>(rd, <span class="st">"</span><span class="sc">\\</span><span class="st">title"</span>)[<span class="dv">1</span>]))</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  stats<span class="sc">::</span><span class="fu">setNames</span>(<span class="fu">rep</span>(title, <span class="fu">length</span>(alias)), alias)</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>show_args <span class="ot">&lt;-</span> <span class="cf">function</span>(f) {</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">formals</span>(<span class="fu">getExportedValue</span>(<span class="st">"PRA"</span>, f))</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(a) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="st">"none"</span>)</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>  text <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">names</span>(a), <span class="cf">function</span>(n) {</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>    default <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">deparse</span>(a[[n]]), <span class="at">collapse =</span> <span class="st">" "</span>)</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">nzchar</span>(default)) <span class="fu">paste</span>(n, <span class="st">"="</span>, default) <span class="cf">else</span> n</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>  }, <span class="fu">character</span>(<span class="dv">1</span>))</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste0</span>(<span class="st">"`"</span>, text, <span class="st">"`"</span>, <span class="at">collapse =</span> <span class="st">", "</span>)</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (g <span class="cf">in</span> <span class="fu">names</span>(groups)) {</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>  chapter <span class="ot">&lt;-</span> groups[[g]][[<span class="dv">1</span>]]</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>  fns <span class="ot">&lt;-</span> groups[[g]][[<span class="dv">2</span>]]</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n\n</span><span class="st">## "</span>, g, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(chapter)) <span class="fu">cat</span>(<span class="st">"See @"</span>, chapter, <span class="st">".</span><span class="sc">\n\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>  tab <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>    <span class="at">Function =</span> <span class="fu">sprintf</span>(<span class="st">"[`%s()`](https://paulgovan.github.io/PRA/reference/%s.html)"</span>, fns, fns),</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">Purpose =</span> <span class="fu">unname</span>(titles[fns]),</span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">Arguments =</span> <span class="fu">vapply</span>(fns, show_args, <span class="fu">character</span>(<span class="dv">1</span>))</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(knitr<span class="sc">::</span><span class="fu">kable</span>(tab, <span class="at">format =</span> <span class="st">"pipe"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">: {tbl-colwidths=</span><span class="sc">\"</span><span class="st">[37,25,38]</span><span class="sc">\"</span><span class="st">}</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## Printing, Summarizing and Plotting</span></span>
 <span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="fu">## Design Structure Matrices</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>Results have <span class="in">`print()`</span>, <span class="in">`summary()`</span> and <span class="in">`plot()`</span> methods. Three plot methods offer several views, chosen with <span class="in">`type`</span>:</span>
 <span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`parent_dsm(S*)`</span> <span class="pp">|</span> Resource-Task matrix S (resources × tasks, binary) <span class="pp">|</span> S3 object of class <span class="in">`dsm`</span> (<span class="in">`$type`</span> is <span class="in">`"parent"`</span>); <span class="in">`$matrix`</span> is tasks × tasks <span class="pp">|</span> @sec-dsm <span class="pp">|</span></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`grandparent_dsm(S*, R*)`</span> <span class="pp">|</span> Resource-Task matrix S; Risk-Resource matrix R (risks × resources, binary) <span class="pp">|</span> S3 object of class <span class="in">`dsm`</span> (<span class="in">`$type`</span> is <span class="in">`"grandparent"`</span>); <span class="in">`$matrix`</span> is tasks × tasks <span class="pp">|</span> @sec-dsm <span class="pp">|</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>Both constructors return an object of class <span class="in">`dsm`</span>, which has <span class="in">`print()`</span>, <span class="in">`summary()`</span> and <span class="in">`plot()`</span> methods.</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Probabilistic Networks</span></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`prob_net(nodes*, links*, distributions*)`</span> <span class="pp">|</span> Data frames of nodes (id, label, group) and links (source, target, value); named list of distributions <span class="pp">|</span> Graph object (list of nodes, links, distributions) <span class="pp">|</span> @sec-network <span class="pp">|</span></span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`prob_net_sim(graph*, num_samples)`</span> <span class="pp">|</span> Graph from <span class="in">`prob_net()`</span>; number of simulations (default 10 000) <span class="pp">|</span> Named list of sample vectors, one per node <span class="pp">|</span> @sec-network <span class="pp">|</span></span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`prob_net_learn(graph*, observations*, num_samples)`</span> <span class="pp">|</span> Graph; named list of clamped observations e.g. <span class="in">`list(B = "No")`</span>; sample count <span class="pp">|</span> Named list of sample vectors with upstream nodes clamped <span class="pp">|</span> @sec-network <span class="pp">|</span></span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`prob_net_update(graph*, remove_links, update_distributions)`</span> <span class="pp">|</span> Graph; data frame of edges to remove; named list of replacement distributions <span class="pp">|</span> Modified graph object <span class="pp">|</span> @sec-network <span class="pp">|</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Result of <span class="pp">|</span> Views <span class="pp">|</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----------|-------|</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cpm()`</span> <span class="pp">|</span> <span class="in">`"gantt"`</span>, <span class="in">`"network"`</span> <span class="pp">|</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra()`</span> <span class="pp">|</span> <span class="in">`"finish"`</span>, <span class="in">`"cdf"`</span>, <span class="in">`"gantt"`</span>, <span class="in">`"tornado"`</span>, <span class="in">`"cost"`</span>, <span class="in">`"resources"`</span>, <span class="in">`"network"`</span> <span class="pp">|</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra_intervene()`</span> <span class="pp">|</span> <span class="in">`"finish"`</span>, <span class="in">`"cost"`</span> <span class="pp">|</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## Distribution Formats</span></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>Distributions are lists with a <span class="in">`type`</span>. These work in <span class="in">`mcs()`</span>, <span class="in">`sensitivity()`</span>, the <span class="in">`duration_dists`</span> of <span class="in">`project_schedule()`</span>, and the nodes of <span class="in">`prob_net()`</span>:</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>,     <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">15</span>)       <span class="co"># minimum, most likely, maximum</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>,       <span class="at">a =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">15</span>)       <span class="co"># as triangular, less weight on extremes</span></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"uniform"</span>,    <span class="at">min =</span> <span class="dv">8</span>, <span class="at">max =</span> <span class="dv">12</span>)</span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"lognormal"</span>,  <span class="at">meanlog =</span> <span class="dv">2</span>, <span class="at">sdlog =</span> <span class="fl">0.3</span>)    <span class="co"># of the logarithm</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>**Node distribution types** (used in <span class="in">`distributions`</span> list):</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a><span class="in">`prob_net()`</span> nodes have three further types:</span>
 <span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
 <span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>,     <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.3</span>))</span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>,       <span class="at">mean =</span> <span class="dv">50000</span>, <span class="at">sd =</span> <span class="dv">10000</span>)</span>
-<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>,   <span class="at">a =</span> <span class="dv">1</span>, <span class="at">b =</span> <span class="dv">2</span>, <span class="at">c =</span> <span class="dv">5</span>)      <span class="co"># also "pert"</span></span>
-<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>,  <span class="at">condition =</span> <span class="st">"A"</span>,</span>
-<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>     <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">80000</span>, <span class="at">sd =</span> <span class="dv">20000</span>),</span>
-<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>     <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">50000</span>, <span class="at">sd =</span> <span class="dv">10000</span>))</span>
-<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"aggregate"</span>,    <span class="at">nodes =</span> <span class="fu">c</span>(<span class="st">"F"</span>, <span class="st">"G"</span>, <span class="st">"H"</span>))</span>
-<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>,  <span class="at">condition =</span> <span class="st">"A"</span>,</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>     <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">80000</span>, <span class="at">sd =</span> <span class="dv">20000</span>),</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a>     <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>, <span class="at">mean =</span> <span class="dv">50000</span>, <span class="at">sd =</span> <span class="dv">10000</span>))</span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">type =</span> <span class="st">"aggregate"</span>,    <span class="at">nodes =</span> <span class="fu">c</span>(<span class="st">"F"</span>, <span class="st">"G"</span>, <span class="st">"H"</span>))</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a><span class="fu">## Risk Effect Format</span></span>
 <span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>Used in the <span class="in">`risk_effects`</span> of <span class="in">`project_schedule()`</span> to connect a risk network to resources:</span>
 <span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Schedule Risk Analysis</span></span>
-<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`project_schedule(activities*, links, duration_dists, resources, productivity_dists, assignments, risks, cor_mat, start_date, time_unit, risk_net, risk_effects, workdays, holidays)`</span> <span class="pp">|</span> Activities (id, duration, fixed_cost, start_no_earlier, deadline); links (source, target, type, lag); resources (id, capacity, rate); assignments (activity, resource, units, work); risk register; optional <span class="in">`prob_net`</span> with resource effects <span class="pp">|</span> S3 object of class <span class="in">`pra_schedule`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cpm(x*, level)`</span> <span class="pp">|</span> Schedule; <span class="in">`level = TRUE`</span> to respect resource capacity <span class="pp">|</span> S3 object of class <span class="in">`cpm`</span> with <span class="in">`$activities`</span> (ES, EF, LS, LF, floats, critical), <span class="in">`$finish`</span>, <span class="in">`$critical_path`</span>, <span class="in">`$cost`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`schedule_update(x*, status*, progress)`</span> <span class="pp">|</span> Schedule; status time or date; data frame of started activities (activity, actual_start, actual_finish, remaining) <span class="pp">|</span> The schedule, with only the remaining work left to reschedule <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra(x*, num_sims, level, keep_samples, grid_n, importance)`</span> <span class="pp">|</span> Schedule; iterations (default 10 000); leveling flag <span class="pp">|</span> S3 object of class <span class="in">`sra`</span> with <span class="in">`$total_distribution`</span>, <span class="in">`$percentiles`</span>, <span class="in">`$activity_stats`</span>, <span class="in">`$risk_stats`</span>, <span class="in">`$risk_net_stats`</span>, <span class="in">`$cost_curve`</span>, <span class="in">`$resource_profile`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra_intervene(x*, do*, num_sims, level, response_cost)`</span> <span class="pp">|</span> Schedule with risks; named list of responses, each a list of risks and the values to force <span class="pp">|</span> S3 object of class <span class="in">`sra_intervention`</span> comparing finish and cost with the baseline <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`joint_confidence(x*, finish, cost, confidence)`</span> <span class="pp">|</span> Result of <span class="in">`sra()`</span>; targets, where <span class="in">`finish`</span> may be a <span class="in">`Date`</span> (default the deterministic plan); joint confidence level (default 0.70) <span class="pp">|</span> S3 object of class <span class="in">`joint_confidence`</span> with <span class="in">`$prob_finish`</span>, <span class="in">`$prob_cost`</span>, <span class="in">`$prob_joint`</span>, <span class="in">`$pair`</span>, <span class="in">`$frontier`</span> <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot(x, type)`</span> <span class="pp">|</span> <span class="in">`type = "finish"`</span>, <span class="in">`"cdf"`</span>, <span class="in">`"gantt"`</span>, <span class="in">`"tornado"`</span>, <span class="in">`"cost"`</span>, <span class="in">`"resources"`</span> or <span class="in">`"network"`</span> for <span class="in">`sra`</span>; <span class="in">`"gantt"`</span> or <span class="in">`"network"`</span> for <span class="in">`cpm`</span> <span class="pp">|</span> Base-graphics plot <span class="pp">|</span> @sec-schedule <span class="pp">|</span></span>
-<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>**Risk effect format** (used in <span class="in">`risk_effects`</span>):</span>
-<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Labor"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"MEP subcontractor"</span>, <span class="st">"Finishing crew"</span>),</span>
-<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>     <span class="at">effect =</span> <span class="st">"productivity"</span>,                        <span class="co"># or "rate"</span></span>
-<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>     <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>, <span class="at">a =</span> <span class="fl">0.7</span>, <span class="at">b =</span> <span class="fl">0.85</span>, <span class="at">c =</span> <span class="fl">0.95</span>))</span>
-<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a><span class="fu">## Agentic Framework</span></span>
-<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Key Arguments <span class="pp">|</span> Returns <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|--------------|---------|---------|</span></span>
-<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra_tools()`</span> <span class="pp">|</span> None <span class="pp">|</span> List of <span class="in">`ellmer`</span> tool definitions wrapping the PRA functions <span class="pp">|</span> @sec-agent <span class="pp">|</span></span>
-<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra_mcp_server()`</span> <span class="pp">|</span> None <span class="pp">|</span> Starts MCP server; register with <span class="in">`claude mcp add`</span> <span class="pp">|</span> @sec-agent <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Labor"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"MEP subcontractor"</span>, <span class="st">"Finishing crew"</span>),</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>     <span class="at">effect =</span> <span class="st">"productivity"</span>,                        <span class="co"># or "rate"</span></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>     <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>, <span class="at">a =</span> <span class="fl">0.7</span>, <span class="at">b =</span> <span class="fl">0.85</span>, <span class="at">c =</span> <span class="fl">0.95</span>))</span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

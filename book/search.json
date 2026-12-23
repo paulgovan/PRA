@@ -154,7 +154,7 @@
     "href": "intro.html#a-map-of-the-methods",
     "title": "1  Into the Unknown: An Introduction to Project Risk Analysis",
     "section": "1.4 A Map of the Methods",
-    "text": "1.4 A Map of the Methods\n\n1.4.1 Early Estimation\nWhen you are building the initial project estimate, you have distributions but no data yet. The Second Moment Method (Chapter Chapter 3) and Monte Carlo Simulation (Chapter Chapter 2) are your tools here. SMM is fast and analytical, giving you a mean and variance in seconds using only the mean and variance of each task. MCS is slower but more powerful, able to use any distribution shape and handling correlations between tasks.\n\n\n1.4.2 During Execution\nOnce the project is underway and you have actual cost and schedule data, Earned Value Management (Chapter Chapter 5) tracks how the project is performing against the plan. EVM’s performance indices (CPI, SPI) are early-warning signals: if your Cost Performance Index drops below 1.0 in period 3, you want to know what the final cost forecast looks like before it becomes a surprise in period 10.\n\n\n1.4.3 As Evidence Arrives\nBayesian Inference (Chapter Chapter 6) lets you update your risk estimates as you learn more about the project environment. Observed that a key supplier is struggling? Update your material cost distribution accordingly. This is particularly powerful in phased projects where information accumulates progressively.\n\n\n1.4.4 Understanding Structure\nDesign Structure Matrices (Chapter Chapter 10) and Probabilistic Networks (Chapter Chapter 8) address the question of why risks correlate. When two tasks both depend on the same crew, a labor shortage affects them both simultaneously. These methods make that structure explicit and quantifiable. Learning Curves (Chapter Chapter 7) capture a different kind of structure: how a team’s productivity evolves over time.\n\n\n1.4.5 Schedule Networks\nReal schedules are networks, not task lists: paths run in parallel and merge, work overlaps, and activities compete for the same crews. Schedule Risk Analysis (Chapter Chapter 9) runs the critical path method thousands of times with uncertain durations, productivity and risk events, levels shared resources, and shows which activities and risks actually drive the finish date.\n\n\n1.4.6 AI-Assisted Analysis\nChapter Chapter 12 introduces the PRA agentic layer: an MCP server that exposes every PRA function as a tool for AI agents like Claude Code, together with a set of Agent Skills that tell the agent when and how to use each one. Think of it as having a risk analyst on call who always has the EVM formulas at hand.",
+    "text": "1.4 A Map of the Methods\n\n1.4.1 Early Estimation\nWhen you are building the initial project estimate, you have distributions but no data yet. The Second Moment Method (Chapter Chapter 3) and Monte Carlo Simulation (Chapter Chapter 2) are your tools here. SMM is fast and analytical, giving you a mean and variance in seconds using only the mean and variance of each task. MCS is slower but more powerful, able to use any distribution shape and handling correlations between tasks.\n\n\n1.4.2 During Execution\nOnce the project is underway and you have actual cost and schedule data, Earned Value Management (Chapter Chapter 5) tracks how the project is performing against the plan. EVM’s performance indices (CPI, SPI) are early-warning signals: if your Cost Performance Index drops below 1.0 in period 3, you want to know what the final cost forecast looks like before it becomes a surprise in period 10.\n\n\n1.4.3 As Evidence Arrives\nBayesian Inference (Chapter Chapter 6) lets you update your risk estimates as you learn more about the project environment. Observed that a key supplier is struggling? Update your material cost distribution accordingly. This is particularly powerful in phased projects where information accumulates progressively.\n\n\n1.4.4 Understanding Structure\nDesign Structure Matrices (Chapter Chapter 10) and Probabilistic Networks (Chapter Chapter 8) address the question of why risks correlate. When two tasks both depend on the same crew, a labor shortage affects them both simultaneously. These methods make that structure explicit and quantifiable. Learning Curves (Chapter Chapter 7) capture a different kind of structure: how a team’s productivity evolves over time.\n\n\n1.4.5 Schedule Networks\nReal schedules are networks, not task lists: paths run in parallel and merge, work overlaps, and activities compete for the same crews. Schedule Risk Analysis (Chapter Chapter 9) runs the critical path method thousands of times with uncertain durations, productivity and risk events, levels shared resources, and shows which activities and risks actually drive the finish date.\n\n\n1.4.6 AI-Assisted Analysis\nChapter Chapter 12 introduces the PRA agentic layer: an MCP server that exposes PRA’s core analytical functions as tools for AI agents like Claude Code, together with a set of Agent Skills that tell the agent when and how to use each one. Think of it as having a risk analyst on call who always has the EVM formulas at hand.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Into the Unknown: An Introduction to Project Risk Analysis</span>"
     ]
@@ -204,7 +204,7 @@
     "href": "ch-mcs.html#example",
     "title": "2  Roll the Dice: Monte Carlo Simulation",
     "section": "2.2 Example",
-    "text": "2.2 Example\n\nlibrary(PRA)\nlibrary(ggplot2)\nset.seed(42)\n\nWe model a 3-task project (in weeks). Task A follows a normal distribution, Task B has a triangular distribution (optimistic/most-likely/pessimistic), and Task C is uniformly distributed.\n\nnum_simulations &lt;- 10000\ntask_distributions &lt;- list(\n  list(type = \"normal\", mean = 10, sd = 2),        # Task A\n  list(type = \"triangular\", a = 5, b = 10, c = 15), # Task B\n  list(type = \"uniform\", min = 8, max = 12)          # Task C\n)\n\n\n2.2.1 Correlation Matrix\nTasks often move together due to shared resources or external risks. The correlation matrix captures this. Values range from −1 (perfectly opposed) to +1 (perfectly aligned); 0 means independent. Here Tasks A and B have moderate positive correlation (0.5), meaning delays in one tend to coincide with delays in the other.\n\ncorrelation_matrix &lt;- matrix(c(\n  1.0, 0.5, 0.3,\n  0.5, 1.0, 0.4,\n  0.3, 0.4, 1.0\n), nrow = 3, byrow = TRUE)\n\n\n\n2.2.2 Run the Simulation\n\nresults &lt;- mcs(num_simulations, task_distributions, correlation_matrix)\n\n\ncat(\"Mean Total Duration:  \", round(results$total_mean, 2), \"weeks\\n\")\n\nMean Total Duration:   29.97 weeks\n\ncat(\"Variance of Duration: \", round(results$total_variance, 2), \"\\n\")\n\nVariance of Duration:  16.87 \n\ncat(\"Std Dev of Duration:  \", round(results$total_sd, 2), \"weeks\\n\")\n\nStd Dev of Duration:   4.11 weeks\n\n\n\n\n2.2.3 Distribution of Outcomes\nThe histogram below shows all 10,000 simulated total durations. The overlaid density curve reveals the shape of the distribution — notice the slight right skew from the triangular task.\n\nhist_data &lt;- results$total_distribution\n\nhist(hist_data,\n  breaks = 50, freq = FALSE,\n  main = \"Monte Carlo Simulation: Total Project Duration\",\n  xlab = \"Total Duration (weeks)\", col = \"steelblue\", border = \"white\"\n)\nlines(density(hist_data), col = \"tomato\", lwd = 2)\nabline(v = results$total_mean, col = \"black\", lty = 2, lwd = 1.5)\nlegend(\"topright\",\n  legend = c(\"Density\", paste0(\"Mean = \", round(results$total_mean, 1), \" wks\")),\n  col = c(\"tomato\", \"black\"), lty = c(1, 2), lwd = 2, bty = \"n\"\n)\n\n\n\n\nMonte Carlo simulation results showing the full distribution of possible total project durations.",
+    "text": "2.2 Example\n\nlibrary(PRA)\nlibrary(ggplot2)\nset.seed(42)\n\nWe model a 3-task project (in weeks). Task A follows a normal distribution, Task B has a triangular distribution (optimistic/most-likely/pessimistic), and Task C is uniformly distributed.\n\nnum_simulations &lt;- 10000\ntask_distributions &lt;- list(\n  list(type = \"normal\", mean = 10, sd = 2),        # Task A\n  list(type = \"triangular\", a = 5, b = 10, c = 15), # Task B\n  list(type = \"uniform\", min = 8, max = 12)          # Task C\n)\n\n\n2.2.1 Correlation Matrix\nTasks often move together due to shared resources or external risks. The correlation matrix captures this. Values range from −1 (perfectly opposed) to +1 (perfectly aligned); 0 means independent. Here Tasks A and B have moderate positive correlation (0.5), meaning delays in one tend to coincide with delays in the other.\n\ncorrelation_matrix &lt;- matrix(c(\n  1.0, 0.5, 0.3,\n  0.5, 1.0, 0.4,\n  0.3, 0.4, 1.0\n), nrow = 3, byrow = TRUE)\n\n\n\n2.2.2 Run the Simulation\n\nresults &lt;- mcs(num_simulations, task_distributions, correlation_matrix)\n\n\ncat(\"Mean Total Duration:  \", round(results$total_mean, 2), \"weeks\\n\")\n\nMean Total Duration:   29.97 weeks\n\ncat(\"Variance of Duration: \", round(results$total_variance, 2), \"\\n\")\n\nVariance of Duration:  16.87 \n\ncat(\"Std Dev of Duration:  \", round(results$total_sd, 2), \"weeks\\n\")\n\nStd Dev of Duration:   4.11 weeks\n\n\n\n\n2.2.3 Distribution of Outcomes\nThe histogram below shows all 10,000 simulated total durations. The overlaid density curve reveals the shape of the distribution. Notice that it is close to symmetric, because all three task distributions are. Real estimates usually have more room to run late than early, and that would stretch the right tail.\n\nhist_data &lt;- results$total_distribution\n\nhist(hist_data,\n  breaks = 50, freq = FALSE,\n  main = \"Monte Carlo Simulation: Total Project Duration\",\n  xlab = \"Total Duration (weeks)\", col = \"steelblue\", border = \"white\"\n)\nlines(density(hist_data), col = \"tomato\", lwd = 2)\nabline(v = results$total_mean, col = \"black\", lty = 2, lwd = 1.5)\nlegend(\"topright\",\n  legend = c(\"Density\", paste0(\"Mean = \", round(results$total_mean, 1), \" wks\")),\n  col = c(\"tomato\", \"black\"), lty = c(1, 2), lwd = 2, bty = \"n\"\n)\n\n\n\n\nMonte Carlo simulation results showing the full distribution of possible total project durations.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Roll the Dice: Monte Carlo Simulation</span>"
     ]
@@ -1134,7 +1134,7 @@
     "href": "ch-agent.html#how-pra-talks-to-ai-agents",
     "title": "12  Your AI Co-Pilot: Agentic Risk Analysis",
     "section": "",
-    "text": "An MCP server (pra_mcp_server()) that advertises each PRA function — Monte Carlo simulation, EVM, Bayesian risk, learning curves, DSM, and the rest — as a callable tool over the Model Context Protocol.\nAgent Skills — bundled SKILL.md files that document, in plain language, when to use each method, which tool to call, the argument format, and how to read the result.",
+    "text": "An MCP server (pra_mcp_server()) that advertises PRA’s core analytical functions — Monte Carlo simulation, EVM, Bayesian risk, learning curves, DSM, and the rest — as callable tools over the Model Context Protocol.\nAgent Skills — bundled SKILL.md files that document, in plain language, when to use each method, which tool to call, the argument format, and how to read the result.",
     "crumbs": [
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Your AI Co-Pilot: Agentic Risk Analysis</span>"
     ]
@@ -1379,18 +1379,18 @@
     "href": "appendix-ref.html",
     "title": "Appendix C — Quick Reference",
     "section": "",
-    "text": "C.1 Monte Carlo Simulation\nA compact reference to every exported function in the PRA package. Arguments marked * are required; all others have defaults.\nDistribution spec format (used by mcs(), sensitivity(), smm()):",
+    "text": "C.1 Monte Carlo Simulation and Contingency\nEvery function in the PRA package, grouped by method. The tables are generated from the installed package when the book is built, so names and defaults always match the code. An argument shown without a default is required.\nFollow a function’s link for its full help page, which describes each argument and the result. From R, ?mcs opens the same page.\nSee Chapter 2.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
     ]
   },
   {
-    "objectID": "appendix-ref.html#monte-carlo-simulation",
-    "href": "appendix-ref.html#monte-carlo-simulation",
+    "objectID": "appendix-ref.html#monte-carlo-simulation-and-contingency",
+    "href": "appendix-ref.html#monte-carlo-simulation-and-contingency",
     "title": "Appendix C — Quick Reference",
     "section": "",
-    "text": "Function\nKey Arguments\nReturns\nChapter\n\n\n\n\nmcs(num_sims*, task_dists*, cor_mat)\nnum_sims number of simulations; task_dists list of distribution specs; optional correlation matrix\nS3 object of class mcs with $simulations matrix, $total_distribution, percentiles\nChapter 2\n\n\nprint.mcs(x)\nx an mcs object\nConsole summary of P50/P80/P95 and task means\nChapter 2\n\n\n\n\nlist(type = \"normal\",     mean = 10, sd = 2)\nlist(type = \"triangular\", a = 5, b = 10, c = 15)   # a=min, b=mode, c=max\nlist(type = \"uniform\",    min = 8, max = 12)",
+    "text": "Function\nPurpose\nArguments\n\n\n\n\nmcs()\nMonte Carlo Simulation\nnum_sims, task_dists, cor_mat = NULL\n\n\ncontingency()\nContingency Calculation\nsims, phigh = 0.95, pbase = 0.5",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1401,29 +1401,18 @@
     "href": "appendix-ref.html#second-moment-method",
     "title": "Appendix C — Quick Reference",
     "section": "C.2 Second Moment Method",
-    "text": "C.2 Second Moment Method\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\nsmm(mean*, var*, cor_mat)\nNumeric vectors of task means and variances; optional correlation matrix\nS3 object of class smm with $total_mean, $total_var, $total_sd\nChapter 3\n\n\nprint.smm(x)\nx an smm object\nConsole summary of total mean, SD, and 95% CI\nChapter 3",
+    "text": "C.2 Second Moment Method\nSee Chapter 3.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\nsmm()\nSecond Moment Method Analysis\nmean, var, cor_mat = NULL",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
     ]
   },
   {
-    "objectID": "appendix-ref.html#sensitivity-analysis",
-    "href": "appendix-ref.html#sensitivity-analysis",
+    "objectID": "appendix-ref.html#sensitivity-and-correlation",
+    "href": "appendix-ref.html#sensitivity-and-correlation",
     "title": "Appendix C — Quick Reference",
-    "section": "C.3 Sensitivity Analysis",
-    "text": "C.3 Sensitivity Analysis\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\nsensitivity(task_dists*, cor_mat)\nSame distribution specs as mcs(); optional correlation matrix\nNamed numeric vector of sensitivity indices (one per task)\nChapter 4",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
-    ]
-  },
-  {
-    "objectID": "appendix-ref.html#contingency-correlation",
-    "href": "appendix-ref.html#contingency-correlation",
-    "title": "Appendix C — Quick Reference",
-    "section": "C.4 Contingency & Correlation",
-    "text": "C.4 Contingency & Correlation\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\ncontingency(mcs_result*, phigh, pbase)\nmcs_result from mcs(); phigh target percentile (default 0.95); pbase base percentile (default 0.50)\nNumeric contingency reserve (phigh quantile minus pbase quantile)\nChapter 2\n\n\ncor_matrix(num_samples, num_vars, dists*)\ndists list of sampling functions function(n) ...; num_samples (default 100); num_vars (default 5)\nNumeric correlation matrix\nChapter 4",
+    "section": "C.3 Sensitivity and Correlation",
+    "text": "C.3 Sensitivity and Correlation\nSee Chapter 4.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\nsensitivity()\nSensitivity Analysis\ntask_dists, cor_mat = NULL\n\n\ncor_matrix()\nGenerate Correlation Matrix from Random Samples\nnum_samples = 100, num_vars = 5, dists",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1433,8 +1422,8 @@
     "objectID": "appendix-ref.html#earned-value-management",
     "href": "appendix-ref.html#earned-value-management",
     "title": "Appendix C — Quick Reference",
-    "section": "C.5 Earned Value Management",
-    "text": "C.5 Earned Value Management\nAll EVM functions accept numeric scalars or vectors as noted.\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\npv(bac*, schedule*, time_period*)\nBudget at completion; cumulative schedule proportions; current period (1-based)\nPlanned Value\nChapter 5\n\n\nev(bac*, actual_per_complete*)\nBudget at completion; fraction complete (0–1)\nEarned Value\nChapter 5\n\n\nac(actual_costs*, time_period*, cumulative)\nVector of actual costs per period; current period; whether actual_costs is already cumulative (default TRUE)\nActual Cost\nChapter 5\n\n\nsv(ev*, pv*)\nEarned Value; Planned Value\nSchedule Variance (EV − PV)\nChapter 5\n\n\ncv(ev*, ac*)\nEarned Value; Actual Cost\nCost Variance (EV − AC)\nChapter 5\n\n\nspi(ev*, pv*)\nEarned Value; Planned Value\nSchedule Performance Index (EV / PV)\nChapter 5\n\n\ncpi(ev*, ac*)\nEarned Value; Actual Cost\nCost Performance Index (EV / AC)\nChapter 5\n\n\neac(bac*, method, cpi, ac, ev, spi)\nBAC; method = “typical” / “atypical” / “combined” (default “typical”); cpi required for typical; ac/ev required for atypical; cpi/ac/ev/spi required for combined\nEstimate at Completion\nChapter 5\n\n\netc(bac*, ev*, cpi)\nBudget at Completion; Earned Value; Cost Performance Index\nEstimate to Complete\nChapter 5\n\n\ntcpi(bac*, ev*, ac*, target, eac)\nBAC, EV, AC; target = “bac” or “eac” (default “bac”); eac required when target = \"eac\"\nTo-Complete Performance Index\nChapter 5\n\n\nvac(bac*, eac*)\nBudget at Completion; Estimate at Completion\nVariance at Completion (BAC − EAC)\nChapter 5\n\n\nearned_schedule(schedule*, actual_per_complete*, time_period*)\nCumulative schedule proportions; fraction complete; current period\nS3 object of class earned_schedule with $es, $sv_t, $spi_t, $eac_t\nChapter 5\n\n\nearned_value(x*, at*, percent_complete*, actual_cost*)\nSchedule or cpm() result; status time or date; percent complete by activity; actual cost\nS3 object of class earned_value\nChapter 5\n\n\ncost_baseline(x*, by)\nSchedule or cpm() result; time step\nData frame of planned cost over time\nChapter 5",
+    "section": "C.4 Earned Value Management",
+    "text": "C.4 Earned Value Management\nSee Chapter 5.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\npv()\nPlanned Value (PV)\nbac, schedule, time_period\n\n\nev()\nEarned Value (EV)\nbac, actual_per_complete\n\n\nac()\nActual Cost (AC)\nactual_costs, time_period, cumulative = TRUE\n\n\nsv()\nSchedule Variance (SV)\nev, pv\n\n\ncv()\nCost Variance (CV)\nev, ac\n\n\nspi()\nSchedule Performance Index (SPI)\nev, pv\n\n\ncpi()\nCost Performance Index (CPI)\nev, ac\n\n\neac()\nEstimate at Completion (EAC)\nbac, method = \"typical\", cpi = NULL, ac = NULL, ev = NULL, spi = NULL\n\n\netc()\nEstimate to Complete (ETC)\nbac, ev, cpi = NULL\n\n\nvac()\nVariance at Completion (VAC)\nbac, eac\n\n\ntcpi()\nTo-Complete Performance Index (TCPI)\nbac, ev, ac, target = \"bac\", eac = NULL\n\n\nearned_schedule()\nEarned Schedule\nschedule, actual_per_complete, time_period\n\n\nearned_value()\nEarned Value Management Against a Schedule Baseline\nx, at, percent_complete, actual_cost\n\n\ncost_baseline()\nCost Baseline of a Schedule\nx, by = 1",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1444,8 +1433,8 @@
     "objectID": "appendix-ref.html#bayesian-risk",
     "href": "appendix-ref.html#bayesian-risk",
     "title": "Appendix C — Quick Reference",
-    "section": "C.6 Bayesian Risk",
-    "text": "C.6 Bayesian Risk\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\nrisk_prob(causes*, given*, not_given*)\nVectors of prior probabilities, likelihoods if cause present/absent\nPrior risk probability (scalar)\nChapter 6\n\n\nrisk_post_prob(causes*, given*, not_given*, observed*)\nSame as above plus observed vector (1 = observed, 0 = not, NA = unknown)\nPosterior risk probability after observations\nChapter 6",
+    "section": "C.5 Bayesian Risk",
+    "text": "C.5 Bayesian Risk\nSee Chapter 6.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\nrisk_prob()\nBayesian Inference for Risk Probability\ncause_probs, risks_given_causes, risks_given_not_causes\n\n\nrisk_post_prob()\nPosterior Risk Probability\ncause_probs, risks_given_causes, risks_given_not_causes, observed_causes\n\n\ncost_pdf()\nCost Probability Density\nnum_sims, risk_probs, means_given_risks, sds_given_risks, base_cost = 0\n\n\ncost_post_pdf()\nPosterior Cost Probability Density\nnum_sims, observed_risks, means_given_risks, sds_given_risks, base_cost = 0, risk_probs = NULL",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1455,8 +1444,8 @@
     "objectID": "appendix-ref.html#learning-curves",
     "href": "appendix-ref.html#learning-curves",
     "title": "Appendix C — Quick Reference",
-    "section": "C.7 Learning Curves",
-    "text": "C.7 Learning Curves\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\nfit_sigmoidal(data*, x_col*, y_col*, model_type*)\ndata a data frame; x_col/y_col column names as strings; model_type = “logistic” / “gompertz” / “pearl”\nFitted nls model object\nChapter 7\n\n\npredict_sigmoidal(fit*, x_range*, model_type*, conf_level)\nObject from fit_sigmoidal(); new x values; model type; optional confidence level\nData frame of predictions (with confidence bounds if conf_level set)\nChapter 7\n\n\nplot_sigmoidal(fit*, data*, x_col*, y_col*, model_type*, conf_level)\nObject from fit_sigmoidal(); original data frame and column names; model type; optional confidence level\nPlot of fitted curve with confidence band\nChapter 7",
+    "section": "C.6 Learning Curves",
+    "text": "C.6 Learning Curves\nSee Chapter 7.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\nfit_sigmoidal()\nFit a Sigmoidal Model to Data\ndata, x_col, y_col, model_type\n\n\npredict_sigmoidal()\nPredict a Sigmoidal Function Using Fitted Model\nfit, x_range, model_type, conf_level = NULL\n\n\nplot_sigmoidal()\nPlot a Fitted Sigmoidal Model\nfit, data, x_col, y_col, model_type, conf_level = NULL, n_points = 100, main = NULL, xlab = NULL, ylab = NULL, line_col = \"red\", ci_col = \"lightblue\", pch = 16, ...",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1466,8 +1455,8 @@
     "objectID": "appendix-ref.html#design-structure-matrices",
     "href": "appendix-ref.html#design-structure-matrices",
     "title": "Appendix C — Quick Reference",
-    "section": "C.8 Design Structure Matrices",
-    "text": "C.8 Design Structure Matrices\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\nparent_dsm(S*)\nResource-Task matrix S (resources × tasks, binary)\nS3 object of class dsm ($type is \"parent\"); $matrix is tasks × tasks\nChapter 10\n\n\ngrandparent_dsm(S*, R*)\nResource-Task matrix S; Risk-Resource matrix R (risks × resources, binary)\nS3 object of class dsm ($type is \"grandparent\"); $matrix is tasks × tasks\nChapter 10\n\n\n\nBoth constructors return an object of class dsm, which has print(), summary() and plot() methods.",
+    "section": "C.7 Design Structure Matrices",
+    "text": "C.7 Design Structure Matrices\nSee Chapter 10.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\nparent_dsm()\nResource-based ‘Parent’ Design Structure Matrix (DSM)\nS\n\n\ngrandparent_dsm()\nRisk-based ‘Grandparent’ Design Structure Matrix (DSM)\nS, R",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1477,30 +1466,63 @@
     "objectID": "appendix-ref.html#probabilistic-networks",
     "href": "appendix-ref.html#probabilistic-networks",
     "title": "Appendix C — Quick Reference",
-    "section": "C.9 Probabilistic Networks",
-    "text": "C.9 Probabilistic Networks\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\nprob_net(nodes*, links*, distributions*)\nData frames of nodes (id, label, group) and links (source, target, value); named list of distributions\nGraph object (list of nodes, links, distributions)\nChapter 8\n\n\nprob_net_sim(graph*, num_samples)\nGraph from prob_net(); number of simulations (default 10 000)\nNamed list of sample vectors, one per node\nChapter 8\n\n\nprob_net_learn(graph*, observations*, num_samples)\nGraph; named list of clamped observations e.g. list(B = \"No\"); sample count\nNamed list of sample vectors with upstream nodes clamped\nChapter 8\n\n\nprob_net_update(graph*, remove_links, update_distributions)\nGraph; data frame of edges to remove; named list of replacement distributions\nModified graph object\nChapter 8\n\n\n\nNode distribution types (used in distributions list):\nlist(type = \"discrete\",     values = c(1, 0), probs = c(0.7, 0.3))\nlist(type = \"normal\",       mean = 50000, sd = 10000)\nlist(type = \"triangular\",   a = 1, b = 2, c = 5)      # also \"pert\"\nlist(type = \"conditional\",  condition = \"A\",\n     true_dist  = list(type = \"normal\", mean = 80000, sd = 20000),\n     false_dist = list(type = \"normal\", mean = 50000, sd = 10000))\nlist(type = \"aggregate\",    nodes = c(\"F\", \"G\", \"H\"))",
+    "section": "C.8 Probabilistic Networks",
+    "text": "C.8 Probabilistic Networks\nSee Chapter 8.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\nprob_net()\nProbabilistic Network of Project Risks\nnodes, links, distributions = NULL\n\n\nprob_net_sim()\nPerform Inference on a Probabilistic Network of Project Risks\nnetwork, num_samples = 1000\n\n\nprob_net_learn()\nPerform Bayesian Learning on a Probabilistic Network of Project Risks\nnetwork, observations = list(), num_samples = 1000\n\n\nprob_net_update()\nUpdate a Probabilistic Network of Project Risks\ngraph, add_links = NULL, remove_links = NULL, update_distributions = NULL",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
     ]
   },
   {
-    "objectID": "appendix-ref.html#schedule-risk-analysis",
-    "href": "appendix-ref.html#schedule-risk-analysis",
+    "objectID": "appendix-ref.html#critical-path-and-schedule-risk",
+    "href": "appendix-ref.html#critical-path-and-schedule-risk",
     "title": "Appendix C — Quick Reference",
-    "section": "C.10 Schedule Risk Analysis",
-    "text": "C.10 Schedule Risk Analysis\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\nproject_schedule(activities*, links, duration_dists, resources, productivity_dists, assignments, risks, cor_mat, start_date, time_unit, risk_net, risk_effects, workdays, holidays)\nActivities (id, duration, fixed_cost, start_no_earlier, deadline); links (source, target, type, lag); resources (id, capacity, rate); assignments (activity, resource, units, work); risk register; optional prob_net with resource effects\nS3 object of class pra_schedule\nChapter 9\n\n\ncpm(x*, level)\nSchedule; level = TRUE to respect resource capacity\nS3 object of class cpm with $activities (ES, EF, LS, LF, floats, critical), $finish, $critical_path, $cost\nChapter 9\n\n\nschedule_update(x*, status*, progress)\nSchedule; status time or date; data frame of started activities (activity, actual_start, actual_finish, remaining)\nThe schedule, with only the remaining work left to reschedule\nChapter 9\n\n\nsra(x*, num_sims, level, keep_samples, grid_n, importance)\nSchedule; iterations (default 10 000); leveling flag\nS3 object of class sra with $total_distribution, $percentiles, $activity_stats, $risk_stats, $risk_net_stats, $cost_curve, $resource_profile\nChapter 9\n\n\nsra_intervene(x*, do*, num_sims, level, response_cost)\nSchedule with risks; named list of responses, each a list of risks and the values to force\nS3 object of class sra_intervention comparing finish and cost with the baseline\nChapter 9\n\n\njoint_confidence(x*, finish, cost, confidence)\nResult of sra(); targets, where finish may be a Date (default the deterministic plan); joint confidence level (default 0.70)\nS3 object of class joint_confidence with $prob_finish, $prob_cost, $prob_joint, $pair, $frontier\nChapter 9\n\n\nplot(x, type)\ntype = \"finish\", \"cdf\", \"gantt\", \"tornado\", \"cost\", \"resources\" or \"network\" for sra; \"gantt\" or \"network\" for cpm\nBase-graphics plot\nChapter 9\n\n\n\nRisk effect format (used in risk_effects):\nlist(node = \"Labor\", resources = c(\"MEP subcontractor\", \"Finishing crew\"),\n     effect = \"productivity\",                        # or \"rate\"\n     magnitude = list(type = \"pert\", a = 0.7, b = 0.85, c = 0.95))",
+    "section": "C.9 Critical Path and Schedule Risk",
+    "text": "C.9 Critical Path and Schedule Risk\nSee Chapter 9.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\nproject_schedule()\nBuild a Project Schedule for Critical Path and Schedule Risk Analysis\nactivities, links = NULL, duration_dists = NULL, resources = NULL, productivity_dists = NULL, assignments = NULL, risks = NULL, cor_mat = NULL, start_date = NULL, time_unit = \"periods\", risk_net = NULL, risk_effects = NULL, workdays = NULL, holidays = NULL\n\n\nschedule_update()\nUpdate a Schedule with Progress\nx, status, progress = NULL\n\n\ncpm()\nCritical Path Method\nx, level = FALSE\n\n\nsra()\nSchedule Risk Analysis\nx, num_sims = 10000, level = FALSE, keep_samples = FALSE, grid_n = 100, importance = !level\n\n\nsra_intervene()\nCompare Risk Responses on a Schedule\nx, do, num_sims = 10000, level = FALSE, response_cost = 0\n\n\njoint_confidence()\nJoint Cost and Schedule Confidence\nx, finish = NULL, cost = NULL, confidence = 0.7",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
     ]
   },
   {
-    "objectID": "appendix-ref.html#agentic-framework",
-    "href": "appendix-ref.html#agentic-framework",
+    "objectID": "appendix-ref.html#ai-agents",
+    "href": "appendix-ref.html#ai-agents",
     "title": "Appendix C — Quick Reference",
-    "section": "C.11 Agentic Framework",
-    "text": "C.11 Agentic Framework\n\n\n\n\n\n\n\n\n\nFunction\nKey Arguments\nReturns\nChapter\n\n\n\n\npra_tools()\nNone\nList of ellmer tool definitions wrapping the PRA functions\nChapter 12\n\n\npra_mcp_server()\nNone\nStarts MCP server; register with claude mcp add\nChapter 12",
+    "section": "C.10 AI Agents",
+    "text": "C.10 AI Agents\nSee Chapter 12.\n\n\n\n\n\n\n\n\nFunction\nPurpose\nArguments\n\n\n\n\npra_tools()\nCreate PRA Tool Definitions for LLM Agent\nnone\n\n\npra_mcp_server()\nStart a PRA MCP Server\nnone",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
+    ]
+  },
+  {
+    "objectID": "appendix-ref.html#printing-summarizing-and-plotting",
+    "href": "appendix-ref.html#printing-summarizing-and-plotting",
+    "title": "Appendix C — Quick Reference",
+    "section": "C.11 Printing, Summarizing and Plotting",
+    "text": "C.11 Printing, Summarizing and Plotting\nResults have print(), summary() and plot() methods. Three plot methods offer several views, chosen with type:\n\n\n\n\n\n\n\nResult of\nViews\n\n\n\n\ncpm()\n\"gantt\", \"network\"\n\n\nsra()\n\"finish\", \"cdf\", \"gantt\", \"tornado\", \"cost\", \"resources\", \"network\"\n\n\nsra_intervene()\n\"finish\", \"cost\"",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
+    ]
+  },
+  {
+    "objectID": "appendix-ref.html#distribution-formats",
+    "href": "appendix-ref.html#distribution-formats",
+    "title": "Appendix C — Quick Reference",
+    "section": "C.12 Distribution Formats",
+    "text": "C.12 Distribution Formats\nDistributions are lists with a type. These work in mcs(), sensitivity(), the duration_dists of project_schedule(), and the nodes of prob_net():\nlist(type = \"normal\",     mean = 10, sd = 2)\nlist(type = \"triangular\", a = 5, b = 10, c = 15)       # minimum, most likely, maximum\nlist(type = \"pert\",       a = 5, b = 10, c = 15)       # as triangular, less weight on extremes\nlist(type = \"uniform\",    min = 8, max = 12)\nlist(type = \"lognormal\",  meanlog = 2, sdlog = 0.3)    # of the logarithm\nprob_net() nodes have three further types:\nlist(type = \"discrete\",     values = c(1, 0), probs = c(0.7, 0.3))\nlist(type = \"conditional\",  condition = \"A\",\n     true_dist  = list(type = \"normal\", mean = 80000, sd = 20000),\n     false_dist = list(type = \"normal\", mean = 50000, sd = 10000))\nlist(type = \"aggregate\",    nodes = c(\"F\", \"G\", \"H\"))",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
+    ]
+  },
+  {
+    "objectID": "appendix-ref.html#risk-effect-format",
+    "href": "appendix-ref.html#risk-effect-format",
+    "title": "Appendix C — Quick Reference",
+    "section": "C.13 Risk Effect Format",
+    "text": "C.13 Risk Effect Format\nUsed in the risk_effects of project_schedule() to connect a risk network to resources:\nlist(node = \"Labor\", resources = c(\"MEP subcontractor\", \"Finishing crew\"),\n     effect = \"productivity\",                        # or \"rate\"\n     magnitude = list(type = \"pert\", a = 0.7, b = 0.85, c = 0.95))",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Quick Reference</span>"
@@ -1676,7 +1698,7 @@
     "href": "appendix-solutions.html#second-moment-method-sec-smm",
     "title": "Appendix E — Exercise Solutions",
     "section": "E.3 Second Moment Method (Chapter 3)",
-    "text": "E.3 Second Moment Method (Chapter 3)\n\nE.3.1 Exercise 3 ★: Normality Check\nRun mcs() for the 3-task project and overlay the SMM normal distribution on the MCS histogram.\n\ntask_distributions &lt;- list(\n  list(type = \"normal\",     mean = 10, sd = 2),\n  list(type = \"triangular\", a = 5, b = 10, c = 15),\n  list(type = \"uniform\",    min = 8, max = 12)\n)\n\nsim_result &lt;- mcs(10000, task_distributions, diag(3))\n\nmeans &lt;- c(10, 10, 10)\nvars  &lt;- c(4,\n           (5^2 + 10^2 + 15^2 - 5*10 - 5*15 - 10*15) / 18,\n           (12 - 8)^2 / 12)\nsmm_result &lt;- smm(means, vars)\n\nhist(sim_result$total_distribution, breaks = 60, freq = FALSE,\n  main = \"MCS vs SMM Normal Approximation\",\n  xlab = \"Total Duration (weeks)\", col = \"steelblue\", border = \"white\")\ncurve(dnorm(x, mean = smm_result$total_mean, sd = smm_result$total_std),\n  add = TRUE, col = \"tomato\", lwd = 2)\nlegend(\"topright\", legend = c(\"MCS\", \"SMM normal\"),\n  fill = c(\"steelblue\", NA), lty = c(NA, 1),\n  col = c(\"steelblue\", \"tomato\"), lwd = c(NA, 2), bty = \"n\")\n\n\n\n\nSMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project; the slight right skew from Task B is the main deviation.\n\n\n\n\nNormality with exponential distributions. For exponential tasks, the normal approximation holds only moderately well for three tasks; the CLT needs more terms, or lighter tails. With \\(n = 10\\) exponential tasks the approximation is already quite good; with \\(n = 3\\) it will show excess right-skew. In that case, MCS gives the correct non-normal total.\n\n\n\nE.3.2 Exercise 5 ★: When to Trust SMM\nWrite a decision rule for choosing between SMM and Monte Carlo.\nDecision rule:\nUse the SMM when: - You have \\(\\geq 6\\) tasks and none dominates the others (variance contributions are roughly equal) - You need a quick result for a preliminary estimate or a stakeholder conversation - Tasks are approximately independent (no strong shared risks or resources) - You only need the mean, standard deviation, and a normal confidence interval, not the full shape of the distribution\nUse Monte Carlo when: - One or two tasks have dramatically higher variance than the others (the CLT does not apply well, as the distribution is skewed or heavy-tailed) - Tasks are correlated (MCS handles the full correlation structure; SMM ignores it by default) - You need the full distribution, not just mean ± 1.96σ, for non-normal reporting or stakeholder communication - You need to compute contingency reserves at specific non-standard percentiles\nThe SMM is a fast screening tool. If it suggests a comfortable schedule, Monte Carlo may not add much. If it shows large variance, Monte Carlo is worth running to see whether the tail is well-behaved or alarming.",
+    "text": "E.3 Second Moment Method (Chapter 3)\n\nE.3.1 Exercise 3 ★: Normality Check\nRun mcs() for the 3-task project and overlay the SMM normal distribution on the MCS histogram.\n\ntask_distributions &lt;- list(\n  list(type = \"normal\",     mean = 10, sd = 2),\n  list(type = \"triangular\", a = 5, b = 10, c = 15),\n  list(type = \"uniform\",    min = 8, max = 12)\n)\n\nsim_result &lt;- mcs(10000, task_distributions, diag(3))\n\nmeans &lt;- c(10, 10, 10)\nvars  &lt;- c(4,\n           (5^2 + 10^2 + 15^2 - 5*10 - 5*15 - 10*15) / 18,\n           (12 - 8)^2 / 12)\nsmm_result &lt;- smm(means, vars)\n\nhist(sim_result$total_distribution, breaks = 60, freq = FALSE,\n  main = \"MCS vs SMM Normal Approximation\",\n  xlab = \"Total Duration (weeks)\", col = \"steelblue\", border = \"white\")\ncurve(dnorm(x, mean = smm_result$total_mean, sd = smm_result$total_std),\n  add = TRUE, col = \"tomato\", lwd = 2)\nlegend(\"topright\", legend = c(\"MCS\", \"SMM normal\"),\n  fill = c(\"steelblue\", NA), lty = c(NA, 1),\n  col = c(\"steelblue\", \"tomato\"), lwd = c(NA, 2), bty = \"n\")\n\n\n\n\nSMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project because all three task distributions are symmetric.\n\n\n\n\nNormality with exponential distributions. For exponential tasks, the normal approximation holds only moderately well for three tasks; the CLT needs more terms, or lighter tails. With \\(n = 10\\) exponential tasks the approximation is already quite good; with \\(n = 3\\) it will show excess right-skew. In that case, MCS gives the correct non-normal total.\n\n\n\nE.3.2 Exercise 5 ★: When to Trust SMM\nWrite a decision rule for choosing between SMM and Monte Carlo.\nDecision rule:\nUse the SMM when: - You have \\(\\geq 6\\) tasks and none dominates the others (variance contributions are roughly equal) - You need a quick result for a preliminary estimate or a stakeholder conversation - Tasks are approximately independent (no strong shared risks or resources) - You only need the mean, standard deviation, and a normal confidence interval, not the full shape of the distribution\nUse Monte Carlo when: - One or two tasks have dramatically higher variance than the others (the CLT does not apply well, as the distribution is skewed or heavy-tailed) - Tasks are correlated (MCS handles the full correlation structure; SMM ignores it by default) - You need the full distribution, not just mean ± 1.96σ, for non-normal reporting or stakeholder communication - You need to compute contingency reserves at specific non-standard percentiles\nThe SMM is a fast screening tool. If it suggests a comfortable schedule, Monte Carlo may not add much. If it shows large variance, Monte Carlo is worth running to see whether the tail is well-behaved or alarming.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>E</span>  <span class='chapter-title'>Exercise Solutions</span>"

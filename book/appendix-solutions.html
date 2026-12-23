@@ -768,7 +768,7 @@ Sensitivity indices:</code></pre>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="appendix-solutions_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>SMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project; the slight right skew from Task B is the main deviation.</figcaption>
+<figcaption>SMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project because all three task distributions are symmetric.</figcaption>
 </figure>
 </div>
 </div>
@@ -2002,7 +2002,7 @@ after      0.3364                 0.4344698</code></pre>
 <span id="cb68-143"><a href="#cb68-143" aria-hidden="true" tabindex="-1"></a>*Run `mcs()` for the 3-task project and overlay the SMM normal distribution on the MCS histogram.*</span>
 <span id="cb68-144"><a href="#cb68-144" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb68-147"><a href="#cb68-147" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb68-148"><a href="#cb68-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "SMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project; the slight right skew from Task B is the main deviation."</span></span>
+<span id="cb68-148"><a href="#cb68-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "SMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project because all three task distributions are symmetric."</span></span>
 <span id="cb68-149"><a href="#cb68-149" aria-hidden="true" tabindex="-1"></a>task_distributions <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
 <span id="cb68-150"><a href="#cb68-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"normal"</span>,     <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">2</span>),</span>
 <span id="cb68-151"><a href="#cb68-151" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">15</span>),</span>
