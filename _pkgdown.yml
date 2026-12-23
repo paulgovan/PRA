@@ -22,6 +22,16 @@ articles:
   desc: Learn the basics by analyzing a small project from start to finish.
   contents:
   - get-started
+- title: How-to guides
+  navbar: How-to guides
+  desc: Steps for getting a specific job done.
+  contents:
+  - articles/howto-contingency
+  - articles/howto-calendar
+  - articles/howto-progress
+  - articles/howto-responses
+  - articles/howto-late
+  - articles/howto-claude
 - title: Worked examples and background
   navbar: Worked examples and background
   desc: Full analyses, with the reasoning and methods behind them.
