@@ -227,8 +227,8 @@ risk
 #> 52.82 59.31 64.19 66.64 
 #> Finish by date: P50 20 Apr 2028, P80 24 May 2028, P90 10 Jun 2028
 #> Cost percentiles:
-#>     10%     50%     80%     90% 
-#> 8450000 8926000 9339000 9578000 
+#>       10%       50%       80%       90% 
+#> 8,450,000 8,926,000 9,339,000 9,578,000 
 #> Most critical activities:
 #>  id criticality cruciality
 #>  T1           1      0.601
@@ -834,8 +834,8 @@ updated
 #> 47.48 51.06 53.82 55.24 
 #> Finish by date: P50 21 Feb 2028, P80 10 Mar 2028, P90 21 Mar 2028
 #> Cost percentiles:
-#>     10%     50%     80%     90% 
-#> 8465000 8929000 9321000 9546000 
+#>       10%       50%       80%       90% 
+#> 8,465,000 8,929,000 9,321,000 9,546,000 
 #> Most critical activities:
 #>  id criticality cruciality
 #>  T2       1.000      0.627

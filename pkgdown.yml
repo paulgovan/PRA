@@ -3,10 +3,16 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   get-started: get-started.html
+  articles/howto-calendar: howto-calendar.html
+  articles/howto-claude: howto-claude.html
+  articles/howto-contingency: howto-contingency.html
+  articles/howto-late: howto-late.html
+  articles/howto-progress: howto-progress.html
+  articles/howto-responses: howto-responses.html
   network: network.html
   pra: pra.html
   schedule-risk: schedule-risk.html
-last_built: 2026-12-23T02:26Z
+last_built: 2026-12-23T02:59Z
 urls:
   reference: https://paulgovan.github.io/PRA/reference
   article: https://paulgovan.github.io/PRA/articles

@@ -233,7 +233,10 @@ the same steps.
 - **If your tasks overlap or share crews**, adding up durations is not
   enough. See
   [`vignette("schedule-risk", package = "PRA")`](https://paulgovan.github.io/PRA/articles/schedule-risk.md).
-- **If your project has already started**, read about [earned value
-  management](https://paulgovan.github.io/PRA/book/ch-evm.html).
+- **If your project has already started**, see [how to update a schedule
+  with
+  progress](https://paulgovan.github.io/PRA/articles/howto-progress.html).
+- **To do something specific**, look through the [how-to
+  guides](https://paulgovan.github.io/PRA/articles/index.html).
 - **To look up a function**, use the
   [reference](https://paulgovan.github.io/PRA/reference/index.html).
