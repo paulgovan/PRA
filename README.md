@@ -127,7 +127,7 @@ to take around 30 time units, but could take as little as 20 or as much as 40 ti
 
 ### AI Agent Interface
 
-PRA exposes all of its analytical functions to AI agents through an MCP server.
+PRA exposes its core analytical functions to AI agents through an MCP server.
 Start it from an R session, or register it with an MCP-compatible client.
 
 **Register with Claude Code:**
@@ -159,11 +159,11 @@ list.files(system.file("skills", package = "PRA"))
 
 * **Learn:** the [Get started tutorial](https://paulgovan.github.io/PRA/articles/get-started.html), or `vignette("get-started", package = "PRA")`
 * **Get a job done:** how to [set a contingency](https://paulgovan.github.io/PRA/articles/howto-contingency.html), [add a calendar and deadlines](https://paulgovan.github.io/PRA/articles/howto-calendar.html), [update a schedule with progress](https://paulgovan.github.io/PRA/articles/howto-progress.html), [compare risk responses](https://paulgovan.github.io/PRA/articles/howto-responses.html), [report whether a project is late](https://paulgovan.github.io/PRA/articles/howto-late.html), or [connect PRA to Claude](https://paulgovan.github.io/PRA/articles/howto-claude.html)
-* **Understand:** the online book, [Project Risk Analysis: A Practical Guide](https://paulgovan.github.io/PRA/book/)
+* **Understand:** the online book, [Project Risk Analysis: A Practical Guide](https://paulgovan.github.io/PRA/book/), and [how PRA compares with other tools](https://paulgovan.github.io/PRA/articles/why-pra.html)
 * **See full analyses:** the [overview of every module](https://paulgovan.github.io/PRA/articles/pra.html), a [schedule risk case study](https://paulgovan.github.io/PRA/articles/schedule-risk.html), and [causal networks for a portfolio](https://paulgovan.github.io/PRA/articles/network.html)
 * **Look things up:** the [function reference](https://paulgovan.github.io/PRA/reference/index.html)
 
-This project was inspired by the book [Data Analysis for Engineering and Project Risk Managment](https://doi.org/10.1007/978-3-030-14251-3) by Ivan Damnjanovic and Ken Reinschmidt and is highly recommended.
+This project was inspired by the book [Data Analytics for Engineering and Construction Project Risk Management](https://doi.org/10.1007/978-3-030-14251-3) by Ivan Damnjanovic and Ken Reinschmidt and is highly recommended.
 
 ## Code of Conduct
 
