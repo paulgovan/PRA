@@ -60,13 +60,13 @@ summary(results)
 #> Monte Carlo Simulation Summary
 #> ------------------------------
 #> Simulations: 1,000 
-#> Total Mean: 19.98818 
-#> Total Variance: 5.357506 
-#> Total Standard Deviation: 2.314629 
-#> Coefficient of Variation: 0.1158 
-#> Range: 13.68415 to 26.18159 
+#> Total Mean: 20.00553 
+#> Total Variance: 5.801307 
+#> Total Standard Deviation: 2.40859 
+#> Coefficient of Variation: 0.1204 
+#> Range: 13.83729 to 27.07009 
 #> 
 #> Percentiles:
 #>       5%      10%      25%      50%      75%      90%      95% 
-#> 16.14694 16.95584 18.43670 19.94933 21.61680 23.09368 23.82941 
+#> 16.26856 17.00783 18.30635 19.89344 21.57651 23.26478 24.05725 
 ```

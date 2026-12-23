@@ -288,9 +288,46 @@ median (P50):</p>
 <span><span class="co">#&gt;      80% </span></span>
 <span><span class="co">#&gt; 4.871851</span></span></code></pre></div>
 <div class="section level3">
+<h3 id="on-time-and-on-budget">On time and on budget<a class="anchor" aria-label="anchor" href="#on-time-and-on-budget"></a>
+</h3>
+<p>Longer activities also cost more, so finish and cost move together.
+Each iteration simulates both, which gives the probability of meeting
+the date and the budget at once:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">jcl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/joint_confidence.html">joint_confidence</a></span><span class="op">(</span><span class="va">risk</span><span class="op">)</span></span>
+<span><span class="va">jcl</span></span>
+<span><span class="co">#&gt; Joint Cost and Schedule Confidence (resource-leveled) </span></span>
+<span><span class="co">#&gt; Iterations: 5,000 </span></span>
+<span><span class="co">#&gt; Finish within 53 weeks (06 Mar 2028): 10.8%</span></span>
+<span><span class="co">#&gt; Cost within 8,515,000: 14.1%</span></span>
+<span><span class="co">#&gt; Both together: 9.0%</span></span>
+<span><span class="co">#&gt; For 70% joint confidence: finish within 63.68 weeks (20 May 2028) and cost within 9,289,430 (each at P77)</span></span></code></pre></div>
+<p>The joint probability can never exceed the smaller of the two
+separate ones. In the same way, a P70 finish paired with a P70 cost
+gives less than 70% joint confidence, so the pair that does reach 70%
+sits at a higher percentile.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">jcl</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<img src="schedule-risk_files/figure-html/joint-plot-1.png" class="r-plt" alt="Simulated finish and cost, colored by which deterministic targets each iteration meets. The red line traces the finish and cost pairs with 70% joint confidence; the diamond is the balanced pair." width="672"><p class="caption">
+Simulated finish and cost, colored by which deterministic targets each
+iteration meets. The red line traces the finish and cost pairs with 70%
+joint confidence; the diamond is the balanced pair.
+</p>
+</div>
+<p>A later finish allows a tighter budget and the reverse, and every
+pair on the red line gives the same joint confidence. Pairs near the
+middle of the line are the useful ones (NASA, 2015): at the ends, one
+target is so loose that it protects nothing.</p>
+<p>The finish target can also be a calendar date:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/joint_confidence.html">joint_confidence</a></span><span class="op">(</span><span class="va">risk</span>, finish <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2028-05-01"</span><span class="op">)</span>, cost <span class="op">=</span> <span class="fl">9e6</span><span class="op">)</span><span class="op">$</span><span class="va">prob_joint</span></span>
+<span><span class="co">#&gt; [1] 0.5168</span></span></code></pre></div>
+</div>
+<div class="section level3">
 <h3 id="which-activities-drive-the-finish">Which activities drive the finish?<a class="anchor" aria-label="anchor" href="#which-activities-drive-the-finish"></a>
 </h3>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">risk</span><span class="op">)</span><span class="op">$</span><span class="va">activities</span></span>
 <span><span class="co">#&gt;   id mean_duration mean_finish finish_p90 criticality sensitivity cruciality</span></span>
 <span><span class="co">#&gt; 3 T3     17.346264    34.29191  40.150880      1.0000   0.7060928  0.7060928</span></span>
@@ -319,7 +356,7 @@ cruciality of zero.</li>
 <li>The <strong>schedule sensitivity index</strong> (SSI) is criticality
 × sd(duration) / sd(finish) (PMI, 2009).</li>
 </ul>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"gantt"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <img src="schedule-risk_files/figure-html/gantt-1.png" class="r-plt" alt="Deterministic bars shaded by criticality index, with P10-P90 finish whiskers and P50 ticks." width="672"><p class="caption">
@@ -327,14 +364,14 @@ Deterministic bars shaded by criticality index, with P10-P90 finish
 whiskers and P50 ticks.
 </p>
 </div>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"tornado"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <img src="schedule-risk_files/figure-html/tornado-1.png" class="r-plt" alt="Activities ranked by cruciality." width="672"><p class="caption">
 Activities ranked by cruciality.
 </p>
 </div>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"network"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <img src="schedule-risk_files/figure-html/crit-network-1.png" class="r-plt" alt="Network shaded by criticality index." width="672"><p class="caption">
@@ -349,7 +386,7 @@ Network shaded by criticality index.
 its stated probability. When it occurs, a sampled delay is added to
 every activity it affects, and its cost impact is added to project
 cost.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">risk</span><span class="op">$</span><span class="va">risk_stats</span></span>
 <span><span class="co">#&gt;                    id prob occurrence finish_impact cost_impact rank</span></span>
 <span><span class="co">#&gt; 1     Adverse weather 0.35     0.3520      4.572095    262732.7    1</span></span>
@@ -359,7 +396,7 @@ occurred minus the mean where it did not. Its cost impact is the same
 difference in total cost, so it includes the extra resource cost of the
 delay as well as the risk’s own cost. These impacts rank where risk
 responses pay off most:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"tornado"</span>, metric <span class="op">=</span> <span class="st">"risk"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <img src="schedule-risk_files/figure-html/risk-tornado-1.png" class="r-plt" alt="Risk events ranked by mean finish impact." width="672"><p class="caption">
@@ -406,7 +443,7 @@ precedence (black, with non-FS link types and lags).
 once, and because labor and supply share a root cause, bad news arrives
 in clusters. The model adds the causal network to the schedule built
 earlier:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">boom_net</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prob_net.html">prob_net</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Boom"</span>, <span class="st">"Labor"</span>, <span class="st">"Supply"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Boom"</span>, <span class="st">"Boom"</span><span class="op">)</span>, target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Labor"</span>, <span class="st">"Supply"</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -492,7 +529,7 @@ pressure at their overall probabilities (0.41 and 0.34) but drops the
 boom that links them. The causal queries ask what securing labor is
 worth: conditioning on no labor shortage, against intervening to prevent
 one.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">discrete</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"discrete"</span>, values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>,</span>
 <span>                             probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">p</span>, <span class="fl">1</span> <span class="op">-</span> <span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -579,7 +616,7 @@ used earlier compare iterations where a risk occurred with those where
 it did not, which is a conditional (seeing) comparison. The
 interventional effect of supply pressure compares runs with the risk
 forced on and forced off:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">do_on</span>  <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span><span class="fu">do_net</span><span class="op">(</span><span class="st">"Supply"</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">do_off</span> <span class="op">&lt;-</span> <span class="fu">run</span><span class="op">(</span><span class="fu">do_net</span><span class="op">(</span><span class="st">"Supply"</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">supply</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">stats</span><span class="op">)</span> <span class="op">{</span></span>
@@ -623,20 +660,20 @@ supply.</p>
 plus fixed cost plus its share of risk costs. It is spread over the
 activity’s dates in each iteration and accumulated into a cost S-curve
 band:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"cost"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <img src="schedule-risk_files/figure-html/cost-1.png" class="r-plt" alt="Cumulative cost: P50 line and P10-P90 band." width="672"><p class="caption">
 Cumulative cost: P50 line and P10-P90 band.
 </p>
 </div>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">risk</span><span class="op">$</span><span class="va">cost_percentiles</span></span>
 <span><span class="co">#&gt;     10%     50%     80%     90% </span></span>
 <span><span class="co">#&gt; 8450214 8926197 9338805 9577579</span></span></code></pre></div>
 <p>Resource usage is summarized the same way. With leveling, no
 iteration exceeds capacity:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"resources"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <img src="schedule-risk_files/figure-html/resource-usage-1.png" class="r-plt" alt="Resource usage against capacity." width="672"><p class="caption">
@@ -649,7 +686,7 @@ Resource usage against capacity.
 </h3>
 <p>Repeating the analysis without leveling prices the resource
 constraint in probabilistic terms:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2027</span><span class="op">)</span></span>
 <span><span class="va">free</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sra.html">sra</a></span><span class="op">(</span><span class="va">proj</span>, num_sims <span class="op">=</span> <span class="va">n_sims</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
@@ -692,6 +729,9 @@ Conference</em>, 160–173.</p>
 <p>Kolisch, R. (1996). Serial and parallel resource-constrained project
 scheduling methods revisited: Theory and computation. <em>European
 Journal of Operational Research</em>, 90(2), 320–333.</p>
+<p>National Aeronautics and Space Administration (2015). <em>NASA Cost
+Estimating Handbook, Version 4.0</em>, Appendix J: Joint Cost and
+Schedule Confidence Level (JCL) Analysis. NASA.</p>
 <p>Pearl, J. (2009). <em>Causality: Models, Reasoning, and
 Inference</em> (2nd ed.). Cambridge University Press.</p>
 <p>Project Management Institute (2009). <em>Practice Standard for

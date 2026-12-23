@@ -36,7 +36,8 @@ Agent Skills that tell an agent when and how to call each tool.
 - [Bayesian Methods](https://paulgovan.github.io/PRA/book/ch-bayes.html)
 - [Critical Path & Schedule Risk
   Analysis](https://paulgovan.github.io/PRA/articles/schedule-risk.html)
-  of resource-loaded schedules
+  of resource-loaded schedules, including joint cost and schedule
+  confidence
 
 ### AI Agent Integration
 

@@ -55,9 +55,9 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.</p>
 
 
 <dl><dt><strong>Monte Carlo Simulation</strong> (<code><a href="mcs.html">mcs()</a></code>)</dt>
-<dd><p>Propagates schedule or cost uncertainty through a triangular distribution
-model using <code>mc2d</code>. Returns an S3 object with <code>print</code>, <code>summary</code> and
-<code>plot</code> methods.</p></dd>
+<dd><p>Simulates total cost or duration from normal, triangular or uniform task
+distributions, optionally correlated. Returns an S3 object with <code>print</code>,
+<code>summary</code> and <code>plot</code> methods.</p></dd>
 
 <dt><strong>Second Moment Method</strong> (<code><a href="smm.html">smm()</a></code>)</dt>
 <dd><p>Analytical first- and second-moment propagation of uncertainty without
@@ -82,24 +82,27 @@ cumulative cost or progress data using nonlinear least squares
 (<code>minpack.lm</code>).</p></dd>
 
 <dt><strong>Bayesian Risk Inference</strong> (<code><a href="risk_prob.html">risk_prob()</a></code>, <code><a href="risk_post_prob.html">risk_post_prob()</a></code>)</dt>
-<dd><p>Beta-Binomial conjugate updating for risk event probabilities.</p></dd>
+<dd><p>Risk event probabilities from root causes combined with a noisy-OR, and
+their update once some causes are observed.</p></dd>
 
 <dt><strong>Correlation Matrices</strong> (<code><a href="cor_matrix.html">cor_matrix()</a></code>)</dt>
-<dd><p>Constructs valid positive-definite correlation matrices for use in
-multivariate simulations.</p></dd>
+<dd><p>Computes the sample correlation matrix of independent draws from the
+supplied distributions, as a near-independent baseline or test input. It
+does not estimate dependence between tasks.</p></dd>
 
 <dt><strong>Design Structure Matrix</strong> (<code><a href="parent_dsm.html">parent_dsm()</a></code>, <code><a href="grandparent_dsm.html">grandparent_dsm()</a></code>)</dt>
-<dd><p>Derives direct (parent) and indirect (grandparent) dependency structure
-matrices from a binary adjacency matrix. Returns an S3 object with
+<dd><p>Counts the resources (parent) or risks (grandparent) shared by each pair
+of tasks, from a resource-task matrix and, for the grandparent, a
+risk-resource matrix. Returns an S3 object with
 <code>print</code>, <code>summary</code> and <code>plot</code> methods.</p></dd>
 
 <dt><strong>Critical Path and Schedule Risk Analysis</strong> (<code><a href="project_schedule.html">project_schedule()</a></code>,
-<code><a href="cpm.html">cpm()</a></code>, <code><a href="sra.html">sra()</a></code>)</dt>
+<code><a href="cpm.html">cpm()</a></code>, <code><a href="sra.html">sra()</a></code>, <code><a href="joint_confidence.html">joint_confidence()</a></code>)</dt>
 <dd><p>Deterministic critical path method with FS/SS/FF/SF links and lags, and
 Monte Carlo schedule risk analysis of resource-loaded schedules:
 uncertain durations and resource productivity, discrete risk events,
 optional resource leveling, criticality and cruciality indices, cost
-S-curves and resource profiles. Each returns an S3 object with <code>print</code>,
+S-curves, resource profiles and joint cost and schedule confidence. Each returns an S3 object with <code>print</code>,
 <code>summary</code> and <code>plot</code> methods.</p></dd>
 
 <dt><strong>Probabilistic Networks</strong> (<code><a href="prob_net.html">prob_net()</a></code>, <code><a href="prob_net_sim.html">prob_net_sim()</a></code>,

@@ -34,11 +34,11 @@ proj <- project_schedule(
 print(sra(proj, num_sims = 500))
 #> Schedule Risk Analysis 
 #> Iterations: 500 
-#> Deterministic finish: 5 periods (P27) 
-#> Mean finish: 5.634 periods   SD: 0.8294 
+#> Deterministic finish: 5 periods (P23) 
+#> Mean finish: 5.683 periods   SD: 0.8406 
 #> Finish percentiles:
 #>   10%   50%   80%   90% 
-#> 4.640 5.526 6.383 6.859 
+#> 4.646 5.564 6.502 6.872 
 #> Most critical activities:
 #>  id criticality cruciality
 #>   A           1         NA

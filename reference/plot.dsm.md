@@ -37,3 +37,11 @@ plot(x, main = NULL, col = NULL, ...)
 ## Value
 
 Invisibly returns `x`.
+
+## Examples
+
+``` r
+S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
+colnames(S) <- c("Design", "Build", "Test")
+plot(parent_dsm(S))
+```

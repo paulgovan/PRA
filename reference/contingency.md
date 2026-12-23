@@ -15,8 +15,11 @@ contingency(sims, phigh = 0.95, pbase = 0.5)
 
 - sims:
 
-  List of results from a Monte Carlo simulation containing the total
-  project duration distribution.
+  Results of a Monte Carlo simulation from
+  [`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md) or
+  [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md), or any
+  list with a numeric `total_distribution` component holding the
+  simulated totals.
 
 - phigh:
 

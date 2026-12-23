@@ -38,9 +38,9 @@
     </div>
 
     <div class="section level2">
-      <h2 id="all-functions">All functions<a class="anchor" aria-label="anchor" href="#all-functions"></a></h2>
+      <h2 id="uncertainty-and-contingency">Uncertainty and contingency<a class="anchor" aria-label="anchor" href="#uncertainty-and-contingency"></a></h2>
 
-
+      <div class="section-desc"><p>Propagate task-level uncertainty to project totals, reserves and drivers.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -49,17 +49,17 @@
 
       <dl><dt>
 
-          <code><a href="ac.html">ac()</a></code>
+          <code><a href="mcs.html">mcs()</a></code>
 
         </dt>
-        <dd>Actual Cost (AC).</dd>
+        <dd>Monte Carlo Simulation.</dd>
 
         <dt>
 
-          <code><a href="building_project.html">building_project</a></code>
+          <code><a href="smm.html">smm()</a></code>
 
         </dt>
-        <dd>Mid-Rise Commercial Building Construction Project</dd>
+        <dd>Second Moment Method Analysis.</dd>
 
         <dt>
 
@@ -70,31 +70,33 @@
 
         <dt>
 
+          <code><a href="sensitivity.html">sensitivity()</a></code>
+
+        </dt>
+        <dd>Sensitivity Analysis.</dd>
+
+        <dt>
+
           <code><a href="cor_matrix.html">cor_matrix()</a></code>
 
         </dt>
         <dd>Generate Correlation Matrix from Random Samples.</dd>
+      </dl></div><div class="section level2">
+      <h2 id="critical-path-and-schedule-risk">Critical path and schedule risk<a class="anchor" aria-label="anchor" href="#critical-path-and-schedule-risk"></a></h2>
 
-        <dt>
+      <div class="section-desc"><p>Resource-loaded schedules, Monte Carlo schedule risk, and joint cost and schedule confidence.</p></div>
 
-          <code><a href="cost_pdf.html">cost_pdf()</a></code>
+      <dl></dl></div><div class="section level2">
 
-        </dt>
-        <dd>Cost Probability Density.</dd>
 
-        <dt>
 
-          <code><a href="cost_post_pdf.html">cost_post_pdf()</a></code>
 
-        </dt>
-        <dd>Posterior Cost Probability Density.</dd>
+      <dl><dt>
 
-        <dt>
-
-          <code><a href="cpi.html">cpi()</a></code>
+          <code><a href="project_schedule.html">project_schedule()</a></code>
 
         </dt>
-        <dd>Cost Performance Index (CPI).</dd>
+        <dd>Build a Project Schedule for Critical Path and Schedule Risk Analysis.</dd>
 
         <dt>
 
@@ -105,10 +107,75 @@
 
         <dt>
 
+          <code><a href="sra.html">sra()</a></code>
+
+        </dt>
+        <dd>Schedule Risk Analysis.</dd>
+
+        <dt>
+
+          <code><a href="joint_confidence.html">joint_confidence()</a></code>
+
+        </dt>
+        <dd>Joint Cost and Schedule Confidence.</dd>
+      </dl></div><div class="section level2">
+      <h2 id="earned-value-management">Earned value management<a class="anchor" aria-label="anchor" href="#earned-value-management"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="pv.html">pv()</a></code>
+
+        </dt>
+        <dd>Planned Value (PV).</dd>
+
+        <dt>
+
+          <code><a href="ev.html">ev()</a></code>
+
+        </dt>
+        <dd>Earned Value (EV).</dd>
+
+        <dt>
+
+          <code><a href="ac.html">ac()</a></code>
+
+        </dt>
+        <dd>Actual Cost (AC).</dd>
+
+        <dt>
+
+          <code><a href="sv.html">sv()</a></code>
+
+        </dt>
+        <dd>Schedule Variance (SV).</dd>
+
+        <dt>
+
           <code><a href="cv.html">cv()</a></code>
 
         </dt>
         <dd>Cost Variance (CV).</dd>
+
+        <dt>
+
+          <code><a href="spi.html">spi()</a></code>
+
+        </dt>
+        <dd>Schedule Performance Index (SPI).</dd>
+
+        <dt>
+
+          <code><a href="cpi.html">cpi()</a></code>
+
+        </dt>
+        <dd>Cost Performance Index (CPI).</dd>
 
         <dt>
 
@@ -126,12 +193,102 @@
 
         <dt>
 
-          <code><a href="ev.html">ev()</a></code>
+          <code><a href="vac.html">vac()</a></code>
 
         </dt>
-        <dd>Earned Value (EV).</dd>
+        <dd>Variance at Completion (VAC).</dd>
 
         <dt>
+
+          <code><a href="tcpi.html">tcpi()</a></code>
+
+        </dt>
+        <dd>To-Complete Performance Index (TCPI).</dd>
+      </dl></div><div class="section level2">
+      <h2 id="bayesian-risk">Bayesian risk<a class="anchor" aria-label="anchor" href="#bayesian-risk"></a></h2>
+
+      <div class="section-desc"><p>Risk probabilities and cost distributions, before and after evidence.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="risk_prob.html">risk_prob()</a></code>
+
+        </dt>
+        <dd>Bayesian Inference for Risk Probability.</dd>
+
+        <dt>
+
+          <code><a href="risk_post_prob.html">risk_post_prob()</a></code>
+
+        </dt>
+        <dd>Posterior Risk Probability.</dd>
+
+        <dt>
+
+          <code><a href="cost_pdf.html">cost_pdf()</a></code>
+
+        </dt>
+        <dd>Cost Probability Density.</dd>
+
+        <dt>
+
+          <code><a href="cost_post_pdf.html">cost_post_pdf()</a></code>
+
+        </dt>
+        <dd>Posterior Cost Probability Density.</dd>
+      </dl></div><div class="section level2">
+      <h2 id="probabilistic-networks">Probabilistic networks<a class="anchor" aria-label="anchor" href="#probabilistic-networks"></a></h2>
+
+      <div class="section-desc"><p>Causal networks of risks, resources and tasks.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="prob_net.html">prob_net()</a></code>
+
+        </dt>
+        <dd>Probabilistic Network of Project Risks.</dd>
+
+        <dt>
+
+          <code><a href="prob_net_sim.html">prob_net_sim()</a></code>
+
+        </dt>
+        <dd>Perform Inference on a Probabilistic Network of Project Risks.</dd>
+
+        <dt>
+
+          <code><a href="prob_net_learn.html">prob_net_learn()</a></code>
+
+        </dt>
+        <dd>Perform Bayesian Learning on a Probabilistic Network of Project Risks.</dd>
+
+        <dt>
+
+          <code><a href="prob_net_update.html">prob_net_update()</a></code>
+
+        </dt>
+        <dd>Update a Probabilistic Network of Project Risks.</dd>
+      </dl></div><div class="section level2">
+      <h2 id="learning-curves">Learning curves<a class="anchor" aria-label="anchor" href="#learning-curves"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="fit_sigmoidal.html">fit_sigmoidal()</a></code>
 
@@ -140,19 +297,28 @@
 
         <dt>
 
-          <code><a href="grandparent_dsm.html">grandparent_dsm()</a></code>
+          <code><a href="predict_sigmoidal.html">predict_sigmoidal()</a></code>
 
         </dt>
-        <dd>Risk-based 'Grandparent' Design Structure Matrix (DSM).</dd>
+        <dd>Predict a Sigmoidal Function Using Fitted Model.</dd>
 
         <dt>
 
-          <code><a href="mcs.html">mcs()</a></code>
+          <code><a href="plot_sigmoidal.html">plot_sigmoidal()</a></code>
 
         </dt>
-        <dd>Monte Carlo Simulation.</dd>
+        <dd>Plot a Fitted Sigmoidal Model.</dd>
+      </dl></div><div class="section level2">
+      <h2 id="design-structure-matrices">Design structure matrices<a class="anchor" aria-label="anchor" href="#design-structure-matrices"></a></h2>
 
-        <dt>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="parent_dsm.html">parent_dsm()</a></code>
 
@@ -161,68 +327,21 @@
 
         <dt>
 
-          <code><a href="plot.cpm.html">plot(<i>&lt;cpm&gt;</i>)</a></code>
+          <code><a href="grandparent_dsm.html">grandparent_dsm()</a></code>
 
         </dt>
-        <dd>Plot critical path method results.</dd>
+        <dd>Risk-based 'Grandparent' Design Structure Matrix (DSM).</dd>
+      </dl></div><div class="section level2">
+      <h2 id="ai-agent-integration">AI agent integration<a class="anchor" aria-label="anchor" href="#ai-agent-integration"></a></h2>
 
-        <dt>
 
-          <code><a href="plot.dsm.html">plot(<i>&lt;dsm&gt;</i>)</a></code>
 
-        </dt>
-        <dd>Plot a DSM heatmap.</dd>
+      <dl></dl></div><div class="section level2">
 
-        <dt>
 
-          <code><a href="plot.mcs.html">plot(<i>&lt;mcs&gt;</i>)</a></code>
 
-        </dt>
-        <dd>Plot Monte Carlo Simulation results.</dd>
 
-        <dt>
-
-          <code><a href="plot.pra_schedule.html">plot(<i>&lt;pra_schedule&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot a project schedule network.</dd>
-
-        <dt>
-
-          <code><a href="plot.pra_sigmoidal_fit.html">plot(<i>&lt;pra_sigmoidal_fit&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot a sigmoidal model fit.</dd>
-
-        <dt>
-
-          <code><a href="plot.prob_net.html">plot(<i>&lt;prob_net&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot a probabilistic network.</dd>
-
-        <dt>
-
-          <code><a href="plot.smm.html">plot(<i>&lt;smm&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot Second Moment Method results.</dd>
-
-        <dt>
-
-          <code><a href="plot.sra.html">plot(<i>&lt;sra&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot schedule risk analysis results.</dd>
-
-        <dt>
-
-          <code><a href="plot_sigmoidal.html">plot_sigmoidal()</a></code>
-
-        </dt>
-        <dd>Plot a Fitted Sigmoidal Model.</dd>
-
-        <dt>
+      <dl><dt>
 
           <code><a href="pra_mcp_server.html">pra_mcp_server()</a></code>
 
@@ -235,15 +354,33 @@
 
         </dt>
         <dd>Create PRA Tool Definitions for LLM Agent</dd>
+      </dl></div><div class="section level2">
+      <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a></h2>
 
-        <dt>
 
-          <code><a href="predict_sigmoidal.html">predict_sigmoidal()</a></code>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="building_project.html">building_project</a></code>
 
         </dt>
-        <dd>Predict a Sigmoidal Function Using Fitted Model.</dd>
+        <dd>Mid-Rise Commercial Building Construction Project</dd>
+      </dl></div><div class="section level2">
+      <h2 id="methods">Methods<a class="anchor" aria-label="anchor" href="#methods"></a></h2>
 
-        <dt>
+      <div class="section-desc"><p>Print, summary, plot and predict methods for the classes above.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="print.cpm.html">print(<i>&lt;cpm&gt;</i>)</a></code>
 
@@ -256,6 +393,13 @@
 
         </dt>
         <dd>Print a DSM object.</dd>
+
+        <dt>
+
+          <code><a href="print.joint_confidence.html">print(<i>&lt;joint_confidence&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print joint cost and schedule confidence.</dd>
 
         <dt>
 
@@ -315,6 +459,13 @@
 
         <dt>
 
+          <code><a href="print.summary.joint_confidence.html">print(<i>&lt;summary.joint_confidence&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print a joint cost and schedule confidence summary.</dd>
+
+        <dt>
+
           <code><a href="print.summary.mcs.html">print(<i>&lt;summary.mcs&gt;</i>)</a></code>
 
         </dt>
@@ -357,90 +508,6 @@
 
         <dt>
 
-          <code><a href="prob_net.html">prob_net()</a></code>
-
-        </dt>
-        <dd>Probabilistic Network of Project Risks.</dd>
-
-        <dt>
-
-          <code><a href="prob_net_learn.html">prob_net_learn()</a></code>
-
-        </dt>
-        <dd>Perform Bayesian Learning on a Probabilistic Network of Project Risks.</dd>
-
-        <dt>
-
-          <code><a href="prob_net_sim.html">prob_net_sim()</a></code>
-
-        </dt>
-        <dd>Perform Inference on a Probabilistic Network of Project Risks.</dd>
-
-        <dt>
-
-          <code><a href="prob_net_update.html">prob_net_update()</a></code>
-
-        </dt>
-        <dd>Update a Probabilistic Network of Project Risks.</dd>
-
-        <dt>
-
-          <code><a href="project_schedule.html">project_schedule()</a></code>
-
-        </dt>
-        <dd>Build a Project Schedule for Critical Path and Schedule Risk Analysis.</dd>
-
-        <dt>
-
-          <code><a href="pv.html">pv()</a></code>
-
-        </dt>
-        <dd>Planned Value (PV).</dd>
-
-        <dt>
-
-          <code><a href="risk_post_prob.html">risk_post_prob()</a></code>
-
-        </dt>
-        <dd>Posterior Risk Probability.</dd>
-
-        <dt>
-
-          <code><a href="risk_prob.html">risk_prob()</a></code>
-
-        </dt>
-        <dd>Bayesian Inference for Risk Probability.</dd>
-
-        <dt>
-
-          <code><a href="sensitivity.html">sensitivity()</a></code>
-
-        </dt>
-        <dd>Sensitivity Analysis.</dd>
-
-        <dt>
-
-          <code><a href="smm.html">smm()</a></code>
-
-        </dt>
-        <dd>Second Moment Method Analysis.</dd>
-
-        <dt>
-
-          <code><a href="spi.html">spi()</a></code>
-
-        </dt>
-        <dd>Schedule Performance Index (SPI).</dd>
-
-        <dt>
-
-          <code><a href="sra.html">sra()</a></code>
-
-        </dt>
-        <dd>Schedule Risk Analysis.</dd>
-
-        <dt>
-
           <code><a href="summary.cpm.html">summary(<i>&lt;cpm&gt;</i>)</a></code>
 
         </dt>
@@ -452,6 +519,13 @@
 
         </dt>
         <dd>Summarize a DSM object.</dd>
+
+        <dt>
+
+          <code><a href="summary.joint_confidence.html">summary(<i>&lt;joint_confidence&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Summarize joint cost and schedule confidence.</dd>
 
         <dt>
 
@@ -497,26 +571,90 @@
 
         <dt>
 
-          <code><a href="sv.html">sv()</a></code>
+          <code><a href="plot.cpm.html">plot(<i>&lt;cpm&gt;</i>)</a></code>
 
         </dt>
-        <dd>Schedule Variance (SV).</dd>
+        <dd>Plot critical path method results.</dd>
 
         <dt>
 
-          <code><a href="tcpi.html">tcpi()</a></code>
+          <code><a href="plot.dsm.html">plot(<i>&lt;dsm&gt;</i>)</a></code>
 
         </dt>
-        <dd>To-Complete Performance Index (TCPI).</dd>
+        <dd>Plot a DSM heatmap.</dd>
 
         <dt>
 
-          <code><a href="vac.html">vac()</a></code>
+          <code><a href="plot.joint_confidence.html">plot(<i>&lt;joint_confidence&gt;</i>)</a></code>
 
         </dt>
-        <dd>Variance at Completion (VAC).</dd>
+        <dd>Plot joint cost and schedule confidence.</dd>
+
+        <dt>
+
+          <code><a href="plot.mcs.html">plot(<i>&lt;mcs&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot Monte Carlo Simulation results.</dd>
+
+        <dt>
+
+          <code><a href="plot.pra_schedule.html">plot(<i>&lt;pra_schedule&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot a project schedule network.</dd>
+
+        <dt>
+
+          <code><a href="plot.pra_sigmoidal_fit.html">plot(<i>&lt;pra_sigmoidal_fit&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot a sigmoidal model fit.</dd>
+
+        <dt>
+
+          <code><a href="plot.prob_net.html">plot(<i>&lt;prob_net&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot a probabilistic network.</dd>
+
+        <dt>
+
+          <code><a href="plot.smm.html">plot(<i>&lt;smm&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot Second Moment Method results.</dd>
+
+        <dt>
+
+          <code><a href="plot.sra.html">plot(<i>&lt;sra&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot schedule risk analysis results.</dd>
+
+        <dt>
+
+          <code><a href="plot_sigmoidal.html">plot_sigmoidal()</a></code>
+
+        </dt>
+        <dd>Plot a Fitted Sigmoidal Model.</dd>
+
+        <dt>
+
+          <code><a href="predict.pra_sigmoidal_fit.html">predict(<i>&lt;pra_sigmoidal_fit&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Predict from a sigmoidal model fit.</dd>
+
+        <dt>
+
+          <code><a href="predict_sigmoidal.html">predict_sigmoidal()</a></code>
+
+        </dt>
+        <dd>Predict a Sigmoidal Function Using Fitted Model.</dd>
       </dl></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

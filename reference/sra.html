@@ -205,7 +205,9 @@ separately with a serial schedule-generation scheme whose cost grows with
 the square of the number of activities, so large leveled models may need
 fewer iterations.</p>
 <p>The returned object carries <code>total_distribution</code>, so <code><a href="contingency.html">contingency()</a></code>
-applies directly to schedule contingency.</p>
+applies directly to schedule contingency. Finish and cost are simulated
+together, so <code><a href="joint_confidence.html">joint_confidence()</a></code> gives the probability of meeting both a
+date and a budget.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

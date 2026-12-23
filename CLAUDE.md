@@ -8,8 +8,7 @@ with code in this repository.
 PRA (Project Risk Analysis) is an R package for quantitative project
 risk analysis. It provides methods for schedule/cost uncertainty
 analysis, earned value management, learning curves, Bayesian risk
-inference, and dependency structure matrices. Published on CRAN
-(v0.3.0).
+inference, and dependency structure matrices. Published on CRAN.
 
 ## Build & Development Commands
 
@@ -54,6 +53,7 @@ corresponding test file under `tests/testthat/`:
 | Project Schedule | `schedule.R` | [`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md) |
 | Critical Path Method | `cpm.R` | [`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md) |
 | Schedule Risk Analysis | `sra.R` | [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md) |
+| Joint Confidence | `joint.R` | [`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md) |
 
 Schedule internals: `schedule-engine.R` (vectorized CPM passes,
 serial-SGS leveling, driving-path trace, time-phasing), `dists.R`

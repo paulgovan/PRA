@@ -9,9 +9,9 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.
 - **Monte Carlo Simulation**
   ([`mcs()`](https://paulgovan.github.io/PRA/reference/mcs.md)):
 
-  Propagates schedule or cost uncertainty through a triangular
-  distribution model using `mc2d`. Returns an S3 object with `print`,
-  `summary` and `plot` methods.
+  Simulates total cost or duration from normal, triangular or uniform
+  task distributions, optionally correlated. Returns an S3 object with
+  `print`, `summary` and `plot` methods.
 
 - **Second Moment Method**
   ([`smm()`](https://paulgovan.github.io/PRA/reference/smm.md)):
@@ -60,33 +60,37 @@ Earned Value Management, Learning Curves, Bayesian Methods, and more.
   ([`risk_prob()`](https://paulgovan.github.io/PRA/reference/risk_prob.md),
   [`risk_post_prob()`](https://paulgovan.github.io/PRA/reference/risk_post_prob.md)):
 
-  Beta-Binomial conjugate updating for risk event probabilities.
+  Risk event probabilities from root causes combined with a noisy-OR,
+  and their update once some causes are observed.
 
 - **Correlation Matrices**
   ([`cor_matrix()`](https://paulgovan.github.io/PRA/reference/cor_matrix.md)):
 
-  Constructs valid positive-definite correlation matrices for use in
-  multivariate simulations.
+  Computes the sample correlation matrix of independent draws from the
+  supplied distributions, as a near-independent baseline or test input.
+  It does not estimate dependence between tasks.
 
 - **Design Structure Matrix**
   ([`parent_dsm()`](https://paulgovan.github.io/PRA/reference/parent_dsm.md),
   [`grandparent_dsm()`](https://paulgovan.github.io/PRA/reference/grandparent_dsm.md)):
 
-  Derives direct (parent) and indirect (grandparent) dependency
-  structure matrices from a binary adjacency matrix. Returns an S3
-  object with `print`, `summary` and `plot` methods.
+  Counts the resources (parent) or risks (grandparent) shared by each
+  pair of tasks, from a resource-task matrix and, for the grandparent, a
+  risk-resource matrix. Returns an S3 object with `print`, `summary` and
+  `plot` methods.
 
 - **Critical Path and Schedule Risk Analysis**
   ([`project_schedule()`](https://paulgovan.github.io/PRA/reference/project_schedule.md),
   [`cpm()`](https://paulgovan.github.io/PRA/reference/cpm.md),
-  [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md)):
+  [`sra()`](https://paulgovan.github.io/PRA/reference/sra.md),
+  [`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md)):
 
   Deterministic critical path method with FS/SS/FF/SF links and lags,
   and Monte Carlo schedule risk analysis of resource-loaded schedules:
   uncertain durations and resource productivity, discrete risk events,
   optional resource leveling, criticality and cruciality indices, cost
-  S-curves and resource profiles. Each returns an S3 object with
-  `print`, `summary` and `plot` methods.
+  S-curves, resource profiles and joint cost and schedule confidence.
+  Each returns an S3 object with `print`, `summary` and `plot` methods.
 
 - **Probabilistic Networks**
   ([`prob_net()`](https://paulgovan.github.io/PRA/reference/prob_net.md),

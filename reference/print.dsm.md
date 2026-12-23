@@ -26,3 +26,18 @@ print(x, ...)
 ## Value
 
 Invisibly returns `x`.
+
+## Examples
+
+``` r
+S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
+colnames(S) <- c("Design", "Build", "Test")
+print(parent_dsm(S))
+#> Resource-based 'Parent' Design Structure Matrix
+#> Tasks: 3  Resources: 2
+#> 
+#>        Design Build Test
+#> Design      1     1    0
+#> Build       1     2    1
+#> Test        0     1    1
+```

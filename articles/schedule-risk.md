@@ -262,6 +262,56 @@ contingency(risk, phigh = 0.80, pbase = 0.50)
 #> 4.871851
 ```
 
+### On time and on budget
+
+Longer activities also cost more, so finish and cost move together. Each
+iteration simulates both, which gives the probability of meeting the
+date and the budget at once:
+
+``` r
+
+jcl <- joint_confidence(risk)
+jcl
+#> Joint Cost and Schedule Confidence (resource-leveled) 
+#> Iterations: 5,000 
+#> Finish within 53 weeks (06 Mar 2028): 10.8%
+#> Cost within 8,515,000: 14.1%
+#> Both together: 9.0%
+#> For 70% joint confidence: finish within 63.68 weeks (20 May 2028) and cost within 9,289,430 (each at P77)
+```
+
+The joint probability can never exceed the smaller of the two separate
+ones. In the same way, a P70 finish paired with a P70 cost gives less
+than 70% joint confidence, so the pair that does reach 70% sits at a
+higher percentile.
+
+``` r
+
+plot(jcl)
+```
+
+![Simulated finish and cost, colored by which deterministic targets each
+iteration meets. The red line traces the finish and cost pairs with 70%
+joint confidence; the diamond is the balanced
+pair.](schedule-risk_files/figure-html/joint-plot-1.png)
+
+Simulated finish and cost, colored by which deterministic targets each
+iteration meets. The red line traces the finish and cost pairs with 70%
+joint confidence; the diamond is the balanced pair.
+
+A later finish allows a tighter budget and the reverse, and every pair
+on the red line gives the same joint confidence. Pairs near the middle
+of the line are the useful ones (NASA, 2015): at the ends, one target is
+so loose that it protects nothing.
+
+The finish target can also be a calendar date:
+
+``` r
+
+joint_confidence(risk, finish = as.Date("2028-05-01"), cost = 9e6)$prob_joint
+#> [1] 0.5168
+```
+
 ### Which activities drive the finish?
 
 ``` r
@@ -695,6 +745,10 @@ scheduling. *Proceedings of the Eastern Joint Computer Conference*,
 Kolisch, R. (1996). Serial and parallel resource-constrained project
 scheduling methods revisited: Theory and computation. *European Journal
 of Operational Research*, 90(2), 320–333.
+
+National Aeronautics and Space Administration (2015). *NASA Cost
+Estimating Handbook, Version 4.0*, Appendix J: Joint Cost and Schedule
+Confidence Level (JCL) Analysis. NASA.
 
 Pearl, J. (2009). *Causality: Models, Reasoning, and Inference* (2nd
 ed.). Cambridge University Press.

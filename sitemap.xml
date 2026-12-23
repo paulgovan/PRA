@@ -31,10 +31,12 @@
 <url><loc>https://paulgovan.github.io/PRA/reference/grandparent_dsm.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/html_result_table.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/index.html</loc></url>
+<url><loc>https://paulgovan.github.io/PRA/reference/joint_confidence.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/mcs.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/parent_dsm.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/plot.cpm.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/plot.dsm.html</loc></url>
+<url><loc>https://paulgovan.github.io/PRA/reference/plot.joint_confidence.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/plot.mcs.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/plot.pra_schedule.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/plot.pra_sigmoidal_fit.html</loc></url>
@@ -45,9 +47,11 @@
 <url><loc>https://paulgovan.github.io/PRA/reference/plot_to_html.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/pra_mcp_server.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/pra_tools.html</loc></url>
+<url><loc>https://paulgovan.github.io/PRA/reference/predict.pra_sigmoidal_fit.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/predict_sigmoidal.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.cpm.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.dsm.html</loc></url>
+<url><loc>https://paulgovan.github.io/PRA/reference/print.joint_confidence.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.mcs.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.pra_schedule.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.pra_sigmoidal_fit.html</loc></url>
@@ -56,6 +60,7 @@
 <url><loc>https://paulgovan.github.io/PRA/reference/print.sra.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.summary.cpm.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.summary.dsm.html</loc></url>
+<url><loc>https://paulgovan.github.io/PRA/reference/print.summary.joint_confidence.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.summary.mcs.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.summary.pra_schedule.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/print.summary.pra_sigmoidal_fit.html</loc></url>
@@ -77,6 +82,7 @@
 <url><loc>https://paulgovan.github.io/PRA/reference/sra.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/summary.cpm.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/summary.dsm.html</loc></url>
+<url><loc>https://paulgovan.github.io/PRA/reference/summary.joint_confidence.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/summary.mcs.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/summary.pra_schedule.html</loc></url>
 <url><loc>https://paulgovan.github.io/PRA/reference/summary.pra_sigmoidal_fit.html</loc></url>

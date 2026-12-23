@@ -43,7 +43,7 @@
 <p>This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.</p>
 <div class="section level2">
 <h2 id="package-overview">Package Overview<a class="anchor" aria-label="anchor" href="#package-overview"></a></h2>
-<p>PRA (Project Risk Analysis) is an R package for quantitative project risk analysis. It provides methods for schedule/cost uncertainty analysis, earned value management, learning curves, Bayesian risk inference, and dependency structure matrices. Published on CRAN (v0.3.0).</p>
+<p>PRA (Project Risk Analysis) is an R package for quantitative project risk analysis. It provides methods for schedule/cost uncertainty analysis, earned value management, learning curves, Bayesian risk inference, and dependency structure matrices. Published on CRAN.</p>
 </div>
 <div class="section level2">
 <h2 id="build--development-commands">Build &amp; Development Commands<a class="anchor" aria-label="anchor" href="#build--development-commands"></a></h2>
@@ -121,6 +121,9 @@
 </tr><tr><td>Schedule Risk Analysis</td>
 <td><code>sra.R</code></td>
 <td><code><a href="reference/sra.html">sra()</a></code></td>
+</tr><tr><td>Joint Confidence</td>
+<td><code>joint.R</code></td>
+<td><code><a href="reference/joint_confidence.html">joint_confidence()</a></code></td>
 </tr></tbody></table><p>Schedule internals: <code>schedule-engine.R</code> (vectorized CPM passes, serial-SGS leveling, driving-path trace, time-phasing), <code>dists.R</code> (distribution specs shared with <code><a href="reference/mcs.html">mcs()</a></code>), <code>schedule-plot.R</code> (plot methods; drawing primitives in <code>plot-utils.R</code>).</p>
 </div>
 <div class="section level2">

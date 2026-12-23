@@ -188,7 +188,10 @@ models may need fewer iterations.
 
 The returned object carries `total_distribution`, so
 [`contingency()`](https://paulgovan.github.io/PRA/reference/contingency.md)
-applies directly to schedule contingency.
+applies directly to schedule contingency. Finish and cost are simulated
+together, so
+[`joint_confidence()`](https://paulgovan.github.io/PRA/reference/joint_confidence.md)
+gives the probability of meeting both a date and a budget.
 
 ## References
 

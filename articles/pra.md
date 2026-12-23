@@ -1192,7 +1192,7 @@ dedicated resource to at least one of the three tasks.
 large-language-model (LLM) agents through the Model Context Protocol
 (MCP) ([Anthropic 2024](#ref-MCP2024)).
 [`pra_mcp_server()`](https://paulgovan.github.io/PRA/reference/pra_mcp_server.md)
-starts a server that advertises fourteen tools spanning Monte Carlo
+starts a server that advertises fifteen tools spanning Monte Carlo
 simulation, the second moment method, critical path and schedule risk
 analysis, contingency and sensitivity analysis, EVM, noisy-OR risk
 inference and updating, cost distributions, learning curves, and DSM, so
