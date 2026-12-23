@@ -597,6 +597,13 @@ sra <- function(x, num_sims = 10000, level = FALSE, keep_samples = FALSE,
 }
 
 
+# Internal: costs as named text with thousands separators, for print methods.
+sra_format_cost <- function(cost, digits) {
+  out <- format(signif(cost, digits), big.mark = ",", scientific = FALSE, trim = TRUE)
+  stats::setNames(out, names(cost))
+}
+
+
 #' Print schedule risk analysis results.
 #'
 #' @param x An object of class `"sra"`.
@@ -628,7 +635,7 @@ print.sra <- function(x, ...) {
   }
   if (any(x$cost_distribution != 0)) {
     cat("Cost percentiles:\n")
-    print(signif(x$cost_percentiles, 4))
+    print(sra_format_cost(x$cost_percentiles, 4), quote = FALSE)
   }
   top <- x$activity_stats[order(-x$activity_stats$criticality), ]
   top <- top[top$criticality > 0, c("id", "criticality", "cruciality")]
@@ -735,7 +742,7 @@ print.summary.sra <- function(x, ...) {
         sprintf(" (probability of meeting it: %.1f%%)", 100 * x$prob_deterministic_cost), "\n")
     cat("  Mean:", format(signif(x$cost$mean, 6), big.mark = ",", scientific = FALSE),
         "  SD:", format(signif(x$cost$sd, 6), big.mark = ",", scientific = FALSE), "\n")
-    print(signif(x$cost$percentiles, 6))
+    print(sra_format_cost(x$cost$percentiles, 6), quote = FALSE)
     cat(sprintf("\nProbability of meeting both deterministic finish and cost: %.1f%%\n",
                 100 * x$prob_deterministic_joint))
   }

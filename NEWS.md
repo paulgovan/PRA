@@ -70,6 +70,9 @@
   two-event risk register.
 - New vignettes: a short tutorial, `vignette("get-started", package = "PRA")`, and
   a case study, `vignette("schedule-risk", package = "PRA")`.
+- New how-to guides on the website: setting a contingency, calendars and deadlines,
+  progress updates, comparing risk responses, reporting lateness, and connecting PRA
+  to Claude.
 - `plot.prob_net()` now shares its layered layout with the schedule network
   plots; the drawing is unchanged.
 - `mcs()` and `sensitivity()` now validate every task distribution. Missing

@@ -1,0 +1,122 @@
+---
+title: "How to update a schedule with progress"
+output: rmarkdown::html_vignette
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2)
+library(PRA)
+```
+
+This guide shows you how to record what has happened so far and get a new forecast for
+the work that is left. You need PRA 0.8.0 or later (`packageVersion("PRA")`).
+
+## 1. Start from the original schedule
+
+```{r}
+library(PRA)
+
+activities <- data.frame(
+  id = c("Design", "Permits", "Foundations", "Building", "Landscaping"),
+  duration = c(15, 20, 20, 40, 15),
+  fixed_cost = c(30000, 5000, 60000, 180000, 25000)
+)
+links <- data.frame(
+  source = c("Design", "Permits", "Foundations", "Foundations"),
+  target = c("Permits", "Foundations", "Building", "Landscaping")
+)
+durations <- list(
+  Design      = list(type = "pert", a = 10, b = 15, c = 25),
+  Permits     = list(type = "pert", a = 10, b = 20, c = 60),
+  Foundations = list(type = "pert", a = 15, b = 20, c = 30),
+  Building    = list(type = "pert", a = 30, b = 40, c = 60),
+  Landscaping = list(type = "pert", a = 10, b = 15, c = 25)
+)
+```
+
+```{r}
+original <- project_schedule(
+  activities, links,
+  duration_dists = durations,
+  start_date = "2027-03-01",
+  time_unit = "days",
+  workdays = c("Mon", "Tue", "Wed", "Thu", "Fri")
+)
+```
+
+Keep this object. You will apply every update to it.
+
+## 2. List the activities that have started
+
+Make one row per started activity:
+
+* **If it is finished**, give `actual_start` and `actual_finish`.
+* **If it is in progress**, give `actual_start` and `remaining`, your best estimate of the
+  time still needed. Ask for this directly rather than working it out from the percent
+  complete.
+
+Leave out anything that has not started.
+
+```{r}
+progress <- data.frame(
+  activity = c("Design", "Permits"),
+  actual_start = c("2027-03-01", "2027-03-24"),
+  actual_finish = c("2027-03-23", NA),
+  remaining = c(NA, 18)
+)
+```
+
+## 3. Apply the update
+
+`status` is the last day the information covers:
+
+```{r}
+current <- schedule_update(original, status = as.Date("2027-04-09"), progress = progress)
+```
+
+## 4. Get the new forecast
+
+```{r}
+cpm(current)$activities[, c("id", "start_date", "finish_date", "total_float")]
+```
+
+```{r}
+set.seed(42)
+forecast <- sra(current)
+forecast
+```
+
+## 5. Compare it with the original
+
+```{r}
+set.seed(42)
+baseline <- sra(original)
+rbind(
+  original = baseline$percentiles,
+  current  = forecast$percentiles
+)
+```
+
+These are working days from the project start. In this example the P80 finish has slipped
+by about
+`r round(forecast$percentiles[["80%"]] - baseline$percentiles[["80%"]])` days.
+
+## At the next update
+
+Build a complete new `progress` table and apply it to `original` again. Each update
+replaces the last one, so include activities that finished in earlier periods.
+
+## If something looks wrong
+
+* **An activity started before its predecessor finished.** Enter it as it happened. It
+  continues from the status date, and its links no longer hold it back.
+* **The remaining work has become more or less uncertain.** The update scales the original
+  distribution to the remaining time. If that no longer fits, change the activity's entry
+  in `duration_dists`, rebuild the schedule and apply the update again.
+* **A risk can no longer happen.** Risks stop affecting activities once they are complete.
+  To retire one sooner, remove it from `risks` and rebuild the schedule.
+
+## See also
+
+* [How to report whether a project is late](howto-late.html)
+* `schedule_update()` for the full rules

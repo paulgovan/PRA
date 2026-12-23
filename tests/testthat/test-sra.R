@@ -477,3 +477,11 @@ test_that("risk-network effects work with leveling and are summarized", {
   expect_equal(nrow(s$risk_net), 3)
   expect_output(print(s), "Risk network nodes")
 })
+
+test_that("round costs are not printed in scientific notation", {
+  p <- project_schedule(data.frame(id = "A", duration = 3, fixed_cost = 300000))
+  s <- sra(p, num_sims = 20)
+  expect_output(print(s), "300,000", fixed = TRUE)
+  expect_output(print(summary(s)), "300,000", fixed = TRUE)
+  expect_false(any(grepl("e+", capture.output(print(s), print(summary(s))), fixed = TRUE)))
+})
