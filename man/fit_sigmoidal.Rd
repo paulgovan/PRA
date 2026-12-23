@@ -43,3 +43,6 @@ predictions_ci <- predict_sigmoidal(fit, seq(min(data$time), max(data$time),
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
 }
+\seealso{
+\code{\link[=predict_sigmoidal]{predict_sigmoidal()}} and \code{\link[=plot_sigmoidal]{plot_sigmoidal()}} to use the fit.
+}

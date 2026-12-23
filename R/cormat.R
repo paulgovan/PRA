@@ -83,6 +83,7 @@ validate_cor_mat <- function(cor_mat, num_tasks,
 #' @references
 #' Govan, Paul, and Ivan Damnjanovic. "The resource-based view on project risk management."
 #' Journal of construction engineering and management 142.9 (2016): 04016034.
+#' @seealso [mcs()], [smm()] and [sensitivity()], which accept a correlation matrix.
 #' @examples
 #' # List of probability distributions
 #' dists <- list(

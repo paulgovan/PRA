@@ -116,6 +116,9 @@ sra_check_do <- function(do, x, label) {
 #' @srrstats {G2.1} *Asserts the types of all inputs.*
 #' @srrstats {G2.13} *Implements checks for missing values.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
+#' @seealso [sra()] for the analysis without a response; [prob_net_update()] to
+#'   intervene on a network alone; the guide
+#'   [How to compare risk responses](https://paulgovan.github.io/PRA/articles/howto-responses.html).
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("A", "B", "C"), duration = c(5, 8, 4), fixed_cost = 1000),
@@ -385,6 +388,7 @@ print.summary.sra_intervention <- function(x, ...) {
 #' @param ... Additional arguments passed to [graphics::plot()].
 #' @return Invisibly returns `x`.
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [sra_intervene()].
 #' @examples
 #' proj <- project_schedule(data.frame(id = "A", duration = 5),
 #'   risks = list(list(id = "Rework", prob = 0.3, activities = "A",

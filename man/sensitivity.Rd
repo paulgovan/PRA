@@ -7,10 +7,8 @@
 sensitivity(task_dists, cor_mat = NULL)
 }
 \arguments{
-\item{task_dists}{A list of lists describing each task distribution. Each inner
-list should contain the type of distribution and its parameters. Supported distributions
-are "normal", "triangular", "uniform", "pert", and "lognormal", specified as in
-\code{\link[=mcs]{mcs()}}.}
+\item{task_dists}{A list with one distribution per task, as for \code{\link[=mcs]{mcs()}}. See
+\link{pra_distributions} for the types and their parameters.}
 
 \item{cor_mat}{The correlation matrix for the tasks (Optional). If provided, it
 should be a square matrix with dimensions equal to the number of tasks. If not
@@ -83,4 +81,8 @@ title("Sensitivity Analysis of Project Tasks (Independent)")
 \references{
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+}
+\seealso{
+\link{pra_distributions} for distribution formats; \code{\link[=mcs]{mcs()}} to simulate the
+total; \code{\link[=sra]{sra()}} for the drivers of a schedule network.
 }

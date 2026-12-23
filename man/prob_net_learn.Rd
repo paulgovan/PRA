@@ -23,8 +23,6 @@ still evolve in future versions.
 \details{
 This function updates a probabilistic network of project risks with observed values for certain nodes
 and then performs inference to generate posterior distributions for unobserved nodes.
-The function supports normal, uniform, lognormal, conditional continuous, conditional discrete, discrete,
-and aggregate (summation) node types.
 
 Conditioning is performed by rejection sampling: the network is simulated
 forward from its priors (as in \code{\link[=prob_net_sim]{prob_net_sim()}}) and only the draws whose
@@ -78,4 +76,8 @@ observations <- list(A = 1)
 updated_results <- prob_net_learn(graph, observations, num_samples = 1000)
 head(updated_results)
 
+}
+\seealso{
+\code{\link[=prob_net_update]{prob_net_update()}} for interventions; \code{\link[=prob_net_sim]{prob_net_sim()}} for simulation
+without evidence.
 }

@@ -33,5 +33,6 @@ Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
 }
 \seealso{
-\code{\link{eac}}, \code{\link{etc}}, \code{\link{tcpi}}
+\code{\link{eac}}, \code{\link{etc}}, \code{\link{tcpi}}.
+For the same measure from a project schedule, use \code{\link{earned_value}}.
 }

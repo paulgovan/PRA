@@ -67,3 +67,6 @@ print(result)
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
 }
+\seealso{
+\code{\link[=mcs]{mcs()}} for the full distribution of the total.
+}

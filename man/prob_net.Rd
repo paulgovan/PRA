@@ -13,18 +13,9 @@ with unique identifiers for each node.}
 \item{links}{A data frame containing the links of the graph. Must include columns \code{source}
 and \code{target} specifying the nodes that form each edge.}
 
-\item{distributions}{A named list where names correspond to node IDs and values specify
-discrete probabilities, continuous probability distributions, conditional distributions, or aggregate distributions.
-\itemize{
-\item "discrete": Specifies \code{values} and \code{probs}.
-\item "normal": Specifies \code{mean} and \code{sd}.
-\item "lognormal": Specifies \code{meanlog} and \code{sdlog}.
-\item "triangular" and "pert": Specify \code{a} (minimum), \code{b} (most likely) and \code{c} (maximum).
-\item "uniform": Specifies \code{min} and \code{max}.
-\item "conditional": Specifies a \code{condition} (a discrete or conditional node) and two distributions (\code{true_dist}, \code{false_dist}).
-The conditional distributions can themselves be discrete or continuous.
-\item "aggregate": Specifies \code{nodes} (a list of continuous node IDs to sum).
-}}
+\item{distributions}{A named list with one distribution per node, named by node id.
+Nodes can be discrete, continuous, conditional on another node, or the sum of other
+nodes. See \link{pra_distributions} for the types and their parameters.}
 }
 \value{
 An S3 object of class \code{"prob_net"}: a list with
@@ -74,4 +65,9 @@ distributions <- list(
 )
 graph <- prob_net(nodes, links, distributions = distributions)
 
+}
+\seealso{
+\link{pra_distributions} for distribution formats; \code{\link[=prob_net_sim]{prob_net_sim()}},
+\code{\link[=prob_net_learn]{prob_net_learn()}} and \code{\link[=prob_net_update]{prob_net_update()}} to use the network; \link{risk_effects} to
+connect it to a schedule.
 }

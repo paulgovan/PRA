@@ -61,3 +61,6 @@ dists <- list(
 )
 plot(prob_net(nodes, links, distributions = dists))
 }
+\seealso{
+\code{\link[=prob_net]{prob_net()}}.
+}

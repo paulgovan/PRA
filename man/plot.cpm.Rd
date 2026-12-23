@@ -32,3 +32,6 @@ res <- cpm(proj)
 plot(res)
 plot(res, type = "network")
 }
+\seealso{
+\code{\link[=cpm]{cpm()}}.
+}

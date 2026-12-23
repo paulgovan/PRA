@@ -26,6 +26,9 @@
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [mcs()] and [sra()], which supply the simulation; [joint_confidence()]
+#'   for a reserve on time and cost together; the guide
+#'   [How to set a schedule contingency](https://paulgovan.github.io/PRA/articles/howto-contingency.html).
 #' @examples
 #' # Set the number os simulations and the task distributions for a toy project.
 #' num_sims <- 10000

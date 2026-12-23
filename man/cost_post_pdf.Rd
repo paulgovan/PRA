@@ -70,3 +70,7 @@ hist(posterior_samples, breaks = 30, col = "skyblue", main = "Posterior Cost PDF
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
 }
+\seealso{
+\code{\link[=cost_pdf]{cost_pdf()}} for the cost before evidence; \code{\link[=risk_post_prob]{risk_post_prob()}} for the
+probability of a cause after it.
+}

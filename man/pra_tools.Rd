@@ -37,3 +37,6 @@ pra_mcp_server()
 }
 
 }
+\seealso{
+\code{\link[=pra_mcp_server]{pra_mcp_server()}} to serve these tools to an AI agent.
+}

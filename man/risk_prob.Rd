@@ -40,3 +40,7 @@ print(risk_prob_value)
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
 }
+\seealso{
+\code{\link[=risk_post_prob]{risk_post_prob()}} to update a cause from an observed risk; \code{\link[=cost_pdf]{cost_pdf()}}
+for the cost of several risks; \code{\link[=prob_net]{prob_net()}} for larger causal models.
+}

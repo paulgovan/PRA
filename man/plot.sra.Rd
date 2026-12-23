@@ -75,3 +75,6 @@ plot(res, type = "cost")
 plot(res, type = "resources")
 plot(res, type = "network")
 }
+\seealso{
+\code{\link[=sra]{sra()}} and \link{sra_measures}.
+}

@@ -249,6 +249,7 @@ es_plot <- function(time, value, es, at, ev, main, xlab, ylab, axis_fn = NULL,
 #' @param ... Additional arguments passed to [graphics::plot()].
 #' @return Invisibly returns `x`.
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [earned_schedule()].
 #' @examples
 #' plot(earned_schedule(c(0.2, 0.5, 0.8, 1), 0.4, 2))
 #' @export
@@ -319,6 +320,7 @@ ev_planned <- function(b, times) {
 #'   [earned_schedule()] as `schedule`.
 #' @srrstats {G1.4} *Software uses roxygen2 to document all functions.*
 #' @srrstats {G2.1} *Asserts the types of all inputs.*
+#' @seealso [earned_value()], which measures progress against this baseline.
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("A", "B"), duration = c(4, 6), fixed_cost = c(1000, 3000)),
@@ -396,6 +398,10 @@ cost_baseline <- function(x, by = 1) {
 #' @srrstats {G2.1} *Asserts the types of all inputs.*
 #' @srrstats {G2.13} *Implements checks for NA values.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
+#' @seealso [cost_baseline()] for the plan it is measured against;
+#'   [earned_schedule()] when only period totals are available; [schedule_update()] to
+#'   forecast the remaining work; the guide
+#'   [How to report whether a project is late](https://paulgovan.github.io/PRA/articles/howto-late.html).
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("Design", "Build", "Test"), duration = c(4, 8, 3),
@@ -570,6 +576,7 @@ print.summary.earned_value <- function(x, ...) {
 #' @param ... Additional arguments passed to [graphics::plot()].
 #' @return Invisibly returns `x`.
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [earned_value()].
 #' @examples
 #' proj <- project_schedule(data.frame(id = "A", duration = 10, fixed_cost = 500))
 #' plot(earned_value(proj, at = 5, percent_complete = c(A = 0.4), actual_cost = 250))

@@ -20,8 +20,7 @@ still evolve in future versions.
 }
 \details{
 This function performs inference on a probabilistic network of project risks by simulating random samples
-from the distribution of each node. The function supports normal, uniform, lognormal, discrete, conditional distributions,
-and aggregate nodes that sum the values of specified continuous nodes.
+from the distribution of each node.
 
 Aggregate nodes are computed as the sum of values from the specified continuous nodes.
 Conditional nodes depend on a discrete conditional node; if the condition is true (value = 1),
@@ -63,4 +62,8 @@ graph <- prob_net(nodes, links, distributions = distributions)
 simulation_results <- prob_net_sim(graph, num_samples = 1000)
 head(simulation_results)
 
+}
+\seealso{
+\code{\link[=prob_net]{prob_net()}} to build the network; \code{\link[=prob_net_learn]{prob_net_learn()}} to condition on
+observations; \code{\link[=prob_net_update]{prob_net_update()}} to change it.
 }

@@ -24,3 +24,6 @@ time, and the schedule variance as the horizontal distance back to the plan.
 proj <- project_schedule(data.frame(id = "A", duration = 10, fixed_cost = 500))
 plot(earned_value(proj, at = 5, percent_complete = c(A = 0.4), actual_cost = 250))
 }
+\seealso{
+\code{\link[=earned_value]{earned_value()}}.
+}

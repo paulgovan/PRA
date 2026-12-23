@@ -135,16 +135,9 @@ validate_prob_net <- function(nodes, links, distributions) {
 #'   with unique identifiers for each node.
 #' @param links A data frame containing the links of the graph. Must include columns `source`
 #'   and `target` specifying the nodes that form each edge.
-#' @param distributions A named list where names correspond to node IDs and values specify
-#'   discrete probabilities, continuous probability distributions, conditional distributions, or aggregate distributions.
-#'   - "discrete": Specifies `values` and `probs`.
-#'   - "normal": Specifies `mean` and `sd`.
-#'   - "lognormal": Specifies `meanlog` and `sdlog`.
-#'   - "triangular" and "pert": Specify `a` (minimum), `b` (most likely) and `c` (maximum).
-#'   - "uniform": Specifies `min` and `max`.
-#'   - "conditional": Specifies a `condition` (a discrete or conditional node) and two distributions (`true_dist`, `false_dist`).
-#'     The conditional distributions can themselves be discrete or continuous.
-#'   - "aggregate": Specifies `nodes` (a list of continuous node IDs to sum).
+#' @param distributions A named list with one distribution per node, named by node id.
+#'   Nodes can be discrete, continuous, conditional on another node, or the sum of other
+#'   nodes. See [pra_distributions] for the types and their parameters.
 #'
 #' @details
 #' The links are load-bearing. A conditional node depends on its `condition` and
@@ -165,6 +158,9 @@ validate_prob_net <- function(nodes, links, distributions) {
 #'
 #' Objects of this class have [print.prob_net()], [summary.prob_net()] and
 #' [plot.prob_net()] methods.
+#' @seealso [pra_distributions] for distribution formats; [prob_net_sim()],
+#'   [prob_net_learn()] and [prob_net_update()] to use the network; [risk_effects] to
+#'   connect it to a schedule.
 #'
 #' @examples
 #' nodes <- data.frame(id = c("A", "B", "C", "D"))
@@ -273,8 +269,7 @@ prob_net <- function(nodes, links, distributions = NULL) {
 #' still evolve in future versions.
 #'
 #' This function performs inference on a probabilistic network of project risks by simulating random samples
-#' from the distribution of each node. The function supports normal, uniform, lognormal, discrete, conditional distributions,
-#' and aggregate nodes that sum the values of specified continuous nodes.
+#' from the distribution of each node.
 #'
 #' @param network A prob_net object created by `prob_net()`.
 #' @param num_samples Number of samples to simulate for each node (default is 1000).
@@ -286,6 +281,8 @@ prob_net <- function(nodes, links, distributions = NULL) {
 #' Conditional nodes depend on a discrete conditional node; if the condition is true (value = 1),
 #' the node follows the `true_dist`, otherwise it follows the `false_dist` (value = 0).
 #' For discrete distributions, sampling is performed using `sample()`.
+#' @seealso [prob_net()] to build the network; [prob_net_learn()] to condition on
+#'   observations; [prob_net_update()] to change it.
 #'
 #' @examples
 #' # Define nodes
@@ -417,8 +414,6 @@ prob_net_eval <- function(network, noise, do = NULL) {
 #'
 #' This function updates a probabilistic network of project risks with observed values for certain nodes
 #' and then performs inference to generate posterior distributions for unobserved nodes.
-#' The function supports normal, uniform, lognormal, conditional continuous, conditional discrete, discrete,
-#' and aggregate (summation) node types.
 #'
 #' @param network A prob_net object created by `prob_net()`.
 #' @param observations A named list where names are node IDs and values are observed values.
@@ -442,6 +437,8 @@ prob_net_eval <- function(network, noise, do = NULL) {
 #' of an exact match and will raise an error. Nodes not listed in
 #' `observations` retain their model distributions. If `observations` is empty
 #' the result is a plain forward simulation.
+#' @seealso [prob_net_update()] for interventions; [prob_net_sim()] for simulation
+#'   without evidence.
 #'
 #' @examples
 #' # Define nodes
@@ -559,6 +556,8 @@ prob_net_learn <- function(network, observations = list(), num_samples = 1000) {
 #' error, which is what makes `remove_links` structurally meaningful: an
 #' intervention that severs a dependency has to sever it in both the graph and
 #' the distribution list.
+#' @seealso [prob_net_learn()] to condition on observations; [prob_net_sim()] to
+#'   simulate the result; [sra_intervene()] to intervene on a schedule.
 #'
 #' @examples
 #' nodes <- data.frame(id = c("A", "B", "C"))
@@ -967,6 +966,7 @@ print.summary.prob_net <- function(x, ...) {
 #' @importFrom graphics arrows text points legend
 #' @importFrom grDevices colorRampPalette
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [prob_net()].
 #' @examples
 #' nodes <- data.frame(id = c("Risk", "Task"), stringsAsFactors = FALSE)
 #' links <- data.frame(source = "Risk", target = "Task", stringsAsFactors = FALSE)

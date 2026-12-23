@@ -112,6 +112,9 @@ sched_baseline <- function(x) {
 #' @srrstats {G2.1} *Asserts the types of all inputs.*
 #' @srrstats {G2.13} *Implements checks for missing values.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
+#' @seealso [project_schedule()] to build the schedule; [earned_value()] to measure
+#'   performance against the plan; the guide
+#'   [How to update a schedule with progress](https://paulgovan.github.io/PRA/articles/howto-progress.html).
 #' @examples
 #' proj <- project_schedule(
 #'   data.frame(id = c("Design", "Build", "Test"), duration = c(4, 8, 3)),

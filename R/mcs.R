@@ -21,20 +21,9 @@
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
 #'
 #' @param num_sims The number of simulations to run.
-#' @param task_dists A list of lists describing each task distribution with its parameters.
-#' Each task distribution should be specified as a list with a "type" field (indicating
-#' the distribution type: "normal", "triangular", "uniform", "pert", or "lognormal")
-#' and the corresponding parameters: for "normal" (mean, sd), for "triangular" and
-#' "pert" (a = minimum, b = most likely, c = maximum), for "uniform" (min, max), and
-#' for "lognormal" (meanlog, sdlog), the mean and standard deviation of the logarithm
-#' as in [stats::rlnorm()]. For example:
-#' list(
-#'  list(type = "normal", mean = 10, sd = 2),
-#'  list(type = "triangular", a = 5, b = 10, c = 15),
-#'  list(type = "uniform", min = 8, max = 12),
-#'  list(type = "pert", a = 5, b = 10, c = 15),
-#'  list(type = "lognormal", meanlog = 2, sdlog = 0.3)
-#'  )
+#' @param task_dists A list with one distribution per task, such as
+#' `list(type = "triangular", a = 5, b = 10, c = 15)`. See [pra_distributions] for
+#' the types and their parameters.
 #' @param cor_mat The correlation matrix for the tasks (Optional). If not provided,
 #' tasks are assumed to be independent.
 #' @return An S3 object of class `"mcs"`: a list of the total mean, variance,
@@ -57,6 +46,9 @@
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [pra_distributions] for distribution formats; [contingency()] and
+#'   [sensitivity()] to use the result; [cor_matrix()] to build a correlation matrix;
+#'   [smm()] when only means and variances are known; [sra()] when tasks run in parallel.
 #' @examples
 #' # Set the number of simulations and task distributions for a toy project.
 #' num_sims <- 10000
@@ -317,6 +309,7 @@ print.summary.mcs <- function(x, ...) {
 #' @return Invisibly returns `x`.
 #' @importFrom graphics hist abline legend
 #' @srrstats {G1.4} *Documented with roxygen2.*
+#' @seealso [mcs()].
 #' @examples
 #' task_dists <- list(
 #'   list(type = "normal", mean = 10, sd = 2),

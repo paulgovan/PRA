@@ -96,3 +96,8 @@ plot(res)
 Pearl, Judea. Causality: Models, Reasoning, and Inference. 2nd ed. Cambridge
 University Press, 2009.
 }
+\seealso{
+\code{\link[=sra]{sra()}} for the analysis without a response; \code{\link[=prob_net_update]{prob_net_update()}} to
+intervene on a network alone; the guide
+\href{https://paulgovan.github.io/PRA/articles/howto-responses.html}{How to compare risk responses}.
+}

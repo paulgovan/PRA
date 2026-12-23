@@ -36,7 +36,8 @@
 #' cat("Planned Value (PV):", pv, "\n")
 #'
 #' @seealso \code{\link{ev}}, \code{\link{ac}}, \code{\link{sv}}, \code{\link{cv}},
-#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}
+#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 pv <- function(bac, schedule, time_period) {
@@ -113,7 +114,8 @@ pv <- function(bac, schedule, time_period) {
 #' ev <- ev(bac, actual_per_complete)
 #' cat("Earned Value (EV):", ev, "\n")
 #' @seealso \code{\link{pv}}, \code{\link{ac}}, \code{\link{sv}}, \code{\link{cv}},
-#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}
+#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 ev <- function(bac, actual_per_complete) {
@@ -192,7 +194,8 @@ ev <- function(bac, actual_per_complete) {
 #' cat("Actual Cost (AC):", ac, "\n")
 #'
 #' @seealso \code{\link{pv}}, \code{\link{ev}}, \code{\link{sv}}, \code{\link{cv}},
-#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}
+#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 ac <- function(actual_costs, time_period, cumulative = TRUE) {
@@ -279,7 +282,8 @@ ac <- function(actual_costs, time_period, cumulative = TRUE) {
 #' cat("Schedule Variance (SV):", sv, "\n")
 #'
 #' @seealso \code{\link{pv}}, \code{\link{ev}}, \code{\link{ac}}, \code{\link{cv}},
-#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}
+#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 sv <- function(ev, pv) {
@@ -355,7 +359,8 @@ sv <- function(ev, pv) {
 #' cv <- cv(ev, ac)
 #' cat("Cost Variance (CV):", cv, "\n")
 #' @seealso \code{\link{pv}}, \code{\link{ev}}, \code{\link{ac}}, \code{\link{sv}},
-#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}
+#' \code{\link{spi}}, \code{\link{cpi}}, \code{\link{eac}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 cv <- function(ev, ac) {
@@ -431,7 +436,8 @@ cv <- function(ev, ac) {
 #' spi <- spi(ev, pv)
 #' cat("Schedule Performance Index (SPI):", spi, "\n")
 #' @seealso \code{\link{pv}}, \code{\link{ev}}, \code{\link{ac}}, \code{\link{sv}},
-#' \code{\link{cv}}, \code{\link{cpi}}, \code{\link{eac}}
+#' \code{\link{cv}}, \code{\link{cpi}}, \code{\link{eac}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 spi <- function(ev, pv) {
@@ -508,7 +514,8 @@ spi <- function(ev, pv) {
 #' cat("Cost Performance Index (CPI):", cpi, "\n")
 #'
 #' @seealso \code{\link{pv}}, \code{\link{ev}}, \code{\link{ac}}, \code{\link{sv}},
-#' \code{\link{cv}}, \code{\link{spi}}, \code{\link{eac}}
+#' \code{\link{cv}}, \code{\link{spi}}, \code{\link{eac}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 cpi <- function(ev, ac) {
@@ -598,7 +605,8 @@ cpi <- function(ev, ac) {
 #'
 #' @seealso \code{\link{pv}}, \code{\link{ev}}, \code{\link{ac}}, \code{\link{sv}},
 #' \code{\link{cv}}, \code{\link{spi}}, \code{\link{cpi}}, \code{\link{etc}},
-#' \code{\link{vac}}, \code{\link{tcpi}}
+#' \code{\link{vac}}, \code{\link{tcpi}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 eac <- function(bac, method = "typical", cpi = NULL, ac = NULL, ev = NULL, spi = NULL) {
@@ -766,7 +774,8 @@ eac <- function(bac, method = "typical", cpi = NULL, ac = NULL, ev = NULL, spi =
 #' etc <- etc(bac, ev, cpi)
 #' cat("ETC (current CPI):", round(etc, 2), "\n")
 #'
-#' @seealso \code{\link{eac}}, \code{\link{vac}}, \code{\link{tcpi}}
+#' @seealso \code{\link{eac}}, \code{\link{vac}}, \code{\link{tcpi}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 etc <- function(bac, ev, cpi = NULL) {
@@ -850,7 +859,8 @@ etc <- function(bac, ev, cpi = NULL) {
 #' cat("Variance at Completion (VAC):", round(vac, 2), "\n")
 #' cat("Project is expected to be", abs(round(vac, 2)), ifelse(vac < 0, "over", "under"), "budget\n")
 #'
-#' @seealso \code{\link{eac}}, \code{\link{etc}}, \code{\link{tcpi}}
+#' @seealso \code{\link{eac}}, \code{\link{etc}}, \code{\link{tcpi}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 vac <- function(bac, eac) {
@@ -928,7 +938,8 @@ vac <- function(bac, eac) {
 #' tcpi_eac <- tcpi(bac, ev, ac, target = "eac", eac = eac)
 #' cat("TCPI (to meet EAC):", round(tcpi_eac, 2), "\n")
 #'
-#' @seealso \code{\link{eac}}, \code{\link{etc}}, \code{\link{vac}}, \code{\link{cpi}}
+#' @seealso \code{\link{eac}}, \code{\link{etc}}, \code{\link{vac}}, \code{\link{cpi}}.
+#' For the same measure from a project schedule, use \code{\link{earned_value}}.
 #'
 #' @export
 tcpi <- function(bac, ev, ac, target = "bac", eac = NULL) {

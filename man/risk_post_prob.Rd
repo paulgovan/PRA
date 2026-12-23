@@ -49,3 +49,7 @@ print(risk_post_prob)
 Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
 }
+\seealso{
+\code{\link[=risk_prob]{risk_prob()}} for the probability before evidence; \code{\link[=cost_post_pdf]{cost_post_pdf()}} for
+the cost after it.
+}

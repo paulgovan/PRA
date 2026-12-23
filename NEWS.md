@@ -70,6 +70,9 @@
   two-event risk register.
 - New vignettes: a short tutorial, `vignette("get-started", package = "PRA")`, and
   a case study, `vignette("schedule-risk", package = "PRA")`.
+- New help pages: `?pra_distributions` for every distribution format and where it is
+  accepted, `?risk_effects` for the risk effect format, and `?sra_measures` for the
+  definitions behind `sra()`. Related functions now link to each other.
 - New how-to guides on the website: setting a contingency, calendars and deadlines,
   progress updates, comparing risk responses, reporting lateness, and connecting PRA
   to Claude.

@@ -83,6 +83,8 @@ check_flag <- function(v, label) {
 #' @srrstats {G2.1} *Asserts the class of x and the type of level.*
 #' @srrstats {G2.2} *Prohibits multivariate input to the univariate level argument.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
+#' @seealso [project_schedule()] to build the schedule; [sra()] to add uncertainty;
+#'   [cost_baseline()] for planned cost over time.
 #' @examples
 #' activities <- data.frame(id = c("A", "B", "C", "D"), duration = c(3, 5, 4, 2))
 #' links <- data.frame(

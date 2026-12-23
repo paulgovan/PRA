@@ -20,6 +20,7 @@
 #' Tool results carry rich HTML display with inline plots via
 #' `ellmer::ContentToolResult` for MCP clients that render it, and degrade
 #' gracefully to plain text otherwise.
+#' @seealso [pra_mcp_server()] to serve these tools to an AI agent.
 #'
 #' @examples
 #' \dontrun{

@@ -28,6 +28,8 @@
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [risk_post_prob()] to update a cause from an observed risk; [cost_pdf()]
+#'   for the cost of several risks; [prob_net()] for larger causal models.
 #' @examples
 #' cause_probs <- c(0.3, 0.2)
 #' risks_given_causes <- c(0.8, 0.6)
@@ -106,6 +108,8 @@ risk_prob <- function(cause_probs, risks_given_causes, risks_given_not_causes) {
 #' @references
 #' Damnjanovic, Ivan, and Kenneth Reinschmidt. Data analytics for engineering and
 #' construction project risk management. No. 172534. Cham, Switzerland: Springer, 2020.
+#' @seealso [cost_post_pdf()] for the cost once some risks are observed; [risk_prob()]
+#'   for the probability of a risk.
 #' @examples
 #' # Example with three risk events
 #' num_sims <- 1000

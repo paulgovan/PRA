@@ -82,3 +82,7 @@ Kolisch, Rainer. Serial and parallel resource-constrained project
 scheduling methods revisited: Theory and computation. European Journal of
 Operational Research 90.2 (1996): 320-333.
 }
+\seealso{
+\code{\link[=project_schedule]{project_schedule()}} to build the schedule; \code{\link[=sra]{sra()}} to add uncertainty;
+\code{\link[=cost_baseline]{cost_baseline()}} for planned cost over time.
+}

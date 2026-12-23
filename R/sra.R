@@ -277,16 +277,10 @@ sra_effects <- function(draws, x, level, ids, slot, finish, cost,
 }
 
 
-#' Schedule Risk Analysis.
+#' Measures Reported by a Schedule Risk Analysis.
 #'
-#' Monte Carlo schedule risk analysis of a resource-loaded project schedule.
-#' Each iteration samples activity durations (from their distributions, or
-#' from work and sampled resource productivity), samples which discrete risk
-#' events occur and their impacts, and reschedules the network with the
-#' critical path method (optionally resource-leveled; see [cpm()]). The
-#' result describes the distribution of project finish and cost, how often
-#' and how strongly each activity drives the finish, the impact of each risk,
-#' and the uncertainty in the cost S-curve and resource usage over time.
+#' Definitions of the columns in `activity_stats`, `risk_stats` and
+#' `risk_net_stats`, returned by [sra()].
 #'
 #' @details
 #' **Activity measures.**
@@ -323,10 +317,41 @@ sra_effects <- function(draws, x, level, ids, slot, finish, cost,
 #' nodes (0 or 1) have effects, since a severity has no natural "prevented" value;
 #' use [sra_intervene()] to set one.
 #'
-#' **Merge bias.** Where paths converge, the finish is driven by the longest of
-#' several uncertain paths, so the mean simulated finish usually exceeds the
-#' deterministic finish even when every duration is symmetric. This is why a
-#' network analysis differs from summing task durations with [mcs()].
+#' @references
+#' Williams, Terry M. Criticality in stochastic networks. Journal of the
+#' Operational Research Society 43.4 (1992): 353-357.
+#'
+#' Project Management Institute. Practice Standard for Project Risk
+#' Management. Newtown Square, PA: PMI, 2009.
+#'
+#' Vanhoucke, Mario. Measuring time: Improving project performance using
+#' earned value management. Springer, 2009.
+#' @seealso [sra()], and [sra_intervene()] to test a response to a risk. The book
+#'   chapter [Schedule Risk Analysis](https://paulgovan.github.io/PRA/book/ch-schedule.html)
+#'   works through an example.
+#' @name sra_measures
+NULL
+
+
+#' Schedule Risk Analysis.
+#'
+#' Monte Carlo schedule risk analysis of a resource-loaded project schedule.
+#' Each iteration samples activity durations (from their distributions, or
+#' from work and sampled resource productivity), samples which discrete risk
+#' events occur and their impacts, and reschedules the network with the
+#' critical path method (optionally resource-leveled; see [cpm()]). The
+#' result describes the distribution of project finish and cost, how often
+#' and how strongly each activity drives the finish, the impact of each risk,
+#' and the uncertainty in the cost S-curve and resource usage over time.
+#'
+#' @details
+#' **Measures.** See [sra_measures] for how the activity and risk measures are
+#' defined.
+#'
+#' **Merge bias.** Where paths converge, the mean simulated finish usually exceeds
+#' the deterministic finish even when every duration is symmetric, because the
+#' longest of several uncertain paths sets the date. Summing durations with [mcs()]
+#' misses this.
 #'
 #' **Time-phasing.** Each activity's cost (resource cost, fixed cost and its
 #' share of risk costs) is spread linearly over its scheduled dates. Resource
@@ -416,6 +441,9 @@ sra_effects <- function(draws, x, level, ids, slot, finish, cost,
 #' @srrstats {G2.16} *Implements checks for Inf values in num_sims.*
 #' @srrstats {G3.1} *Correlation among durations is user-controlled via the schedule's cor_mat.*
 #' @srrstats {G5.2a} *Each error message produced by stop() is unique.*
+#' @seealso [sra_measures] for definitions; [contingency()] and [joint_confidence()] to
+#'   use the result; [sra_intervene()] to compare risk responses; [cpm()] for the
+#'   deterministic schedule.
 #' @examples
 #' activities <- data.frame(id = c("A", "B", "C", "D"), duration = c(3, 5, 4, 2))
 #' links <- data.frame(

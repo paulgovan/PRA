@@ -28,6 +28,7 @@
 #' @references
 #' Govan, Paul, and Ivan Damnjanovic. "The resource-based view on project risk management."
 #' Journal of construction engineering and management 142.9 (2016): 04016034.
+#' @seealso [grandparent_dsm()] for dependence through shared risks.
 #' @examples
 #' # Set the S matrix for a toy project (3 resources x 4 tasks).
 #' s <- matrix(c(1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1), nrow = 3, ncol = 4,
@@ -118,6 +119,7 @@ parent_dsm <- function(S) {
 #' @references
 #' Govan, Paul, and Ivan Damnjanovic. "The resource-based view on project risk management."
 #' Journal of construction engineering and management 142.9 (2016): 04016034.
+#' @seealso [parent_dsm()] for dependence through shared resources.
 #' @examples
 #' # Set the S and R matrices and print the results.
 #' S <- matrix(c(1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1), nrow = 3, ncol = 4,
@@ -231,6 +233,7 @@ print.dsm <- function(x, ...) {
 #' @return Invisibly returns `x`.
 #' @importFrom graphics image axis
 #' @importFrom grDevices heat.colors
+#' @seealso [parent_dsm()] and [grandparent_dsm()].
 #' @examples
 #' S <- matrix(c(1, 1, 0, 0, 1, 1), nrow = 2, byrow = TRUE)
 #' colnames(S) <- c("Design", "Build", "Test")

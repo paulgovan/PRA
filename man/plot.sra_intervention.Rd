@@ -30,3 +30,6 @@ proj <- project_schedule(data.frame(id = "A", duration = 5),
 )
 plot(sra_intervene(proj, do = list(Rework = 0), num_sims = 500))
 }
+\seealso{
+\code{\link[=sra_intervene]{sra_intervene()}}.
+}
