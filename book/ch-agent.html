@@ -636,12 +636,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>pra-earned-value</code></td>
 <td>Performance &amp; forecasting</td>
-<td><code>evm_analysis_tool</code></td>
+<td><code>evm_analysis_tool</code>, <code>earned_value_tool</code></td>
 </tr>
 <tr class="odd">
 <td><code>pra-bayesian-risk</code></td>
 <td>Risk probability &amp; cost</td>
-<td><code>risk_prob_tool</code>, <code>risk_post_prob_tool</code>, <code>cost_pdf_tool</code>, <code>cost_post_pdf_tool</code></td>
+<td><code>prob_net_tool</code>, <code>risk_prob_tool</code>, <code>risk_post_prob_tool</code>, <code>cost_pdf_tool</code>, <code>cost_post_pdf_tool</code></td>
 </tr>
 <tr class="even">
 <td><code>pra-learning-curves</code></td>
@@ -656,7 +656,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>pra-schedule-risk</code></td>
 <td>Critical path and schedule risk</td>
-<td><code>cpm_tool</code>, <code>sra_tool</code>, <code>joint_confidence_tool</code></td>
+<td><code>cpm_tool</code>, <code>sra_tool</code>, <code>joint_confidence_tool</code>, <code>sra_intervene_tool</code>, <code>earned_value_tool</code></td>
 </tr>
 </tbody>
 </table>
@@ -775,6 +775,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>joint_confidence_tool</code></td>
 <td>Chance of meeting a finish and a budget together, from the last <code>sra_tool</code> run</td>
 </tr>
+<tr class="even">
+<td><code>sra_intervene_tool</code></td>
+<td>What each risk response would save, from the last <code>sra_tool</code> run</td>
+</tr>
+<tr class="odd">
+<td><code>earned_value_tool</code></td>
+<td>Earned value and earned schedule against the last schedule analyzed</td>
+</tr>
+<tr class="even">
+<td><code>prob_net_tool</code></td>
+<td>Causal risk network: simulate, observe evidence, or intervene</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -791,7 +803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>PRA exposes its core analytical functions as <strong>tools over MCP</strong> via <code>pra_mcp_server()</code>; the numbers are identical to calling the functions directly. The probabilistic network functions are not currently exposed as tools.</li>
+<li>PRA exposes its core analytical functions as <strong>tools over MCP</strong> via <code>pra_mcp_server()</code>; the numbers are identical to calling the functions directly.</li>
 <li><strong>Agent Skills</strong> (<code>SKILL.md</code> files under <code>system.file("skills", package = "PRA")</code>) tell an agent when and how to use each tool, including the JSON argument format.</li>
 <li>The package embeds <strong>no language model</strong> — only the MCP server needs the optional <code>ellmer</code>, <code>mcptools</code>, and <code>jsonlite</code> packages.</li>
 <li>Agents chain tools just as you chain functions: <code>mcs_tool</code> → <code>contingency_tool</code> + <code>sensitivity_tool</code>.</li>
@@ -1496,11 +1508,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-overview`</span> <span class="pp">|</span> Routing / entry point <span class="pp">|</span> (directs to the others) <span class="pp">|</span></span>
 <span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-monte-carlo`</span> <span class="pp">|</span> Schedule/cost uncertainty <span class="pp">|</span> <span class="in">`mcs_tool`</span>, <span class="in">`smm_tool`</span> <span class="pp">|</span></span>
 <span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-sensitivity-contingency`</span> <span class="pp">|</span> Reserves &amp; risk drivers <span class="pp">|</span> <span class="in">`contingency_tool`</span>, <span class="in">`sensitivity_tool`</span> <span class="pp">|</span></span>
-<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-earned-value`</span> <span class="pp">|</span> Performance &amp; forecasting <span class="pp">|</span> <span class="in">`evm_analysis_tool`</span> <span class="pp">|</span></span>
-<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-bayesian-risk`</span> <span class="pp">|</span> Risk probability &amp; cost <span class="pp">|</span> <span class="in">`risk_prob_tool`</span>, <span class="in">`risk_post_prob_tool`</span>, <span class="in">`cost_pdf_tool`</span>, <span class="in">`cost_post_pdf_tool`</span> <span class="pp">|</span></span>
+<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-earned-value`</span> <span class="pp">|</span> Performance &amp; forecasting <span class="pp">|</span> <span class="in">`evm_analysis_tool`</span>, <span class="in">`earned_value_tool`</span> <span class="pp">|</span></span>
+<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-bayesian-risk`</span> <span class="pp">|</span> Risk probability &amp; cost <span class="pp">|</span> <span class="in">`prob_net_tool`</span>, <span class="in">`risk_prob_tool`</span>, <span class="in">`risk_post_prob_tool`</span>, <span class="in">`cost_pdf_tool`</span>, <span class="in">`cost_post_pdf_tool`</span> <span class="pp">|</span></span>
 <span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-learning-curves`</span> <span class="pp">|</span> S-curve fitting/forecasts <span class="pp">|</span> <span class="in">`fit_and_predict_sigmoidal_tool`</span> <span class="pp">|</span></span>
 <span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-dsm`</span> <span class="pp">|</span> Task dependency structure <span class="pp">|</span> <span class="in">`parent_dsm_tool`</span>, <span class="in">`grandparent_dsm_tool`</span> <span class="pp">|</span></span>
-<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-schedule-risk`</span> <span class="pp">|</span> Critical path and schedule risk <span class="pp">|</span> <span class="in">`cpm_tool`</span>, <span class="in">`sra_tool`</span>, <span class="in">`joint_confidence_tool`</span> <span class="pp">|</span></span>
+<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pra-schedule-risk`</span> <span class="pp">|</span> Critical path and schedule risk <span class="pp">|</span> <span class="in">`cpm_tool`</span>, <span class="in">`sra_tool`</span>, <span class="in">`joint_confidence_tool`</span>, <span class="in">`sra_intervene_tool`</span>, <span class="in">`earned_value_tool`</span> <span class="pp">|</span></span>
 <span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## From Request to Tool Call</span></span>
 <span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a></span>
@@ -1567,31 +1579,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-172"><a href="#cb9-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cpm_tool`</span> <span class="pp">|</span> Critical path of a schedule network <span class="pp">|</span></span>
 <span id="cb9-173"><a href="#cb9-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra_tool`</span> <span class="pp">|</span> Monte Carlo schedule risk analysis <span class="pp">|</span></span>
 <span id="cb9-174"><a href="#cb9-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`joint_confidence_tool`</span> <span class="pp">|</span> Chance of meeting a finish and a budget together, from the last <span class="in">`sra_tool`</span> run <span class="pp">|</span></span>
-<span id="cb9-175"><a href="#cb9-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-176"><a href="#cb9-176" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb9-177"><a href="#cb9-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
-<span id="cb9-179"><a href="#cb9-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key Takeaways</span></span>
+<span id="cb9-175"><a href="#cb9-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra_intervene_tool`</span> <span class="pp">|</span> What each risk response would save, from the last <span class="in">`sra_tool`</span> run <span class="pp">|</span></span>
+<span id="cb9-176"><a href="#cb9-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`earned_value_tool`</span> <span class="pp">|</span> Earned value and earned schedule against the last schedule analyzed <span class="pp">|</span></span>
+<span id="cb9-177"><a href="#cb9-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`prob_net_tool`</span> <span class="pp">|</span> Causal risk network: simulate, observe evidence, or intervene <span class="pp">|</span></span>
+<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-179"><a href="#cb9-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
 <span id="cb9-180"><a href="#cb9-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>PRA exposes its core analytical functions as **tools over MCP** via <span class="in">`pra_mcp_server()`</span>; the numbers are identical to calling the functions directly. The probabilistic network functions are not currently exposed as tools.</span>
-<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Agent Skills** (<span class="in">`SKILL.md`</span> files under <span class="in">`system.file("skills", package = "PRA")`</span>) tell an agent when and how to use each tool, including the JSON argument format.</span>
-<span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The package embeds **no language model** — only the MCP server needs the optional <span class="in">`ellmer`</span>, <span class="in">`mcptools`</span>, and <span class="in">`jsonlite`</span> packages.</span>
-<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Agents chain tools just as you chain functions: <span class="in">`mcs_tool`</span> → <span class="in">`contingency_tool`</span> + <span class="in">`sensitivity_tool`</span>.</span>
-<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a>Congratulations, you've completed the toolkit. You can now quantify project uncertainty (MCS, @sec-mcs; SMM, @sec-smm), track project performance (EVM, @sec-evm), update risk estimates with new evidence (Bayesian, @sec-bayes; Networks, @sec-network), analyze schedule networks (CPM and SRA, @sec-schedule), model structural dependencies (DSM, @sec-dsm), forecast learning (Sigmoidal, @sec-sigmoidal), and hand it all to an AI agent through MCP (@sec-agent). The rest is practice.</span>
-<span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
-<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Set up the server.** Install <span class="in">`ellmer`</span>, <span class="in">`mcptools`</span>, and <span class="in">`jsonlite`</span>, then start <span class="in">`pra_mcp_server()`</span> and register it with Claude Code or Claude Desktop using the instructions above. Confirm the client lists the PRA tools.</span>
-<span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Request to arguments.** For the request "simulate two tasks, Normal(20,4) and Uniform(10,15), with 5,000 runs," write out the <span class="in">`mcs_tool`</span> call and its <span class="in">`task_dists_json`</span> argument by hand. Then run the equivalent <span class="in">`mcs()`</span> in R and compare.</span>
-<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Chaining.** Ask an agent (or reason it out yourself) how to produce a P80 contingency reserve and a tornado chart for a 3-task project. Which tools are called, and in what order? Which skill documents that workflow?</span>
-<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**EVM from a prompt.** Using <span class="in">`evm_analysis_tool`</span>'s arguments, translate this into a tool call: BAC = \$300K, schedule = <span class="co">[</span><span class="ot">0.2, 0.4, 0.6, 0.8, 1.0</span><span class="co">]</span>, period = 4, complete = 0.55, costs = <span class="co">[</span><span class="ot">\$55K, \$115K, \$175K, \$240K</span><span class="co">]</span>. Then verify with the EVM functions from @sec-evm.</span>
-<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Skill authoring.** ★ Read one of the bundled <span class="in">`SKILL.md`</span> files, then draft a short skill for a project-specific workflow of your own (for example, a standard reserve policy). What guidance would an agent need to apply it correctly?</span>
+<span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key Takeaways</span></span>
+<span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>PRA exposes its core analytical functions as **tools over MCP** via <span class="in">`pra_mcp_server()`</span>; the numbers are identical to calling the functions directly.</span>
+<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Agent Skills** (<span class="in">`SKILL.md`</span> files under <span class="in">`system.file("skills", package = "PRA")`</span>) tell an agent when and how to use each tool, including the JSON argument format.</span>
+<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The package embeds **no language model** — only the MCP server needs the optional <span class="in">`ellmer`</span>, <span class="in">`mcptools`</span>, and <span class="in">`jsonlite`</span> packages.</span>
+<span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Agents chain tools just as you chain functions: <span class="in">`mcs_tool`</span> → <span class="in">`contingency_tool`</span> + <span class="in">`sensitivity_tool`</span>.</span>
+<span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>Congratulations, you've completed the toolkit. You can now quantify project uncertainty (MCS, @sec-mcs; SMM, @sec-smm), track project performance (EVM, @sec-evm), update risk estimates with new evidence (Bayesian, @sec-bayes; Networks, @sec-network), analyze schedule networks (CPM and SRA, @sec-schedule), model structural dependencies (DSM, @sec-dsm), forecast learning (Sigmoidal, @sec-sigmoidal), and hand it all to an AI agent through MCP (@sec-agent). The rest is practice.</span>
+<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Set up the server.** Install <span class="in">`ellmer`</span>, <span class="in">`mcptools`</span>, and <span class="in">`jsonlite`</span>, then start <span class="in">`pra_mcp_server()`</span> and register it with Claude Code or Claude Desktop using the instructions above. Confirm the client lists the PRA tools.</span>
+<span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Request to arguments.** For the request "simulate two tasks, Normal(20,4) and Uniform(10,15), with 5,000 runs," write out the <span class="in">`mcs_tool`</span> call and its <span class="in">`task_dists_json`</span> argument by hand. Then run the equivalent <span class="in">`mcs()`</span> in R and compare.</span>
+<span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Chaining.** Ask an agent (or reason it out yourself) how to produce a P80 contingency reserve and a tornado chart for a 3-task project. Which tools are called, and in what order? Which skill documents that workflow?</span>
+<span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**EVM from a prompt.** Using <span class="in">`evm_analysis_tool`</span>'s arguments, translate this into a tool call: BAC = \$300K, schedule = <span class="co">[</span><span class="ot">0.2, 0.4, 0.6, 0.8, 1.0</span><span class="co">]</span>, period = 4, complete = 0.55, costs = <span class="co">[</span><span class="ot">\$55K, \$115K, \$175K, \$240K</span><span class="co">]</span>. Then verify with the EVM functions from @sec-evm.</span>
+<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Skill authoring.** ★ Read one of the bundled <span class="in">`SKILL.md`</span> files, then draft a short skill for a project-specific workflow of your own (for example, a standard reserve policy). What guidance would an agent need to apply it correctly?</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

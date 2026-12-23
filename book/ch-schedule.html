@@ -520,9 +520,10 @@ div.csl-indent {
   <li><a href="#cost-and-resources-over-time" id="toc-cost-and-resources-over-time" class="nav-link" data-scroll-target="#cost-and-resources-over-time"><span class="header-section-number">9.5.4</span> Cost and Resources Over Time</a></li>
   </ul></li>
   <li><a href="#risks-that-flow-through-resources" id="toc-risks-that-flow-through-resources" class="nav-link" data-scroll-target="#risks-that-flow-through-resources"><span class="header-section-number">9.6</span> Risks That Flow Through Resources</a></li>
-  <li><a href="#the-core-functions" id="toc-the-core-functions" class="nav-link" data-scroll-target="#the-core-functions"><span class="header-section-number">9.7</span> The Core Functions</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.8</span> Summary</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.9</span> Exercises</a></li>
+  <li><a href="#when-the-project-is-under-way" id="toc-when-the-project-is-under-way" class="nav-link" data-scroll-target="#when-the-project-is-under-way"><span class="header-section-number">9.7</span> When the Project Is Under Way</a></li>
+  <li><a href="#the-core-functions" id="toc-the-core-functions" class="nav-link" data-scroll-target="#the-core-functions"><span class="header-section-number">9.8</span> The Core Functions</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.9</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.10</span> Exercises</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/paulgovan/PRA/edit/main/ch-schedule.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/paulgovan/PRA/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -725,7 +726,7 @@ div.csl-indent {
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plan</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Critical Path Method 
-Project finish: 45 weeks 
+Project finish: 45 weeks (10 Jan 2028) 
 Critical path: T1 -&gt; T2 -&gt; T3 -&gt; T4 -&gt; T6 
 
  id duration ES EF LS LF total_float free_float critical
@@ -799,16 +800,17 @@ Critical path: T1 -&gt; T2 -&gt; T3 -&gt; T4 -&gt; T6
 <h2 data-number="9.5" class="anchored" data-anchor-id="schedule-risk-analysis"><span class="header-section-number">9.5</span> Schedule Risk Analysis</h2>
 <p><code>sra()</code> samples every uncertain quantity in each iteration, reschedules the network with CPM, and records the result. Here we keep the crane constraint in every iteration:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>, <span class="at">importance =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>risk</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Schedule Risk Analysis (resource-leveled) 
 Iterations: 10,000 
-Deterministic finish: 53 weeks (P11) 
+Deterministic finish: 53 weeks (06 Mar 2028) (P11) 
 Mean finish: 59.46 weeks   SD: 5.341 
 Finish percentiles:
   10%   50%   80%   90% 
 52.70 59.13 64.03 66.59 
+Finish by date: P50 18 Apr 2028, P80 23 May 2028, P90 10 Jun 2028
 Cost percentiles:
     10%     50%     80%     90% 
 8446000 8928000 9320000 9552000 
@@ -938,19 +940,22 @@ For 70% joint confidence: finish within 63.48 weeks (19 May 2028) and cost withi
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>risk<span class="sc">$</span>risk_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>                   id prob occurrence finish_impact cost_impact rank
-1     Adverse weather 0.35     0.3377      4.537394    240229.6    1
-2 Late design changes 0.25     0.2480      3.043668    606524.7    2</code></pre>
+<pre><code>                   id prob occurrence finish_effect cost_effect
+1     Adverse weather 0.35     0.3377     1.9711042     98972.4
+2 Late design changes 0.25     0.2480     0.9793398    223653.5
+  conditional_finish_impact conditional_cost_impact rank
+1                  4.537394                240229.6    1
+2                  3.043668                606524.7    2</code></pre>
 </div>
 </div>
-<p><code>finish_impact</code> is the mean finish when the risk occurred minus the mean when it didn’t. Rank risk responses by it:</p>
+<p><code>finish_effect</code> is how far the P80 finish falls when the risk is prevented and everything else is left as drawn. That’s what eliminating the risk would be worth, so rank risk responses by it. (<code>conditional_finish_impact</code> is the simpler comparison: the mean finish when the risk occurred minus the mean when it didn’t.)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"tornado"</span>, <span class="at">metric =</span> <span class="st">"risk"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="ch-schedule_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>Risk events ranked by their mean impact on the finish.</figcaption>
+<figcaption>Risk events ranked by the P80 finish saved by preventing each one.</figcaption>
 </figure>
 </div>
 </div>
@@ -1028,7 +1033,7 @@ For 70% joint confidence: finish within 63.48 weeks (19 May 2028) and cost withi
 <span id="cb37-38"><a href="#cb37-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk_effects       =</span> boom_effects</span>
 <span id="cb37-39"><a href="#cb37-39" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb37-40"><a href="#cb37-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-41"><a href="#cb37-41" aria-hidden="true" tabindex="-1"></a>risk_boom <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj_boom, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb37-41"><a href="#cb37-41" aria-hidden="true" tabindex="-1"></a>risk_boom <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj_boom, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>, <span class="at">importance =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb37-42"><a href="#cb37-42" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">register_only =</span> risk<span class="sc">$</span>percentiles, <span class="at">with_network =</span> risk_boom<span class="sc">$</span>percentiles)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                   10%      50%      80%      90%
@@ -1040,14 +1045,18 @@ with_network  53.67842 61.21033 66.42246 69.37558</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>risk_boom<span class="sc">$</span>risk_net_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>      id  kind occurrence   mean finish_impact cost_impact finish_sensitivity
-1   Boom event     0.3973 0.3973      2.768507    365813.1          0.2195863
-2  Labor event     0.4068 0.4068      4.404207    445407.2          0.3499196
-3 Supply event     0.3412 0.3412      1.715385    359784.5          0.1304382
-  cost_sensitivity rank
-1        0.3432009    2
-2        0.4205138    1
-3        0.3256622    3</code></pre>
+<pre><code>            id  kind occurrence   mean finish_effect cost_effect
+finish    Boom event     0.3973 0.3973      1.406104    187068.7
+finish1  Labor event     0.4068 0.4068      2.210704    194999.7
+finish2 Supply event     0.3412 0.3412      0.000000    101751.6
+        conditional_finish_impact conditional_cost_impact finish_sensitivity
+finish                   2.768507                365813.1          0.2195863
+finish1                  4.404207                445407.2          0.3499196
+finish2                  1.715385                359784.5          0.1304382
+        cost_sensitivity rank
+finish         0.3432009    2
+finish1        0.4205138    1
+finish2        0.3256622    3</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -1060,12 +1069,70 @@ with_network  53.67842 61.21033 66.42246 69.37558</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>Supply</code> only raises cost rates, yet it shows a finish impact. That’s not a bug: <code>finish_impact</code> compares iterations where a node fired with those where it didn’t, so <code>Supply</code> borrows some of <code>Labor</code>’s delay through their shared parent, <code>Boom</code>. This is the <em>seeing</em> comparison from <a href="ch-network.html" class="quarto-xref"><span>Chapter 8</span></a>. Before deciding which risk to mitigate, ask what happens when you <em>intervene</em> on it, which is a different question.</p>
+<p><code>Supply</code> only raises cost rates, yet it shows a <code>conditional_finish_impact</code>. That’s not a bug: the conditional impact compares iterations where a node fired with those where it didn’t, so <code>Supply</code> borrows some of <code>Labor</code>’s delay through their shared parent, <code>Boom</code>. This is the <em>seeing</em> comparison from <a href="ch-network.html" class="quarto-xref"><span>Chapter 8</span></a>. Before deciding which risk to mitigate, ask what happens when you <em>intervene</em> on it, which is a different question.</p>
 </div>
 </div>
+<p><code>sra_intervene()</code> asks that question directly. It forces risks to a value, cuts them off from their causes, and reschedules the same random draws, so the change is due to the response alone:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sra_intervene</span>(proj_boom,</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">do =</span> <span class="fu">list</span>(</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Secure labor"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">Labor =</span> <span class="dv">0</span>),</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Pre-order steel"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">Supply =</span> <span class="dv">0</span>)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">response_cost =</span> <span class="fu">c</span>(<span class="st">"Secure labor"</span> <span class="ot">=</span> <span class="dv">60000</span>, <span class="st">"Pre-order steel"</span> <span class="ot">=</span> <span class="dv">40000</span>),</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">num_sims =</span> <span class="dv">5000</span>, <span class="at">level =</span> <span class="cn">TRUE</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Risk Response Comparison (resource-leveled) 
+Iterations: 5,000 
+Baseline P80 finish: 66.44 weeks 
+Baseline P80 cost: 9,640,210 
+
+Change from baseline (negative is better)
+        response mean_finish p80_finish mean_cost p80_cost
+    Secure labor       -1.81      -2.25   -88,360 -142,200
+ Pre-order steel       +0.00      +0.00   -38,220  -60,520
+Cost changes include the cost of each response.</code></pre>
+</div>
+</div>
+<p>Securing labor buys time. Pre-ordering steel buys none, whatever the conditional comparison suggested.</p>
 </section>
-<section id="the-core-functions" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="the-core-functions"><span class="header-section-number">9.7</span> The Core Functions</h2>
+<section id="when-the-project-is-under-way" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="when-the-project-is-under-way"><span class="header-section-number">9.7</span> When the Project Is Under Way</h2>
+<p>A schedule isn’t a one-time document. <code>schedule_update()</code> records what has actually happened by a status date, and <code>cpm()</code> and <code>sra()</code> then reschedule only the work that’s left. Say site preparation took two weeks longer than planned, and the foundations have been going for a week:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">cpm</span>(proj)<span class="sc">$</span>activities</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>late <span class="ot">&lt;-</span> plan<span class="sc">$</span>EF[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>now <span class="ot">&lt;-</span> <span class="fu">schedule_update</span>(proj, <span class="at">status =</span> late <span class="sc">+</span> <span class="dv">1</span>, <span class="at">progress =</span> <span class="fu">data.frame</span>(</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">activity =</span> <span class="fu">c</span>(<span class="st">"T1"</span>, <span class="st">"T2"</span>),</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">actual_start =</span> <span class="fu">c</span>(<span class="dv">0</span>, late),</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">actual_finish =</span> <span class="fu">c</span>(late, <span class="cn">NA</span>),</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">remaining =</span> <span class="fu">c</span>(<span class="cn">NA</span>, plan<span class="sc">$</span>duration[<span class="dv">2</span>] <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>updated <span class="ot">&lt;-</span> <span class="fu">sra</span>(now, <span class="at">num_sims =</span> <span class="dv">5000</span>)</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>updated<span class="sc">$</span>percentiles</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     10%      50%      80%      90% 
+47.46666 51.09554 53.85186 55.35431 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>updated<span class="sc">$</span>activity_stats[, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"criticality"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id criticality
+1 T1      0.0000
+2 T2      1.0000
+3 T3      1.0000
+4 T4      1.0000
+5 T5      0.3482
+6 T6      1.0000</code></pre>
+</div>
+</div>
+<p>T1 is history now: certain, and no longer critical. Everything still to come keeps its uncertainty.</p>
+<p>Two more options make the output fit for a real project meeting. Give <code>project_schedule()</code> your <code>workdays</code> and <code>holidays</code> and the dates skip weekends and shutdowns. Add a <code>deadline</code> column to the activities and <code>sra()</code> reports the probability of meeting each one.</p>
+</section>
+<section id="the-core-functions" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="the-core-functions"><span class="header-section-number">9.8</span> The Core Functions</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 52%">
@@ -1087,18 +1154,30 @@ with_network  53.67842 61.21033 66.42246 69.37558</code></pre>
 <td>Deterministic critical path schedule, optionally resource-leveled</td>
 </tr>
 <tr class="odd">
+<td><code>schedule_update()</code></td>
+<td>Records progress, so that only the remaining work is rescheduled</td>
+</tr>
+<tr class="even">
 <td><code>sra()</code></td>
 <td>Monte Carlo schedule risk analysis: reruns CPM in every iteration</td>
 </tr>
+<tr class="odd">
+<td><code>sra_intervene()</code></td>
+<td>Compares risk responses by the finish and cost each would save</td>
+</tr>
 <tr class="even">
+<td><code>joint_confidence()</code></td>
+<td>Probability of being on time and on budget together</td>
+</tr>
+<tr class="odd">
 <td><code>plot()</code></td>
 <td>Network, Gantt, finish, CDF, tornado, cost and resource views of all three</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="summary" class="level2" data-number="9.8">
-<h2 data-number="9.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.8</span> Summary</h2>
+<section id="summary" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.9</span> Summary</h2>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1119,8 +1198,8 @@ with_network  53.67842 61.21033 66.42246 69.37558</code></pre>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="9.9">
-<h2 data-number="9.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.9</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.10</span> Exercises</h2>
 <ol type="1">
 <li><p><strong>Float in practice.</strong> MEP (T5) has one week of float in the deterministic plan. Increase its duration by 2 weeks in <code>bp$schedule_activities</code> and rerun <code>cpm()</code>. What happens to the project finish and the critical path? Why?</p></li>
 <li><p><strong>Buy a second crane.</strong> ★ Change the tower crane’s capacity from 1 to 2 and rerun the leveled <code>sra()</code>. How much does the P80 finish improve? Weigh that against the crane’s cost (its rate is in <code>bp$schedule_resources</code>).</p></li>
@@ -1739,342 +1818,384 @@ Williams, Terry M. 1992. <span>“Criticality in Stochastic Networks.”</span> 
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Hurry Up and Wait: Critical Path and Schedule Risk Analysis {#sec-schedule}</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; *"It always takes longer than you expect, even when you take into account Hofstadter's Law."*</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; — Douglas Hofstadter</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>Monte Carlo simulation (@sec-mcs) adds up task durations. That's exactly right for a single chain of tasks, and it's exactly wrong for almost every real schedule. Real schedules have parallel paths that merge, work that overlaps, and crews that two activities both need at the same time. A task list can't see any of that. A schedule network can.</span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>This chapter puts the network back in. We start with the **critical path method** (CPM), the deterministic backbone of every project schedule, then run it thousands of times with uncertain durations, uncertain productivity, and discrete risk events. That's **schedule risk analysis** (SRA). Finally, we connect the probabilistic networks of @sec-network to the schedule, so that one risk can reach many tasks through the resources they share.</span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
-<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Objectives</span></span>
-<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>By the end of this chapter, you will be able to:</span>
-<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Build a resource-loaded schedule with <span class="in">`project_schedule()`</span>, including FS, SS, FF and SF links with lags</span>
-<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Compute early and late dates, float and the critical path with <span class="in">`cpm()`</span>, with and without resource leveling</span>
-<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Explain merge bias and why a network finishes later than its deterministic plan</span>
-<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Run <span class="in">`sra()`</span> and interpret finish percentiles, criticality, cruciality and risk-event impacts</span>
-<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Feed a probabilistic risk network into the schedule so that risks act through resources</span>
-<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## From Task Lists to Networks</span></span>
-<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a>A schedule network has activities (the nodes) and precedence links (the arrows). The precedence diagramming method allows four kinds of link, each with an optional **lag** (a delay) or **lead** (a negative lag):</span>
-<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-26"><a href="#cb41-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Link <span class="pp">|</span> Meaning <span class="pp">|</span> Constraint on the successor <span class="pp">|</span></span>
-<span id="cb41-27"><a href="#cb41-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|---------|-----------------------------|</span></span>
-<span id="cb41-28"><a href="#cb41-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FS (finish-to-start) <span class="pp">|</span> B can't start until A finishes <span class="pp">|</span> start(B) ≥ finish(A) + lag <span class="pp">|</span></span>
-<span id="cb41-29"><a href="#cb41-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SS (start-to-start) <span class="pp">|</span> B can't start until A has started <span class="pp">|</span> start(B) ≥ start(A) + lag <span class="pp">|</span></span>
-<span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FF (finish-to-finish) <span class="pp">|</span> B can't finish until A has finished <span class="pp">|</span> finish(B) ≥ finish(A) + lag <span class="pp">|</span></span>
-<span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SF (start-to-finish) <span class="pp">|</span> B can't finish until A has started <span class="pp">|</span> finish(B) ≥ start(A) + lag <span class="pp">|</span></span>
-<span id="cb41-32"><a href="#cb41-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-33"><a href="#cb41-33" aria-hidden="true" tabindex="-1"></a>CPM schedules the network in two passes <span class="co">[</span><span class="ot">@kelley1959</span><span class="co">]</span>. The **forward pass** visits activities in dependency order and starts each one as early as its links allow, giving the *early start* and *early finish* of every activity and the project finish. The **backward pass** works back from the project finish and gives each activity's *late start* and *late finish*: the latest it can run without delaying the project.</span>
-<span id="cb41-34"><a href="#cb41-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-35"><a href="#cb41-35" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb41-36"><a href="#cb41-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## Float and the Critical Path</span></span>
-<span id="cb41-37"><a href="#cb41-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-38"><a href="#cb41-38" aria-hidden="true" tabindex="-1"></a>**Total float** is late start minus early start: how far an activity can slip without moving the project finish. **Free float** is how far it can slip without delaying any successor. Activities with zero total float form the **critical path**. Delay any of them and the whole project slips, day for day.</span>
-<span id="cb41-39"><a href="#cb41-39" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb41-40"><a href="#cb41-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-41"><a href="#cb41-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Building Project Schedule</span></span>
-<span id="cb41-42"><a href="#cb41-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-43"><a href="#cb41-43" aria-hidden="true" tabindex="-1"></a>The <span class="in">`building_project`</span> dataset includes a resource-loaded schedule for a six-package mid-rise building, in weeks:</span>
-<span id="cb41-44"><a href="#cb41-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-45"><a href="#cb41-45" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
-<span id="cb41-46"><a href="#cb41-46" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb41-47"><a href="#cb41-47" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(PRA)</span>
-<span id="cb41-48"><a href="#cb41-48" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
-<span id="cb41-49"><a href="#cb41-49" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> building_project</span>
-<span id="cb41-50"><a href="#cb41-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-51"><a href="#cb41-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-54"><a href="#cb41-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-55"><a href="#cb41-55" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_activities</span>
-<span id="cb41-56"><a href="#cb41-56" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_links</span>
-<span id="cb41-57"><a href="#cb41-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-58"><a href="#cb41-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-59"><a href="#cb41-59" aria-hidden="true" tabindex="-1"></a>The logic overlaps work the way real construction does. The envelope (T4) starts 8 weeks into the structural frame (SS+8) and can't finish until 2 weeks after the frame does (FF+2). MEP rough-in starts 4 weeks into the envelope. Fit-out (T6) follows the envelope, may start 6 weeks into MEP, and finishes at least 4 weeks after it. Fit-out has no duration of its own: it's 24 crew-weeks of work by two finishing crews, so its duration depends on how productive those crews are.</span>
-<span id="cb41-60"><a href="#cb41-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-61"><a href="#cb41-61" aria-hidden="true" tabindex="-1"></a>Resources carry a capacity and a weekly cost rate, and the assignments say who works on what:</span>
-<span id="cb41-62"><a href="#cb41-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-65"><a href="#cb41-65" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-66"><a href="#cb41-66" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_resources</span>
-<span id="cb41-67"><a href="#cb41-67" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_assignments</span>
-<span id="cb41-68"><a href="#cb41-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-69"><a href="#cb41-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-70"><a href="#cb41-70" aria-hidden="true" tabindex="-1"></a>There is only **one tower crane**, and the foundations, the frame and the envelope all need it. Hold that thought.</span>
-<span id="cb41-71"><a href="#cb41-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-72"><a href="#cb41-72" aria-hidden="true" tabindex="-1"></a><span class="in">`project_schedule()`</span> checks all of this and assembles the network. Durations of T1 to T5 are triangular, correlated through the task correlation matrix, and two discrete risk events come from the risk register:</span>
-<span id="cb41-73"><a href="#cb41-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-76"><a href="#cb41-76" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-77"><a href="#cb41-77" aria-hidden="true" tabindex="-1"></a>proj <span class="ot">&lt;-</span> <span class="fu">project_schedule</span>(</span>
-<span id="cb41-78"><a href="#cb41-78" aria-hidden="true" tabindex="-1"></a>  <span class="at">activities         =</span> bp<span class="sc">$</span>schedule_activities,</span>
-<span id="cb41-79"><a href="#cb41-79" aria-hidden="true" tabindex="-1"></a>  <span class="at">links              =</span> bp<span class="sc">$</span>schedule_links,</span>
-<span id="cb41-80"><a href="#cb41-80" aria-hidden="true" tabindex="-1"></a>  <span class="at">duration_dists     =</span> bp<span class="sc">$</span>duration_dists,</span>
-<span id="cb41-81"><a href="#cb41-81" aria-hidden="true" tabindex="-1"></a>  <span class="at">resources          =</span> bp<span class="sc">$</span>schedule_resources,</span>
-<span id="cb41-82"><a href="#cb41-82" aria-hidden="true" tabindex="-1"></a>  <span class="at">productivity_dists =</span> bp<span class="sc">$</span>productivity_dists,</span>
-<span id="cb41-83"><a href="#cb41-83" aria-hidden="true" tabindex="-1"></a>  <span class="at">assignments        =</span> bp<span class="sc">$</span>schedule_assignments,</span>
-<span id="cb41-84"><a href="#cb41-84" aria-hidden="true" tabindex="-1"></a>  <span class="at">risks              =</span> bp<span class="sc">$</span>risk_register,</span>
-<span id="cb41-85"><a href="#cb41-85" aria-hidden="true" tabindex="-1"></a>  <span class="at">cor_mat            =</span> bp<span class="sc">$</span>cor_mat[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>],</span>
-<span id="cb41-86"><a href="#cb41-86" aria-hidden="true" tabindex="-1"></a>  <span class="at">start_date         =</span> bp<span class="sc">$</span>start_date,</span>
-<span id="cb41-87"><a href="#cb41-87" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_unit          =</span> <span class="st">"weeks"</span></span>
-<span id="cb41-88"><a href="#cb41-88" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-89"><a href="#cb41-89" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-90"><a href="#cb41-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-93"><a href="#cb41-93" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-94"><a href="#cb41-94" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The building schedule as an activity-on-node network. The deterministic critical path is in red; edge labels show link types and lags other than plain finish-to-start."</span></span>
-<span id="cb41-95"><a href="#cb41-95" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(proj)</span>
-<span id="cb41-96"><a href="#cb41-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-97"><a href="#cb41-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-98"><a href="#cb41-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Deterministic Plan</span></span>
-<span id="cb41-99"><a href="#cb41-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-102"><a href="#cb41-102" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-103"><a href="#cb41-103" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">cpm</span>(proj)</span>
-<span id="cb41-104"><a href="#cb41-104" aria-hidden="true" tabindex="-1"></a>plan</span>
-<span id="cb41-105"><a href="#cb41-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-106"><a href="#cb41-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-107"><a href="#cb41-107" aria-hidden="true" tabindex="-1"></a>The plan finishes in <span class="in">`r plan$finish`</span> weeks. Every activity except MEP is critical; MEP has <span class="in">`r plan$activities$total_float[5]`</span> week of float.</span>
-<span id="cb41-108"><a href="#cb41-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-111"><a href="#cb41-111" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-112"><a href="#cb41-112" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
-<span id="cb41-113"><a href="#cb41-113" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
-<span id="cb41-114"><a href="#cb41-114" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The deterministic schedule. Grey bars after an activity show its total float; the dashed line is the project finish."</span></span>
-<span id="cb41-115"><a href="#cb41-115" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(plan)</span>
-<span id="cb41-116"><a href="#cb41-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-117"><a href="#cb41-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-118"><a href="#cb41-118" aria-hidden="true" tabindex="-1"></a><span class="fu">### Leveling the Crane</span></span>
-<span id="cb41-119"><a href="#cb41-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-120"><a href="#cb41-120" aria-hidden="true" tabindex="-1"></a>The plan has a problem: the envelope starts while the frame is still using the crane. With <span class="in">`level = TRUE`</span>, <span class="in">`cpm()`</span> schedules activities one at a time with a *serial schedule-generation scheme* [@kolisch1996]. It takes the eligible activity with the smallest late start and places it at the earliest time that satisfies its links *and* keeps every resource within capacity for the activity's whole duration.</span>
-<span id="cb41-121"><a href="#cb41-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-124"><a href="#cb41-124" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-125"><a href="#cb41-125" aria-hidden="true" tabindex="-1"></a>leveled <span class="ot">&lt;-</span> <span class="fu">cpm</span>(proj, <span class="at">level =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-126"><a href="#cb41-126" aria-hidden="true" tabindex="-1"></a>leveled<span class="sc">$</span>finish <span class="sc">-</span> plan<span class="sc">$</span>finish</span>
-<span id="cb41-127"><a href="#cb41-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-128"><a href="#cb41-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-131"><a href="#cb41-131" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-132"><a href="#cb41-132" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
-<span id="cb41-133"><a href="#cb41-133" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
-<span id="cb41-134"><a href="#cb41-134" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The resource-leveled schedule. The envelope now waits for the crane."</span></span>
-<span id="cb41-135"><a href="#cb41-135" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(leveled)</span>
-<span id="cb41-136"><a href="#cb41-136" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-137"><a href="#cb41-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-138"><a href="#cb41-138" aria-hidden="true" tabindex="-1"></a>One crane costs <span class="in">`r leveled$finish - plan$finish`</span> weeks. Once resources move dates, float stops meaning much, so <span class="in">`cpm()`</span> finds the critical activities differently: it traces the **driving path** back from the finish, through links that bind and through resource hand-offs.</span>
-<span id="cb41-139"><a href="#cb41-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-140"><a href="#cb41-140" aria-hidden="true" tabindex="-1"></a><span class="fu">## Merge Bias: Why Networks Finish Late</span></span>
-<span id="cb41-141"><a href="#cb41-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-142"><a href="#cb41-142" aria-hidden="true" tabindex="-1"></a>Before adding uncertainty to the building project, it's worth seeing the effect that makes network analysis necessary. Two 10-week activities run in parallel, each estimated as triangular from 8 to 12 weeks:</span>
-<span id="cb41-143"><a href="#cb41-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-146"><a href="#cb41-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-147"><a href="#cb41-147" aria-hidden="true" tabindex="-1"></a>parallel <span class="ot">&lt;-</span> <span class="fu">project_schedule</span>(</span>
-<span id="cb41-148"><a href="#cb41-148" aria-hidden="true" tabindex="-1"></a>  <span class="at">activities =</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="st">"Start"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Finish"</span>),</span>
-<span id="cb41-149"><a href="#cb41-149" aria-hidden="true" tabindex="-1"></a>                          <span class="at">duration =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">0</span>)),</span>
-<span id="cb41-150"><a href="#cb41-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">links =</span> <span class="fu">data.frame</span>(<span class="at">source =</span> <span class="fu">c</span>(<span class="st">"Start"</span>, <span class="st">"Start"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>),</span>
-<span id="cb41-151"><a href="#cb41-151" aria-hidden="true" tabindex="-1"></a>                     <span class="at">target =</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Finish"</span>, <span class="st">"Finish"</span>)),</span>
-<span id="cb41-152"><a href="#cb41-152" aria-hidden="true" tabindex="-1"></a>  <span class="at">duration_dists =</span> <span class="fu">list</span>(</span>
-<span id="cb41-153"><a href="#cb41-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">8</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">12</span>),</span>
-<span id="cb41-154"><a href="#cb41-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">Y =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">8</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">12</span>)</span>
-<span id="cb41-155"><a href="#cb41-155" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb41-156"><a href="#cb41-156" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-157"><a href="#cb41-157" aria-hidden="true" tabindex="-1"></a>par_risk <span class="ot">&lt;-</span> <span class="fu">sra</span>(parallel, <span class="at">num_sims =</span> <span class="dv">10000</span>)</span>
-<span id="cb41-158"><a href="#cb41-158" aria-hidden="true" tabindex="-1"></a>par_risk<span class="sc">$</span>prob_deterministic</span>
-<span id="cb41-159"><a href="#cb41-159" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-160"><a href="#cb41-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-161"><a href="#cb41-161" aria-hidden="true" tabindex="-1"></a>Each path alone has a 50% chance of finishing in 10 weeks. The project needs *both* to finish, so its chance is about `r round(100 * par_risk$prob_deterministic)`%. This is **merge bias**: wherever paths converge, the finish is set by whichever runs longest, so the expected finish is later than any single path suggests, even when every estimate is symmetric. Summing durations along one path can never show it.</span>
-<span id="cb41-162"><a href="#cb41-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-163"><a href="#cb41-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## Schedule Risk Analysis</span></span>
-<span id="cb41-164"><a href="#cb41-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-165"><a href="#cb41-165" aria-hidden="true" tabindex="-1"></a><span class="in">`sra()`</span> samples every uncertain quantity in each iteration, reschedules the network with CPM, and records the result. Here we keep the crane constraint in every iteration:</span>
-<span id="cb41-166"><a href="#cb41-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-169"><a href="#cb41-169" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-170"><a href="#cb41-170" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-171"><a href="#cb41-171" aria-hidden="true" tabindex="-1"></a>risk</span>
-<span id="cb41-172"><a href="#cb41-172" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-173"><a href="#cb41-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-176"><a href="#cb41-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-177"><a href="#cb41-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Cumulative probability of finishing by each date. The deterministic plan sits low on the curve."</span></span>
-<span id="cb41-178"><a href="#cb41-178" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"cdf"</span>)</span>
-<span id="cb41-179"><a href="#cb41-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-180"><a href="#cb41-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-181"><a href="#cb41-181" aria-hidden="true" tabindex="-1"></a>The leveled plan of <span class="in">`r leveled$finish`</span> weeks has a probability of only <span class="in">`r round(100 * risk$prob_deterministic)`</span>% of being met. The P80 is <span class="in">`r round(risk$percentiles[["80%"]], 1)`</span> weeks. The difference between the P80 and the P50 is the schedule contingency, and <span class="in">`contingency()`</span> from @sec-mcs works on the result directly:</span>
-<span id="cb41-182"><a href="#cb41-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-185"><a href="#cb41-185" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-186"><a href="#cb41-186" aria-hidden="true" tabindex="-1"></a><span class="fu">contingency</span>(risk, <span class="at">phigh =</span> <span class="fl">0.80</span>, <span class="at">pbase =</span> <span class="fl">0.50</span>)</span>
-<span id="cb41-187"><a href="#cb41-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-188"><a href="#cb41-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-189"><a href="#cb41-189" aria-hidden="true" tabindex="-1"></a><span class="fu">### On Time *and* On Budget</span></span>
-<span id="cb41-190"><a href="#cb41-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-191"><a href="#cb41-191" aria-hidden="true" tabindex="-1"></a>A client rarely wants only one of the two. Because each iteration simulates finish and cost together, <span class="in">`joint_confidence()`</span> can count how often the project meets both:</span>
-<span id="cb41-192"><a href="#cb41-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-195"><a href="#cb41-195" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-196"><a href="#cb41-196" aria-hidden="true" tabindex="-1"></a>jcl <span class="ot">&lt;-</span> <span class="fu">joint_confidence</span>(risk)</span>
-<span id="cb41-197"><a href="#cb41-197" aria-hidden="true" tabindex="-1"></a>jcl</span>
-<span id="cb41-198"><a href="#cb41-198" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-199"><a href="#cb41-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-200"><a href="#cb41-200" aria-hidden="true" tabindex="-1"></a>The joint probability can never exceed the smaller of the two separate ones. For the same reason, don't sell a P70 finish and a P70 budget as a "70% plan": the pair that reaches 70% *joint* confidence sits at a higher percentile. The 70% level itself comes from NASA, which budgets its larger projects that way <span class="co">[</span><span class="ot">@nasa2015</span><span class="co">]</span>.</span>
-<span id="cb41-201"><a href="#cb41-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-204"><a href="#cb41-204" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-205"><a href="#cb41-205" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Simulated finish and cost, colored by which deterministic targets each iteration meets. The red line traces the pairs with 70% joint confidence; the diamond is the balanced pair."</span></span>
-<span id="cb41-206"><a href="#cb41-206" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(jcl)</span>
-<span id="cb41-207"><a href="#cb41-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-208"><a href="#cb41-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-209"><a href="#cb41-209" aria-hidden="true" tabindex="-1"></a><span class="fu">### What Drives the Finish?</span></span>
-<span id="cb41-210"><a href="#cb41-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-211"><a href="#cb41-211" aria-hidden="true" tabindex="-1"></a>Knowing the finish distribution isn't enough; you need to know where to act. <span class="in">`sra()`</span> measures each activity four ways:</span>
-<span id="cb41-212"><a href="#cb41-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-213"><a href="#cb41-213" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb41-214"><a href="#cb41-214" aria-hidden="true" tabindex="-1"></a><span class="fu">## Criticality Measures</span></span>
-<span id="cb41-215"><a href="#cb41-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-216"><a href="#cb41-216" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Criticality index**: the share of iterations in which the activity is critical.</span>
-<span id="cb41-217"><a href="#cb41-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sensitivity**: the rank correlation between the activity's duration and the project finish.</span>
-<span id="cb41-218"><a href="#cb41-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cruciality index**: criticality × sensitivity <span class="co">[</span><span class="ot">@williams1992</span><span class="co">]</span>. It ranks activities by how much they actually *move* the finish.</span>
-<span id="cb41-219"><a href="#cb41-219" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Schedule sensitivity index (SSI)**: criticality × the activity's duration spread relative to the finish's spread <span class="co">[</span><span class="ot">@pmi2009</span><span class="co">]</span>.</span>
-<span id="cb41-220"><a href="#cb41-220" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb41-221"><a href="#cb41-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-224"><a href="#cb41-224" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-225"><a href="#cb41-225" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(risk)<span class="sc">$</span>activities</span>
-<span id="cb41-226"><a href="#cb41-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-227"><a href="#cb41-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-228"><a href="#cb41-228" aria-hidden="true" tabindex="-1"></a>Criticality alone can mislead. Fit-out (T6) is critical in every iteration, but its duration varies little, so it has low cruciality: shortening its uncertainty buys little. The frame and foundations are where uncertainty turns into delay.</span>
-<span id="cb41-229"><a href="#cb41-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-232"><a href="#cb41-232" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-233"><a href="#cb41-233" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
-<span id="cb41-234"><a href="#cb41-234" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
-<span id="cb41-235"><a href="#cb41-235" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Deterministic bars shaded by criticality index, with each activity's P10 to P90 finish range and P50 tick."</span></span>
-<span id="cb41-236"><a href="#cb41-236" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"gantt"</span>)</span>
-<span id="cb41-237"><a href="#cb41-237" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-238"><a href="#cb41-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-241"><a href="#cb41-241" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-242"><a href="#cb41-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Activities ranked by cruciality index."</span></span>
-<span id="cb41-243"><a href="#cb41-243" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"tornado"</span>)</span>
-<span id="cb41-244"><a href="#cb41-244" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-245"><a href="#cb41-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-246"><a href="#cb41-246" aria-hidden="true" tabindex="-1"></a><span class="fu">### Risk Events</span></span>
-<span id="cb41-247"><a href="#cb41-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-248"><a href="#cb41-248" aria-hidden="true" tabindex="-1"></a>The two events in the register (adverse weather and late design changes) each occur independently with their stated probability and add a sampled delay and cost to the activities they affect:</span>
-<span id="cb41-249"><a href="#cb41-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-252"><a href="#cb41-252" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-253"><a href="#cb41-253" aria-hidden="true" tabindex="-1"></a>risk<span class="sc">$</span>risk_stats</span>
-<span id="cb41-254"><a href="#cb41-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-255"><a href="#cb41-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-256"><a href="#cb41-256" aria-hidden="true" tabindex="-1"></a><span class="in">`finish_impact`</span> is the mean finish when the risk occurred minus the mean when it didn't. Rank risk responses by it:</span>
-<span id="cb41-257"><a href="#cb41-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-260"><a href="#cb41-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-261"><a href="#cb41-261" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Risk events ranked by their mean impact on the finish."</span></span>
-<span id="cb41-262"><a href="#cb41-262" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"tornado"</span>, <span class="at">metric =</span> <span class="st">"risk"</span>)</span>
-<span id="cb41-263"><a href="#cb41-263" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-264"><a href="#cb41-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-265"><a href="#cb41-265" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cost and Resources Over Time</span></span>
-<span id="cb41-266"><a href="#cb41-266" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-267"><a href="#cb41-267" aria-hidden="true" tabindex="-1"></a>Every activity's cost (resource units × rate × duration, plus fixed cost and any risk costs) is spread over its dates, giving a cost S-curve with an uncertainty band. Resource usage gets the same treatment, and with leveling it never exceeds capacity:</span>
-<span id="cb41-268"><a href="#cb41-268" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-271"><a href="#cb41-271" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-272"><a href="#cb41-272" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Cumulative cost: P50 line and P10 to P90 band."</span></span>
-<span id="cb41-273"><a href="#cb41-273" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"cost"</span>)</span>
-<span id="cb41-274"><a href="#cb41-274" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-275"><a href="#cb41-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-278"><a href="#cb41-278" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-279"><a href="#cb41-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Resource usage against capacity, P50 line and P10 to P90 band."</span></span>
-<span id="cb41-280"><a href="#cb41-280" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
-<span id="cb41-281"><a href="#cb41-281" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"resources"</span>)</span>
-<span id="cb41-282"><a href="#cb41-282" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-283"><a href="#cb41-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-284"><a href="#cb41-284" aria-hidden="true" tabindex="-1"></a><span class="fu">## Risks That Flow Through Resources</span></span>
-<span id="cb41-285"><a href="#cb41-285" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-286"><a href="#cb41-286" aria-hidden="true" tabindex="-1"></a>The risk register treats every risk as independent and aims it at specific activities. Real risks don't behave that way. A regional construction boom tightens the labor market *and* the supply chain at the same time, and a labor shortage doesn't hit one activity: it slows every activity that uses the affected crews.</span>
-<span id="cb41-287"><a href="#cb41-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-288"><a href="#cb41-288" aria-hidden="true" tabindex="-1"></a>The probabilistic networks of @sec-network capture the first part: risks that share a root cause. <span class="in">`project_schedule()`</span> connects such a network to the schedule through <span class="in">`risk_effects`</span>, which link network nodes to **resources**. A productivity effect slows every activity assigned to the resource; a rate effect raises its cost.</span>
-<span id="cb41-289"><a href="#cb41-289" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-292"><a href="#cb41-292" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-293"><a href="#cb41-293" aria-hidden="true" tabindex="-1"></a>boom_net <span class="ot">&lt;-</span> <span class="fu">prob_net</span>(</span>
-<span id="cb41-294"><a href="#cb41-294" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="st">"Boom"</span>, <span class="st">"Labor"</span>, <span class="st">"Supply"</span>)),</span>
-<span id="cb41-295"><a href="#cb41-295" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">source =</span> <span class="fu">c</span>(<span class="st">"Boom"</span>, <span class="st">"Boom"</span>), <span class="at">target =</span> <span class="fu">c</span>(<span class="st">"Labor"</span>, <span class="st">"Supply"</span>)),</span>
-<span id="cb41-296"><a href="#cb41-296" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
-<span id="cb41-297"><a href="#cb41-297" aria-hidden="true" tabindex="-1"></a>    <span class="at">Boom =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.6</span>)),</span>
-<span id="cb41-298"><a href="#cb41-298" aria-hidden="true" tabindex="-1"></a>    <span class="at">Labor =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>, <span class="at">condition =</span> <span class="st">"Boom"</span>,</span>
-<span id="cb41-299"><a href="#cb41-299" aria-hidden="true" tabindex="-1"></a>      <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">0.2</span>)),</span>
-<span id="cb41-300"><a href="#cb41-300" aria-hidden="true" tabindex="-1"></a>      <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.15</span>, <span class="fl">0.85</span>))),</span>
-<span id="cb41-301"><a href="#cb41-301" aria-hidden="true" tabindex="-1"></a>    <span class="at">Supply =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>, <span class="at">condition =</span> <span class="st">"Boom"</span>,</span>
-<span id="cb41-302"><a href="#cb41-302" aria-hidden="true" tabindex="-1"></a>      <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.3</span>)),</span>
-<span id="cb41-303"><a href="#cb41-303" aria-hidden="true" tabindex="-1"></a>      <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.9</span>)))</span>
-<span id="cb41-304"><a href="#cb41-304" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb41-305"><a href="#cb41-305" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-306"><a href="#cb41-306" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-307"><a href="#cb41-307" aria-hidden="true" tabindex="-1"></a>boom_effects <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb41-308"><a href="#cb41-308" aria-hidden="true" tabindex="-1"></a>  <span class="co"># A labor shortage slows both crews that MEP and fit-out depend on.</span></span>
-<span id="cb41-309"><a href="#cb41-309" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Labor"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"MEP subcontractor"</span>, <span class="st">"Finishing crew"</span>),</span>
-<span id="cb41-310"><a href="#cb41-310" aria-hidden="true" tabindex="-1"></a>       <span class="at">effect =</span> <span class="st">"productivity"</span>,</span>
-<span id="cb41-311"><a href="#cb41-311" aria-hidden="true" tabindex="-1"></a>       <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>, <span class="at">a =</span> <span class="fl">0.7</span>, <span class="at">b =</span> <span class="fl">0.85</span>, <span class="at">c =</span> <span class="fl">0.95</span>)),</span>
-<span id="cb41-312"><a href="#cb41-312" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Supply-chain pressure raises concrete and steel costs.</span></span>
-<span id="cb41-313"><a href="#cb41-313" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Supply"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"Concrete crew"</span>, <span class="st">"Steel erector"</span>),</span>
-<span id="cb41-314"><a href="#cb41-314" aria-hidden="true" tabindex="-1"></a>       <span class="at">effect =</span> <span class="st">"rate"</span>,</span>
-<span id="cb41-315"><a href="#cb41-315" aria-hidden="true" tabindex="-1"></a>       <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"uniform"</span>, <span class="at">min =</span> <span class="fl">1.1</span>, <span class="at">max =</span> <span class="fl">1.3</span>))</span>
-<span id="cb41-316"><a href="#cb41-316" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-317"><a href="#cb41-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-318"><a href="#cb41-318" aria-hidden="true" tabindex="-1"></a>proj_boom <span class="ot">&lt;-</span> <span class="fu">project_schedule</span>(</span>
-<span id="cb41-319"><a href="#cb41-319" aria-hidden="true" tabindex="-1"></a>  <span class="at">activities         =</span> bp<span class="sc">$</span>schedule_activities,</span>
-<span id="cb41-320"><a href="#cb41-320" aria-hidden="true" tabindex="-1"></a>  <span class="at">links              =</span> bp<span class="sc">$</span>schedule_links,</span>
-<span id="cb41-321"><a href="#cb41-321" aria-hidden="true" tabindex="-1"></a>  <span class="at">duration_dists     =</span> bp<span class="sc">$</span>duration_dists,</span>
-<span id="cb41-322"><a href="#cb41-322" aria-hidden="true" tabindex="-1"></a>  <span class="at">resources          =</span> bp<span class="sc">$</span>schedule_resources,</span>
-<span id="cb41-323"><a href="#cb41-323" aria-hidden="true" tabindex="-1"></a>  <span class="at">productivity_dists =</span> bp<span class="sc">$</span>productivity_dists,</span>
-<span id="cb41-324"><a href="#cb41-324" aria-hidden="true" tabindex="-1"></a>  <span class="at">assignments        =</span> bp<span class="sc">$</span>schedule_assignments,</span>
-<span id="cb41-325"><a href="#cb41-325" aria-hidden="true" tabindex="-1"></a>  <span class="at">risks              =</span> bp<span class="sc">$</span>risk_register,</span>
-<span id="cb41-326"><a href="#cb41-326" aria-hidden="true" tabindex="-1"></a>  <span class="at">cor_mat            =</span> bp<span class="sc">$</span>cor_mat[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>],</span>
-<span id="cb41-327"><a href="#cb41-327" aria-hidden="true" tabindex="-1"></a>  <span class="at">start_date         =</span> bp<span class="sc">$</span>start_date,</span>
-<span id="cb41-328"><a href="#cb41-328" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_unit          =</span> <span class="st">"weeks"</span>,</span>
-<span id="cb41-329"><a href="#cb41-329" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk_net           =</span> boom_net,</span>
-<span id="cb41-330"><a href="#cb41-330" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk_effects       =</span> boom_effects</span>
-<span id="cb41-331"><a href="#cb41-331" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-332"><a href="#cb41-332" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-333"><a href="#cb41-333" aria-hidden="true" tabindex="-1"></a>risk_boom <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj_boom, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb41-334"><a href="#cb41-334" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">register_only =</span> risk<span class="sc">$</span>percentiles, <span class="at">with_network =</span> risk_boom<span class="sc">$</span>percentiles)</span>
-<span id="cb41-335"><a href="#cb41-335" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-336"><a href="#cb41-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-337"><a href="#cb41-337" aria-hidden="true" tabindex="-1"></a>One labor-shortage node now slows three activities at once (the envelope, MEP and fit-out, through the two crews), and because labor and supply share a root cause, bad news arrives in clusters. The node statistics show how each part of the network moves the finish and cost:</span>
-<span id="cb41-338"><a href="#cb41-338" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-341"><a href="#cb41-341" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb41-342"><a href="#cb41-342" aria-hidden="true" tabindex="-1"></a>risk_boom<span class="sc">$</span>risk_net_stats</span>
-<span id="cb41-343"><a href="#cb41-343" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb41-344"><a href="#cb41-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-345"><a href="#cb41-345" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb41-346"><a href="#cb41-346" aria-hidden="true" tabindex="-1"></a><span class="fu">## Seeing Is Not Doing (Again)</span></span>
-<span id="cb41-347"><a href="#cb41-347" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-348"><a href="#cb41-348" aria-hidden="true" tabindex="-1"></a><span class="in">`Supply`</span> only raises cost rates, yet it shows a finish impact. That's not a bug: <span class="in">`finish_impact`</span> compares iterations where a node fired with those where it didn't, so <span class="in">`Supply`</span> borrows some of <span class="in">`Labor`</span>'s delay through their shared parent, <span class="in">`Boom`</span>. This is the *seeing* comparison from @sec-network. Before deciding which risk to mitigate, ask what happens when you *intervene* on it, which is a different question.</span>
-<span id="cb41-349"><a href="#cb41-349" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb41-350"><a href="#cb41-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-351"><a href="#cb41-351" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Core Functions</span></span>
-<span id="cb41-352"><a href="#cb41-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-353"><a href="#cb41-353" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span></span>
-<span id="cb41-354"><a href="#cb41-354" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|---------|</span></span>
-<span id="cb41-355"><a href="#cb41-355" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`project_schedule()`</span> <span class="pp">|</span> Validates and assembles activities, links, distributions, resources, assignments, risks and risk networks <span class="pp">|</span></span>
-<span id="cb41-356"><a href="#cb41-356" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cpm()`</span> <span class="pp">|</span> Deterministic critical path schedule, optionally resource-leveled <span class="pp">|</span></span>
-<span id="cb41-357"><a href="#cb41-357" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra()`</span> <span class="pp">|</span> Monte Carlo schedule risk analysis: reruns CPM in every iteration <span class="pp">|</span></span>
-<span id="cb41-358"><a href="#cb41-358" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot()`</span> <span class="pp">|</span> Network, Gantt, finish, CDF, tornado, cost and resource views of all three <span class="pp">|</span></span>
-<span id="cb41-359"><a href="#cb41-359" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-360"><a href="#cb41-360" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb41-361"><a href="#cb41-361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-362"><a href="#cb41-362" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
-<span id="cb41-363"><a href="#cb41-363" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key Takeaways</span></span>
-<span id="cb41-364"><a href="#cb41-364" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-365"><a href="#cb41-365" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Summing task durations ignores network logic. **CPM** schedules the network with a forward and a backward pass; zero-float activities form the critical path.</span>
-<span id="cb41-366"><a href="#cb41-366" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Resource leveling** respects capacity. A single shared resource can add weeks to a plan that looks fine on paper.</span>
-<span id="cb41-367"><a href="#cb41-367" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Merge bias** makes networks finish later than their deterministic plan, even with symmetric estimates, so plans typically sit at a low percentile.</span>
-<span id="cb41-368"><a href="#cb41-368" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cruciality** (criticality × sensitivity) shows which activities actually move the finish; criticality alone can point at activities that never vary.</span>
-<span id="cb41-369"><a href="#cb41-369" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Connecting a **risk network** to resources lets one risk slow every task that uses a crew, and lets risks with a shared cause strike together.</span>
-<span id="cb41-370"><a href="#cb41-370" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb41-371"><a href="#cb41-371" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-372"><a href="#cb41-372" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
-<span id="cb41-373"><a href="#cb41-373" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-374"><a href="#cb41-374" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Float in practice.** MEP (T5) has one week of float in the deterministic plan. Increase its duration by 2 weeks in <span class="in">`bp$schedule_activities`</span> and rerun <span class="in">`cpm()`</span>. What happens to the project finish and the critical path? Why?</span>
-<span id="cb41-375"><a href="#cb41-375" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-376"><a href="#cb41-376" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Buy a second crane.** ★ Change the tower crane's capacity from 1 to 2 and rerun the leveled <span class="in">`sra()`</span>. How much does the P80 finish improve? Weigh that against the crane's cost (its rate is in <span class="in">`bp$schedule_resources`</span>).</span>
-<span id="cb41-377"><a href="#cb41-377" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-378"><a href="#cb41-378" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Remove the overlap.** Replace the SS+8 and FF+2 links between the frame (T3) and the envelope (T4) with a single finish-to-start link. How does the deterministic finish change? What does that tell you about the value of overlapping work?</span>
-<span id="cb41-379"><a href="#cb41-379" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-380"><a href="#cb41-380" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Critical but not crucial.** Explain why fit-out (T6) can have a criticality index of 1 but a low cruciality index. What would you need to change in the model for T6 to become crucial?</span>
-<span id="cb41-381"><a href="#cb41-381" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-382"><a href="#cb41-382" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Mitigate the shortage.** ★ Halve the probability that <span class="in">`Labor`</span> occurs when <span class="in">`Boom`</span> is active (from 0.8 to 0.4) and rerun the analysis with the risk network. How much does the P80 finish move? Does <span class="in">`Supply`</span>'s finish impact change, even though you didn't touch it?</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Hurry Up and Wait: Critical Path and Schedule Risk Analysis {#sec-schedule}</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; *"It always takes longer than you expect, even when you take into account Hofstadter's Law."*</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; — Douglas Hofstadter</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>Monte Carlo simulation (@sec-mcs) adds up task durations. That's exactly right for a single chain of tasks, and it's exactly wrong for almost every real schedule. Real schedules have parallel paths that merge, work that overlaps, and crews that two activities both need at the same time. A task list can't see any of that. A schedule network can.</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>This chapter puts the network back in. We start with the **critical path method** (CPM), the deterministic backbone of every project schedule, then run it thousands of times with uncertain durations, uncertain productivity, and discrete risk events. That's **schedule risk analysis** (SRA). Finally, we connect the probabilistic networks of @sec-network to the schedule, so that one risk can reach many tasks through the resources they share.</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon=false}</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Objectives</span></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>By the end of this chapter, you will be able to:</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Build a resource-loaded schedule with <span class="in">`project_schedule()`</span>, including FS, SS, FF and SF links with lags</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Compute early and late dates, float and the critical path with <span class="in">`cpm()`</span>, with and without resource leveling</span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Explain merge bias and why a network finishes later than its deterministic plan</span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Run <span class="in">`sra()`</span> and interpret finish percentiles, criticality, cruciality and risk-event impacts</span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Feed a probabilistic risk network into the schedule so that risks act through resources</span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## From Task Lists to Networks</span></span>
+<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a>A schedule network has activities (the nodes) and precedence links (the arrows). The precedence diagramming method allows four kinds of link, each with an optional **lag** (a delay) or **lead** (a negative lag):</span>
+<span id="cb47-25"><a href="#cb47-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-26"><a href="#cb47-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Link <span class="pp">|</span> Meaning <span class="pp">|</span> Constraint on the successor <span class="pp">|</span></span>
+<span id="cb47-27"><a href="#cb47-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|---------|-----------------------------|</span></span>
+<span id="cb47-28"><a href="#cb47-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FS (finish-to-start) <span class="pp">|</span> B can't start until A finishes <span class="pp">|</span> start(B) ≥ finish(A) + lag <span class="pp">|</span></span>
+<span id="cb47-29"><a href="#cb47-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SS (start-to-start) <span class="pp">|</span> B can't start until A has started <span class="pp">|</span> start(B) ≥ start(A) + lag <span class="pp">|</span></span>
+<span id="cb47-30"><a href="#cb47-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FF (finish-to-finish) <span class="pp">|</span> B can't finish until A has finished <span class="pp">|</span> finish(B) ≥ finish(A) + lag <span class="pp">|</span></span>
+<span id="cb47-31"><a href="#cb47-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SF (start-to-finish) <span class="pp">|</span> B can't finish until A has started <span class="pp">|</span> finish(B) ≥ start(A) + lag <span class="pp">|</span></span>
+<span id="cb47-32"><a href="#cb47-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-33"><a href="#cb47-33" aria-hidden="true" tabindex="-1"></a>CPM schedules the network in two passes <span class="co">[</span><span class="ot">@kelley1959</span><span class="co">]</span>. The **forward pass** visits activities in dependency order and starts each one as early as its links allow, giving the *early start* and *early finish* of every activity and the project finish. The **backward pass** works back from the project finish and gives each activity's *late start* and *late finish*: the latest it can run without delaying the project.</span>
+<span id="cb47-34"><a href="#cb47-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-35"><a href="#cb47-35" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb47-36"><a href="#cb47-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## Float and the Critical Path</span></span>
+<span id="cb47-37"><a href="#cb47-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-38"><a href="#cb47-38" aria-hidden="true" tabindex="-1"></a>**Total float** is late start minus early start: how far an activity can slip without moving the project finish. **Free float** is how far it can slip without delaying any successor. Activities with zero total float form the **critical path**. Delay any of them and the whole project slips, day for day.</span>
+<span id="cb47-39"><a href="#cb47-39" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-40"><a href="#cb47-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-41"><a href="#cb47-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Building Project Schedule</span></span>
+<span id="cb47-42"><a href="#cb47-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-43"><a href="#cb47-43" aria-hidden="true" tabindex="-1"></a>The <span class="in">`building_project`</span> dataset includes a resource-loaded schedule for a six-package mid-rise building, in weeks:</span>
+<span id="cb47-44"><a href="#cb47-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-45"><a href="#cb47-45" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
+<span id="cb47-46"><a href="#cb47-46" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb47-47"><a href="#cb47-47" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(PRA)</span>
+<span id="cb47-48"><a href="#cb47-48" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb47-49"><a href="#cb47-49" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> building_project</span>
+<span id="cb47-50"><a href="#cb47-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-51"><a href="#cb47-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-54"><a href="#cb47-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-55"><a href="#cb47-55" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_activities</span>
+<span id="cb47-56"><a href="#cb47-56" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_links</span>
+<span id="cb47-57"><a href="#cb47-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-58"><a href="#cb47-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-59"><a href="#cb47-59" aria-hidden="true" tabindex="-1"></a>The logic overlaps work the way real construction does. The envelope (T4) starts 8 weeks into the structural frame (SS+8) and can't finish until 2 weeks after the frame does (FF+2). MEP rough-in starts 4 weeks into the envelope. Fit-out (T6) follows the envelope, may start 6 weeks into MEP, and finishes at least 4 weeks after it. Fit-out has no duration of its own: it's 24 crew-weeks of work by two finishing crews, so its duration depends on how productive those crews are.</span>
+<span id="cb47-60"><a href="#cb47-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-61"><a href="#cb47-61" aria-hidden="true" tabindex="-1"></a>Resources carry a capacity and a weekly cost rate, and the assignments say who works on what:</span>
+<span id="cb47-62"><a href="#cb47-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-65"><a href="#cb47-65" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-66"><a href="#cb47-66" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_resources</span>
+<span id="cb47-67"><a href="#cb47-67" aria-hidden="true" tabindex="-1"></a>bp<span class="sc">$</span>schedule_assignments</span>
+<span id="cb47-68"><a href="#cb47-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-69"><a href="#cb47-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-70"><a href="#cb47-70" aria-hidden="true" tabindex="-1"></a>There is only **one tower crane**, and the foundations, the frame and the envelope all need it. Hold that thought.</span>
+<span id="cb47-71"><a href="#cb47-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-72"><a href="#cb47-72" aria-hidden="true" tabindex="-1"></a><span class="in">`project_schedule()`</span> checks all of this and assembles the network. Durations of T1 to T5 are triangular, correlated through the task correlation matrix, and two discrete risk events come from the risk register:</span>
+<span id="cb47-73"><a href="#cb47-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-76"><a href="#cb47-76" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-77"><a href="#cb47-77" aria-hidden="true" tabindex="-1"></a>proj <span class="ot">&lt;-</span> <span class="fu">project_schedule</span>(</span>
+<span id="cb47-78"><a href="#cb47-78" aria-hidden="true" tabindex="-1"></a>  <span class="at">activities         =</span> bp<span class="sc">$</span>schedule_activities,</span>
+<span id="cb47-79"><a href="#cb47-79" aria-hidden="true" tabindex="-1"></a>  <span class="at">links              =</span> bp<span class="sc">$</span>schedule_links,</span>
+<span id="cb47-80"><a href="#cb47-80" aria-hidden="true" tabindex="-1"></a>  <span class="at">duration_dists     =</span> bp<span class="sc">$</span>duration_dists,</span>
+<span id="cb47-81"><a href="#cb47-81" aria-hidden="true" tabindex="-1"></a>  <span class="at">resources          =</span> bp<span class="sc">$</span>schedule_resources,</span>
+<span id="cb47-82"><a href="#cb47-82" aria-hidden="true" tabindex="-1"></a>  <span class="at">productivity_dists =</span> bp<span class="sc">$</span>productivity_dists,</span>
+<span id="cb47-83"><a href="#cb47-83" aria-hidden="true" tabindex="-1"></a>  <span class="at">assignments        =</span> bp<span class="sc">$</span>schedule_assignments,</span>
+<span id="cb47-84"><a href="#cb47-84" aria-hidden="true" tabindex="-1"></a>  <span class="at">risks              =</span> bp<span class="sc">$</span>risk_register,</span>
+<span id="cb47-85"><a href="#cb47-85" aria-hidden="true" tabindex="-1"></a>  <span class="at">cor_mat            =</span> bp<span class="sc">$</span>cor_mat[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>],</span>
+<span id="cb47-86"><a href="#cb47-86" aria-hidden="true" tabindex="-1"></a>  <span class="at">start_date         =</span> bp<span class="sc">$</span>start_date,</span>
+<span id="cb47-87"><a href="#cb47-87" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_unit          =</span> <span class="st">"weeks"</span></span>
+<span id="cb47-88"><a href="#cb47-88" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-89"><a href="#cb47-89" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-90"><a href="#cb47-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-93"><a href="#cb47-93" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-94"><a href="#cb47-94" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The building schedule as an activity-on-node network. The deterministic critical path is in red; edge labels show link types and lags other than plain finish-to-start."</span></span>
+<span id="cb47-95"><a href="#cb47-95" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(proj)</span>
+<span id="cb47-96"><a href="#cb47-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-97"><a href="#cb47-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-98"><a href="#cb47-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Deterministic Plan</span></span>
+<span id="cb47-99"><a href="#cb47-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-102"><a href="#cb47-102" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-103"><a href="#cb47-103" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">cpm</span>(proj)</span>
+<span id="cb47-104"><a href="#cb47-104" aria-hidden="true" tabindex="-1"></a>plan</span>
+<span id="cb47-105"><a href="#cb47-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-106"><a href="#cb47-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-107"><a href="#cb47-107" aria-hidden="true" tabindex="-1"></a>The plan finishes in <span class="in">`r plan$finish`</span> weeks. Every activity except MEP is critical; MEP has <span class="in">`r plan$activities$total_float[5]`</span> week of float.</span>
+<span id="cb47-108"><a href="#cb47-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-111"><a href="#cb47-111" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-112"><a href="#cb47-112" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb47-113"><a href="#cb47-113" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
+<span id="cb47-114"><a href="#cb47-114" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The deterministic schedule. Grey bars after an activity show its total float; the dashed line is the project finish."</span></span>
+<span id="cb47-115"><a href="#cb47-115" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(plan)</span>
+<span id="cb47-116"><a href="#cb47-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-117"><a href="#cb47-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-118"><a href="#cb47-118" aria-hidden="true" tabindex="-1"></a><span class="fu">### Leveling the Crane</span></span>
+<span id="cb47-119"><a href="#cb47-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-120"><a href="#cb47-120" aria-hidden="true" tabindex="-1"></a>The plan has a problem: the envelope starts while the frame is still using the crane. With <span class="in">`level = TRUE`</span>, <span class="in">`cpm()`</span> schedules activities one at a time with a *serial schedule-generation scheme* [@kolisch1996]. It takes the eligible activity with the smallest late start and places it at the earliest time that satisfies its links *and* keeps every resource within capacity for the activity's whole duration.</span>
+<span id="cb47-121"><a href="#cb47-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-124"><a href="#cb47-124" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-125"><a href="#cb47-125" aria-hidden="true" tabindex="-1"></a>leveled <span class="ot">&lt;-</span> <span class="fu">cpm</span>(proj, <span class="at">level =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-126"><a href="#cb47-126" aria-hidden="true" tabindex="-1"></a>leveled<span class="sc">$</span>finish <span class="sc">-</span> plan<span class="sc">$</span>finish</span>
+<span id="cb47-127"><a href="#cb47-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-128"><a href="#cb47-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-131"><a href="#cb47-131" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-132"><a href="#cb47-132" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb47-133"><a href="#cb47-133" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
+<span id="cb47-134"><a href="#cb47-134" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The resource-leveled schedule. The envelope now waits for the crane."</span></span>
+<span id="cb47-135"><a href="#cb47-135" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(leveled)</span>
+<span id="cb47-136"><a href="#cb47-136" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-137"><a href="#cb47-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-138"><a href="#cb47-138" aria-hidden="true" tabindex="-1"></a>One crane costs <span class="in">`r leveled$finish - plan$finish`</span> weeks. Once resources move dates, float stops meaning much, so <span class="in">`cpm()`</span> finds the critical activities differently: it traces the **driving path** back from the finish, through links that bind and through resource hand-offs.</span>
+<span id="cb47-139"><a href="#cb47-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-140"><a href="#cb47-140" aria-hidden="true" tabindex="-1"></a><span class="fu">## Merge Bias: Why Networks Finish Late</span></span>
+<span id="cb47-141"><a href="#cb47-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-142"><a href="#cb47-142" aria-hidden="true" tabindex="-1"></a>Before adding uncertainty to the building project, it's worth seeing the effect that makes network analysis necessary. Two 10-week activities run in parallel, each estimated as triangular from 8 to 12 weeks:</span>
+<span id="cb47-143"><a href="#cb47-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-146"><a href="#cb47-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-147"><a href="#cb47-147" aria-hidden="true" tabindex="-1"></a>parallel <span class="ot">&lt;-</span> <span class="fu">project_schedule</span>(</span>
+<span id="cb47-148"><a href="#cb47-148" aria-hidden="true" tabindex="-1"></a>  <span class="at">activities =</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="st">"Start"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Finish"</span>),</span>
+<span id="cb47-149"><a href="#cb47-149" aria-hidden="true" tabindex="-1"></a>                          <span class="at">duration =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">0</span>)),</span>
+<span id="cb47-150"><a href="#cb47-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">links =</span> <span class="fu">data.frame</span>(<span class="at">source =</span> <span class="fu">c</span>(<span class="st">"Start"</span>, <span class="st">"Start"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>),</span>
+<span id="cb47-151"><a href="#cb47-151" aria-hidden="true" tabindex="-1"></a>                     <span class="at">target =</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Finish"</span>, <span class="st">"Finish"</span>)),</span>
+<span id="cb47-152"><a href="#cb47-152" aria-hidden="true" tabindex="-1"></a>  <span class="at">duration_dists =</span> <span class="fu">list</span>(</span>
+<span id="cb47-153"><a href="#cb47-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">8</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">12</span>),</span>
+<span id="cb47-154"><a href="#cb47-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">Y =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"triangular"</span>, <span class="at">a =</span> <span class="dv">8</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">c =</span> <span class="dv">12</span>)</span>
+<span id="cb47-155"><a href="#cb47-155" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb47-156"><a href="#cb47-156" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-157"><a href="#cb47-157" aria-hidden="true" tabindex="-1"></a>par_risk <span class="ot">&lt;-</span> <span class="fu">sra</span>(parallel, <span class="at">num_sims =</span> <span class="dv">10000</span>)</span>
+<span id="cb47-158"><a href="#cb47-158" aria-hidden="true" tabindex="-1"></a>par_risk<span class="sc">$</span>prob_deterministic</span>
+<span id="cb47-159"><a href="#cb47-159" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-160"><a href="#cb47-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-161"><a href="#cb47-161" aria-hidden="true" tabindex="-1"></a>Each path alone has a 50% chance of finishing in 10 weeks. The project needs *both* to finish, so its chance is about `r round(100 * par_risk$prob_deterministic)`%. This is **merge bias**: wherever paths converge, the finish is set by whichever runs longest, so the expected finish is later than any single path suggests, even when every estimate is symmetric. Summing durations along one path can never show it.</span>
+<span id="cb47-162"><a href="#cb47-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-163"><a href="#cb47-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## Schedule Risk Analysis</span></span>
+<span id="cb47-164"><a href="#cb47-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-165"><a href="#cb47-165" aria-hidden="true" tabindex="-1"></a><span class="in">`sra()`</span> samples every uncertain quantity in each iteration, reschedules the network with CPM, and records the result. Here we keep the crane constraint in every iteration:</span>
+<span id="cb47-166"><a href="#cb47-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-169"><a href="#cb47-169" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-170"><a href="#cb47-170" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>, <span class="at">importance =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-171"><a href="#cb47-171" aria-hidden="true" tabindex="-1"></a>risk</span>
+<span id="cb47-172"><a href="#cb47-172" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-173"><a href="#cb47-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-176"><a href="#cb47-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-177"><a href="#cb47-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Cumulative probability of finishing by each date. The deterministic plan sits low on the curve."</span></span>
+<span id="cb47-178"><a href="#cb47-178" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"cdf"</span>)</span>
+<span id="cb47-179"><a href="#cb47-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-180"><a href="#cb47-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-181"><a href="#cb47-181" aria-hidden="true" tabindex="-1"></a>The leveled plan of <span class="in">`r leveled$finish`</span> weeks has a probability of only <span class="in">`r round(100 * risk$prob_deterministic)`</span>% of being met. The P80 is <span class="in">`r round(risk$percentiles[["80%"]], 1)`</span> weeks. The difference between the P80 and the P50 is the schedule contingency, and <span class="in">`contingency()`</span> from @sec-mcs works on the result directly:</span>
+<span id="cb47-182"><a href="#cb47-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-185"><a href="#cb47-185" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-186"><a href="#cb47-186" aria-hidden="true" tabindex="-1"></a><span class="fu">contingency</span>(risk, <span class="at">phigh =</span> <span class="fl">0.80</span>, <span class="at">pbase =</span> <span class="fl">0.50</span>)</span>
+<span id="cb47-187"><a href="#cb47-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-188"><a href="#cb47-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-189"><a href="#cb47-189" aria-hidden="true" tabindex="-1"></a><span class="fu">### On Time *and* On Budget</span></span>
+<span id="cb47-190"><a href="#cb47-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-191"><a href="#cb47-191" aria-hidden="true" tabindex="-1"></a>A client rarely wants only one of the two. Because each iteration simulates finish and cost together, <span class="in">`joint_confidence()`</span> can count how often the project meets both:</span>
+<span id="cb47-192"><a href="#cb47-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-195"><a href="#cb47-195" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-196"><a href="#cb47-196" aria-hidden="true" tabindex="-1"></a>jcl <span class="ot">&lt;-</span> <span class="fu">joint_confidence</span>(risk)</span>
+<span id="cb47-197"><a href="#cb47-197" aria-hidden="true" tabindex="-1"></a>jcl</span>
+<span id="cb47-198"><a href="#cb47-198" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-199"><a href="#cb47-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-200"><a href="#cb47-200" aria-hidden="true" tabindex="-1"></a>The joint probability can never exceed the smaller of the two separate ones. For the same reason, don't sell a P70 finish and a P70 budget as a "70% plan": the pair that reaches 70% *joint* confidence sits at a higher percentile. The 70% level itself comes from NASA, which budgets its larger projects that way <span class="co">[</span><span class="ot">@nasa2015</span><span class="co">]</span>.</span>
+<span id="cb47-201"><a href="#cb47-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-204"><a href="#cb47-204" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-205"><a href="#cb47-205" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Simulated finish and cost, colored by which deterministic targets each iteration meets. The red line traces the pairs with 70% joint confidence; the diamond is the balanced pair."</span></span>
+<span id="cb47-206"><a href="#cb47-206" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(jcl)</span>
+<span id="cb47-207"><a href="#cb47-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-208"><a href="#cb47-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-209"><a href="#cb47-209" aria-hidden="true" tabindex="-1"></a><span class="fu">### What Drives the Finish?</span></span>
+<span id="cb47-210"><a href="#cb47-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-211"><a href="#cb47-211" aria-hidden="true" tabindex="-1"></a>Knowing the finish distribution isn't enough; you need to know where to act. <span class="in">`sra()`</span> measures each activity four ways:</span>
+<span id="cb47-212"><a href="#cb47-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-213"><a href="#cb47-213" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb47-214"><a href="#cb47-214" aria-hidden="true" tabindex="-1"></a><span class="fu">## Criticality Measures</span></span>
+<span id="cb47-215"><a href="#cb47-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-216"><a href="#cb47-216" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Criticality index**: the share of iterations in which the activity is critical.</span>
+<span id="cb47-217"><a href="#cb47-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sensitivity**: the rank correlation between the activity's duration and the project finish.</span>
+<span id="cb47-218"><a href="#cb47-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cruciality index**: criticality × sensitivity <span class="co">[</span><span class="ot">@williams1992</span><span class="co">]</span>. It ranks activities by how much they actually *move* the finish.</span>
+<span id="cb47-219"><a href="#cb47-219" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Schedule sensitivity index (SSI)**: criticality × the activity's duration spread relative to the finish's spread <span class="co">[</span><span class="ot">@pmi2009</span><span class="co">]</span>.</span>
+<span id="cb47-220"><a href="#cb47-220" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-221"><a href="#cb47-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-224"><a href="#cb47-224" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-225"><a href="#cb47-225" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(risk)<span class="sc">$</span>activities</span>
+<span id="cb47-226"><a href="#cb47-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-227"><a href="#cb47-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-228"><a href="#cb47-228" aria-hidden="true" tabindex="-1"></a>Criticality alone can mislead. Fit-out (T6) is critical in every iteration, but its duration varies little, so it has low cruciality: shortening its uncertainty buys little. The frame and foundations are where uncertainty turns into delay.</span>
+<span id="cb47-229"><a href="#cb47-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-232"><a href="#cb47-232" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-233"><a href="#cb47-233" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb47-234"><a href="#cb47-234" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
+<span id="cb47-235"><a href="#cb47-235" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Deterministic bars shaded by criticality index, with each activity's P10 to P90 finish range and P50 tick."</span></span>
+<span id="cb47-236"><a href="#cb47-236" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"gantt"</span>)</span>
+<span id="cb47-237"><a href="#cb47-237" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-238"><a href="#cb47-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-241"><a href="#cb47-241" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-242"><a href="#cb47-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Activities ranked by cruciality index."</span></span>
+<span id="cb47-243"><a href="#cb47-243" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"tornado"</span>)</span>
+<span id="cb47-244"><a href="#cb47-244" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-245"><a href="#cb47-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-246"><a href="#cb47-246" aria-hidden="true" tabindex="-1"></a><span class="fu">### Risk Events</span></span>
+<span id="cb47-247"><a href="#cb47-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-248"><a href="#cb47-248" aria-hidden="true" tabindex="-1"></a>The two events in the register (adverse weather and late design changes) each occur independently with their stated probability and add a sampled delay and cost to the activities they affect:</span>
+<span id="cb47-249"><a href="#cb47-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-252"><a href="#cb47-252" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-253"><a href="#cb47-253" aria-hidden="true" tabindex="-1"></a>risk<span class="sc">$</span>risk_stats</span>
+<span id="cb47-254"><a href="#cb47-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-255"><a href="#cb47-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-256"><a href="#cb47-256" aria-hidden="true" tabindex="-1"></a><span class="in">`finish_effect`</span> is how far the P80 finish falls when the risk is prevented and everything else is left as drawn. That's what eliminating the risk would be worth, so rank risk responses by it. (<span class="in">`conditional_finish_impact`</span> is the simpler comparison: the mean finish when the risk occurred minus the mean when it didn't.)</span>
+<span id="cb47-257"><a href="#cb47-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-260"><a href="#cb47-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-261"><a href="#cb47-261" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Risk events ranked by the P80 finish saved by preventing each one."</span></span>
+<span id="cb47-262"><a href="#cb47-262" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"tornado"</span>, <span class="at">metric =</span> <span class="st">"risk"</span>)</span>
+<span id="cb47-263"><a href="#cb47-263" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-264"><a href="#cb47-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-265"><a href="#cb47-265" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cost and Resources Over Time</span></span>
+<span id="cb47-266"><a href="#cb47-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-267"><a href="#cb47-267" aria-hidden="true" tabindex="-1"></a>Every activity's cost (resource units × rate × duration, plus fixed cost and any risk costs) is spread over its dates, giving a cost S-curve with an uncertainty band. Resource usage gets the same treatment, and with leveling it never exceeds capacity:</span>
+<span id="cb47-268"><a href="#cb47-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-271"><a href="#cb47-271" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-272"><a href="#cb47-272" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Cumulative cost: P50 line and P10 to P90 band."</span></span>
+<span id="cb47-273"><a href="#cb47-273" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"cost"</span>)</span>
+<span id="cb47-274"><a href="#cb47-274" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-275"><a href="#cb47-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-278"><a href="#cb47-278" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-279"><a href="#cb47-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Resource usage against capacity, P50 line and P10 to P90 band."</span></span>
+<span id="cb47-280"><a href="#cb47-280" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
+<span id="cb47-281"><a href="#cb47-281" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(risk, <span class="at">type =</span> <span class="st">"resources"</span>)</span>
+<span id="cb47-282"><a href="#cb47-282" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-283"><a href="#cb47-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-284"><a href="#cb47-284" aria-hidden="true" tabindex="-1"></a><span class="fu">## Risks That Flow Through Resources</span></span>
+<span id="cb47-285"><a href="#cb47-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-286"><a href="#cb47-286" aria-hidden="true" tabindex="-1"></a>The risk register treats every risk as independent and aims it at specific activities. Real risks don't behave that way. A regional construction boom tightens the labor market *and* the supply chain at the same time, and a labor shortage doesn't hit one activity: it slows every activity that uses the affected crews.</span>
+<span id="cb47-287"><a href="#cb47-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-288"><a href="#cb47-288" aria-hidden="true" tabindex="-1"></a>The probabilistic networks of @sec-network capture the first part: risks that share a root cause. <span class="in">`project_schedule()`</span> connects such a network to the schedule through <span class="in">`risk_effects`</span>, which link network nodes to **resources**. A productivity effect slows every activity assigned to the resource; a rate effect raises its cost.</span>
+<span id="cb47-289"><a href="#cb47-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-292"><a href="#cb47-292" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-293"><a href="#cb47-293" aria-hidden="true" tabindex="-1"></a>boom_net <span class="ot">&lt;-</span> <span class="fu">prob_net</span>(</span>
+<span id="cb47-294"><a href="#cb47-294" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="st">"Boom"</span>, <span class="st">"Labor"</span>, <span class="st">"Supply"</span>)),</span>
+<span id="cb47-295"><a href="#cb47-295" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">source =</span> <span class="fu">c</span>(<span class="st">"Boom"</span>, <span class="st">"Boom"</span>), <span class="at">target =</span> <span class="fu">c</span>(<span class="st">"Labor"</span>, <span class="st">"Supply"</span>)),</span>
+<span id="cb47-296"><a href="#cb47-296" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb47-297"><a href="#cb47-297" aria-hidden="true" tabindex="-1"></a>    <span class="at">Boom =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.6</span>)),</span>
+<span id="cb47-298"><a href="#cb47-298" aria-hidden="true" tabindex="-1"></a>    <span class="at">Labor =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>, <span class="at">condition =</span> <span class="st">"Boom"</span>,</span>
+<span id="cb47-299"><a href="#cb47-299" aria-hidden="true" tabindex="-1"></a>      <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">0.2</span>)),</span>
+<span id="cb47-300"><a href="#cb47-300" aria-hidden="true" tabindex="-1"></a>      <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.15</span>, <span class="fl">0.85</span>))),</span>
+<span id="cb47-301"><a href="#cb47-301" aria-hidden="true" tabindex="-1"></a>    <span class="at">Supply =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"conditional"</span>, <span class="at">condition =</span> <span class="st">"Boom"</span>,</span>
+<span id="cb47-302"><a href="#cb47-302" aria-hidden="true" tabindex="-1"></a>      <span class="at">true_dist  =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">0.3</span>)),</span>
+<span id="cb47-303"><a href="#cb47-303" aria-hidden="true" tabindex="-1"></a>      <span class="at">false_dist =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"discrete"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.9</span>)))</span>
+<span id="cb47-304"><a href="#cb47-304" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb47-305"><a href="#cb47-305" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-306"><a href="#cb47-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-307"><a href="#cb47-307" aria-hidden="true" tabindex="-1"></a>boom_effects <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb47-308"><a href="#cb47-308" aria-hidden="true" tabindex="-1"></a>  <span class="co"># A labor shortage slows both crews that MEP and fit-out depend on.</span></span>
+<span id="cb47-309"><a href="#cb47-309" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Labor"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"MEP subcontractor"</span>, <span class="st">"Finishing crew"</span>),</span>
+<span id="cb47-310"><a href="#cb47-310" aria-hidden="true" tabindex="-1"></a>       <span class="at">effect =</span> <span class="st">"productivity"</span>,</span>
+<span id="cb47-311"><a href="#cb47-311" aria-hidden="true" tabindex="-1"></a>       <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"pert"</span>, <span class="at">a =</span> <span class="fl">0.7</span>, <span class="at">b =</span> <span class="fl">0.85</span>, <span class="at">c =</span> <span class="fl">0.95</span>)),</span>
+<span id="cb47-312"><a href="#cb47-312" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Supply-chain pressure raises concrete and steel costs.</span></span>
+<span id="cb47-313"><a href="#cb47-313" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">node =</span> <span class="st">"Supply"</span>, <span class="at">resources =</span> <span class="fu">c</span>(<span class="st">"Concrete crew"</span>, <span class="st">"Steel erector"</span>),</span>
+<span id="cb47-314"><a href="#cb47-314" aria-hidden="true" tabindex="-1"></a>       <span class="at">effect =</span> <span class="st">"rate"</span>,</span>
+<span id="cb47-315"><a href="#cb47-315" aria-hidden="true" tabindex="-1"></a>       <span class="at">magnitude =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"uniform"</span>, <span class="at">min =</span> <span class="fl">1.1</span>, <span class="at">max =</span> <span class="fl">1.3</span>))</span>
+<span id="cb47-316"><a href="#cb47-316" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-317"><a href="#cb47-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-318"><a href="#cb47-318" aria-hidden="true" tabindex="-1"></a>proj_boom <span class="ot">&lt;-</span> <span class="fu">project_schedule</span>(</span>
+<span id="cb47-319"><a href="#cb47-319" aria-hidden="true" tabindex="-1"></a>  <span class="at">activities         =</span> bp<span class="sc">$</span>schedule_activities,</span>
+<span id="cb47-320"><a href="#cb47-320" aria-hidden="true" tabindex="-1"></a>  <span class="at">links              =</span> bp<span class="sc">$</span>schedule_links,</span>
+<span id="cb47-321"><a href="#cb47-321" aria-hidden="true" tabindex="-1"></a>  <span class="at">duration_dists     =</span> bp<span class="sc">$</span>duration_dists,</span>
+<span id="cb47-322"><a href="#cb47-322" aria-hidden="true" tabindex="-1"></a>  <span class="at">resources          =</span> bp<span class="sc">$</span>schedule_resources,</span>
+<span id="cb47-323"><a href="#cb47-323" aria-hidden="true" tabindex="-1"></a>  <span class="at">productivity_dists =</span> bp<span class="sc">$</span>productivity_dists,</span>
+<span id="cb47-324"><a href="#cb47-324" aria-hidden="true" tabindex="-1"></a>  <span class="at">assignments        =</span> bp<span class="sc">$</span>schedule_assignments,</span>
+<span id="cb47-325"><a href="#cb47-325" aria-hidden="true" tabindex="-1"></a>  <span class="at">risks              =</span> bp<span class="sc">$</span>risk_register,</span>
+<span id="cb47-326"><a href="#cb47-326" aria-hidden="true" tabindex="-1"></a>  <span class="at">cor_mat            =</span> bp<span class="sc">$</span>cor_mat[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>],</span>
+<span id="cb47-327"><a href="#cb47-327" aria-hidden="true" tabindex="-1"></a>  <span class="at">start_date         =</span> bp<span class="sc">$</span>start_date,</span>
+<span id="cb47-328"><a href="#cb47-328" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_unit          =</span> <span class="st">"weeks"</span>,</span>
+<span id="cb47-329"><a href="#cb47-329" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk_net           =</span> boom_net,</span>
+<span id="cb47-330"><a href="#cb47-330" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk_effects       =</span> boom_effects</span>
+<span id="cb47-331"><a href="#cb47-331" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-332"><a href="#cb47-332" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-333"><a href="#cb47-333" aria-hidden="true" tabindex="-1"></a>risk_boom <span class="ot">&lt;-</span> <span class="fu">sra</span>(proj_boom, <span class="at">num_sims =</span> <span class="dv">10000</span>, <span class="at">level =</span> <span class="cn">TRUE</span>, <span class="at">importance =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-334"><a href="#cb47-334" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">register_only =</span> risk<span class="sc">$</span>percentiles, <span class="at">with_network =</span> risk_boom<span class="sc">$</span>percentiles)</span>
+<span id="cb47-335"><a href="#cb47-335" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-336"><a href="#cb47-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-337"><a href="#cb47-337" aria-hidden="true" tabindex="-1"></a>One labor-shortage node now slows three activities at once (the envelope, MEP and fit-out, through the two crews), and because labor and supply share a root cause, bad news arrives in clusters. The node statistics show how each part of the network moves the finish and cost:</span>
+<span id="cb47-338"><a href="#cb47-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-341"><a href="#cb47-341" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-342"><a href="#cb47-342" aria-hidden="true" tabindex="-1"></a>risk_boom<span class="sc">$</span>risk_net_stats</span>
+<span id="cb47-343"><a href="#cb47-343" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-344"><a href="#cb47-344" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-345"><a href="#cb47-345" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb47-346"><a href="#cb47-346" aria-hidden="true" tabindex="-1"></a><span class="fu">## Seeing Is Not Doing (Again)</span></span>
+<span id="cb47-347"><a href="#cb47-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-348"><a href="#cb47-348" aria-hidden="true" tabindex="-1"></a><span class="in">`Supply`</span> only raises cost rates, yet it shows a <span class="in">`conditional_finish_impact`</span>. That's not a bug: the conditional impact compares iterations where a node fired with those where it didn't, so <span class="in">`Supply`</span> borrows some of <span class="in">`Labor`</span>'s delay through their shared parent, <span class="in">`Boom`</span>. This is the *seeing* comparison from @sec-network. Before deciding which risk to mitigate, ask what happens when you *intervene* on it, which is a different question.</span>
+<span id="cb47-349"><a href="#cb47-349" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-350"><a href="#cb47-350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-351"><a href="#cb47-351" aria-hidden="true" tabindex="-1"></a><span class="in">`sra_intervene()`</span> asks that question directly. It forces risks to a value, cuts them off from their causes, and reschedules the same random draws, so the change is due to the response alone:</span>
+<span id="cb47-352"><a href="#cb47-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-355"><a href="#cb47-355" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-356"><a href="#cb47-356" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb47-357"><a href="#cb47-357" aria-hidden="true" tabindex="-1"></a><span class="fu">sra_intervene</span>(proj_boom,</span>
+<span id="cb47-358"><a href="#cb47-358" aria-hidden="true" tabindex="-1"></a>  <span class="at">do =</span> <span class="fu">list</span>(</span>
+<span id="cb47-359"><a href="#cb47-359" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Secure labor"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">Labor =</span> <span class="dv">0</span>),</span>
+<span id="cb47-360"><a href="#cb47-360" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Pre-order steel"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">Supply =</span> <span class="dv">0</span>)</span>
+<span id="cb47-361"><a href="#cb47-361" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb47-362"><a href="#cb47-362" aria-hidden="true" tabindex="-1"></a>  <span class="at">response_cost =</span> <span class="fu">c</span>(<span class="st">"Secure labor"</span> <span class="ot">=</span> <span class="dv">60000</span>, <span class="st">"Pre-order steel"</span> <span class="ot">=</span> <span class="dv">40000</span>),</span>
+<span id="cb47-363"><a href="#cb47-363" aria-hidden="true" tabindex="-1"></a>  <span class="at">num_sims =</span> <span class="dv">5000</span>, <span class="at">level =</span> <span class="cn">TRUE</span></span>
+<span id="cb47-364"><a href="#cb47-364" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-365"><a href="#cb47-365" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-366"><a href="#cb47-366" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-367"><a href="#cb47-367" aria-hidden="true" tabindex="-1"></a>Securing labor buys time. Pre-ordering steel buys none, whatever the conditional comparison suggested.</span>
+<span id="cb47-368"><a href="#cb47-368" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-369"><a href="#cb47-369" aria-hidden="true" tabindex="-1"></a><span class="fu">## When the Project Is Under Way</span></span>
+<span id="cb47-370"><a href="#cb47-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-371"><a href="#cb47-371" aria-hidden="true" tabindex="-1"></a>A schedule isn't a one-time document. <span class="in">`schedule_update()`</span> records what has actually happened by a status date, and <span class="in">`cpm()`</span> and <span class="in">`sra()`</span> then reschedule only the work that's left. Say site preparation took two weeks longer than planned, and the foundations have been going for a week:</span>
+<span id="cb47-372"><a href="#cb47-372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-375"><a href="#cb47-375" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-376"><a href="#cb47-376" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">cpm</span>(proj)<span class="sc">$</span>activities</span>
+<span id="cb47-377"><a href="#cb47-377" aria-hidden="true" tabindex="-1"></a>late <span class="ot">&lt;-</span> plan<span class="sc">$</span>EF[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span></span>
+<span id="cb47-378"><a href="#cb47-378" aria-hidden="true" tabindex="-1"></a>now <span class="ot">&lt;-</span> <span class="fu">schedule_update</span>(proj, <span class="at">status =</span> late <span class="sc">+</span> <span class="dv">1</span>, <span class="at">progress =</span> <span class="fu">data.frame</span>(</span>
+<span id="cb47-379"><a href="#cb47-379" aria-hidden="true" tabindex="-1"></a>  <span class="at">activity =</span> <span class="fu">c</span>(<span class="st">"T1"</span>, <span class="st">"T2"</span>),</span>
+<span id="cb47-380"><a href="#cb47-380" aria-hidden="true" tabindex="-1"></a>  <span class="at">actual_start =</span> <span class="fu">c</span>(<span class="dv">0</span>, late),</span>
+<span id="cb47-381"><a href="#cb47-381" aria-hidden="true" tabindex="-1"></a>  <span class="at">actual_finish =</span> <span class="fu">c</span>(late, <span class="cn">NA</span>),</span>
+<span id="cb47-382"><a href="#cb47-382" aria-hidden="true" tabindex="-1"></a>  <span class="at">remaining =</span> <span class="fu">c</span>(<span class="cn">NA</span>, plan<span class="sc">$</span>duration[<span class="dv">2</span>] <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb47-383"><a href="#cb47-383" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb47-384"><a href="#cb47-384" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb47-385"><a href="#cb47-385" aria-hidden="true" tabindex="-1"></a>updated <span class="ot">&lt;-</span> <span class="fu">sra</span>(now, <span class="at">num_sims =</span> <span class="dv">5000</span>)</span>
+<span id="cb47-386"><a href="#cb47-386" aria-hidden="true" tabindex="-1"></a>updated<span class="sc">$</span>percentiles</span>
+<span id="cb47-387"><a href="#cb47-387" aria-hidden="true" tabindex="-1"></a>updated<span class="sc">$</span>activity_stats[, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"criticality"</span>)]</span>
+<span id="cb47-388"><a href="#cb47-388" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-389"><a href="#cb47-389" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-390"><a href="#cb47-390" aria-hidden="true" tabindex="-1"></a>T1 is history now: certain, and no longer critical. Everything still to come keeps its uncertainty.</span>
+<span id="cb47-391"><a href="#cb47-391" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-392"><a href="#cb47-392" aria-hidden="true" tabindex="-1"></a>Two more options make the output fit for a real project meeting. Give <span class="in">`project_schedule()`</span> your <span class="in">`workdays`</span> and <span class="in">`holidays`</span> and the dates skip weekends and shutdowns. Add a <span class="in">`deadline`</span> column to the activities and <span class="in">`sra()`</span> reports the probability of meeting each one.</span>
+<span id="cb47-393"><a href="#cb47-393" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-394"><a href="#cb47-394" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Core Functions</span></span>
+<span id="cb47-395"><a href="#cb47-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-396"><a href="#cb47-396" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span></span>
+<span id="cb47-397"><a href="#cb47-397" aria-hidden="true" tabindex="-1"></a><span class="pp">|----------|---------|</span></span>
+<span id="cb47-398"><a href="#cb47-398" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`project_schedule()`</span> <span class="pp">|</span> Validates and assembles activities, links, distributions, resources, assignments, risks and risk networks <span class="pp">|</span></span>
+<span id="cb47-399"><a href="#cb47-399" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cpm()`</span> <span class="pp">|</span> Deterministic critical path schedule, optionally resource-leveled <span class="pp">|</span></span>
+<span id="cb47-400"><a href="#cb47-400" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`schedule_update()`</span> <span class="pp">|</span> Records progress, so that only the remaining work is rescheduled <span class="pp">|</span></span>
+<span id="cb47-401"><a href="#cb47-401" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra()`</span> <span class="pp">|</span> Monte Carlo schedule risk analysis: reruns CPM in every iteration <span class="pp">|</span></span>
+<span id="cb47-402"><a href="#cb47-402" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sra_intervene()`</span> <span class="pp">|</span> Compares risk responses by the finish and cost each would save <span class="pp">|</span></span>
+<span id="cb47-403"><a href="#cb47-403" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`joint_confidence()`</span> <span class="pp">|</span> Probability of being on time and on budget together <span class="pp">|</span></span>
+<span id="cb47-404"><a href="#cb47-404" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`plot()`</span> <span class="pp">|</span> Network, Gantt, finish, CDF, tornado, cost and resource views of all three <span class="pp">|</span></span>
+<span id="cb47-405"><a href="#cb47-405" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-406"><a href="#cb47-406" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb47-407"><a href="#cb47-407" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-408"><a href="#cb47-408" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip icon=false}</span>
+<span id="cb47-409"><a href="#cb47-409" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key Takeaways</span></span>
+<span id="cb47-410"><a href="#cb47-410" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-411"><a href="#cb47-411" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Summing task durations ignores network logic. **CPM** schedules the network with a forward and a backward pass; zero-float activities form the critical path.</span>
+<span id="cb47-412"><a href="#cb47-412" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Resource leveling** respects capacity. A single shared resource can add weeks to a plan that looks fine on paper.</span>
+<span id="cb47-413"><a href="#cb47-413" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Merge bias** makes networks finish later than their deterministic plan, even with symmetric estimates, so plans typically sit at a low percentile.</span>
+<span id="cb47-414"><a href="#cb47-414" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cruciality** (criticality × sensitivity) shows which activities actually move the finish; criticality alone can point at activities that never vary.</span>
+<span id="cb47-415"><a href="#cb47-415" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Connecting a **risk network** to resources lets one risk slow every task that uses a crew, and lets risks with a shared cause strike together.</span>
+<span id="cb47-416"><a href="#cb47-416" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-417"><a href="#cb47-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-418"><a href="#cb47-418" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exercises</span></span>
+<span id="cb47-419"><a href="#cb47-419" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-420"><a href="#cb47-420" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Float in practice.** MEP (T5) has one week of float in the deterministic plan. Increase its duration by 2 weeks in <span class="in">`bp$schedule_activities`</span> and rerun <span class="in">`cpm()`</span>. What happens to the project finish and the critical path? Why?</span>
+<span id="cb47-421"><a href="#cb47-421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-422"><a href="#cb47-422" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Buy a second crane.** ★ Change the tower crane's capacity from 1 to 2 and rerun the leveled <span class="in">`sra()`</span>. How much does the P80 finish improve? Weigh that against the crane's cost (its rate is in <span class="in">`bp$schedule_resources`</span>).</span>
+<span id="cb47-423"><a href="#cb47-423" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-424"><a href="#cb47-424" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Remove the overlap.** Replace the SS+8 and FF+2 links between the frame (T3) and the envelope (T4) with a single finish-to-start link. How does the deterministic finish change? What does that tell you about the value of overlapping work?</span>
+<span id="cb47-425"><a href="#cb47-425" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-426"><a href="#cb47-426" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Critical but not crucial.** Explain why fit-out (T6) can have a criticality index of 1 but a low cruciality index. What would you need to change in the model for T6 to become crucial?</span>
+<span id="cb47-427"><a href="#cb47-427" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-428"><a href="#cb47-428" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Mitigate the shortage.** ★ Halve the probability that <span class="in">`Labor`</span> occurs when <span class="in">`Boom`</span> is active (from 0.8 to 0.4) and rerun the analysis with the risk network. How much does the P80 finish move? Does <span class="in">`Supply`</span>'s finish impact change, even though you didn't touch it?</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

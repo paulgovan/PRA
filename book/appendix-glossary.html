@@ -587,6 +587,12 @@ window.Quarto = {
 <p><strong>Budget at Completion (BAC)</strong> The total planned budget for the project. The sum of all planned costs. See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
 <p><strong>Cost Performance Index (CPI)</strong> The ratio of Earned Value to Actual Cost: <span class="math inline">\(\text{CPI} = EV / AC\)</span>. A CPI below 1.0 means the project is over budget for the work accomplished. See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
 <p><strong>Cost Variance (CV)</strong> The difference between Earned Value and Actual Cost: <span class="math inline">\(CV = EV - AC\)</span>. Negative means over budget. See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
+<dl>
+<dt><strong>Earned Schedule (ES)</strong></dt>
+<dd>
+The time at which the plan would have earned the value earned so far. Comparing it with today measures schedule performance in time rather than cost. See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.
+</dd>
+</dl>
 <p><strong>Earned Value (EV)</strong> The budgeted value of work actually completed: <span class="math inline">\(EV = \text{BAC} \times \% \text{complete}\)</span>. Also called Budgeted Cost of Work Performed (BCWP). See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
 <p><strong>Estimate at Completion (EAC)</strong> The forecast of total project cost at completion, computed from current performance. Three common methods: typical (<span class="math inline">\(EAC = AC + (BAC - EV) / CPI\)</span>), atypical (<span class="math inline">\(EAC = AC + BAC - EV\)</span>), and combined. See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
 <p><strong>Estimate to Complete (ETC)</strong> The expected cost to finish the remaining work: <span class="math inline">\(ETC = EAC - AC\)</span>. See <a href="ch-evm.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
@@ -1323,142 +1329,145 @@ window.Quarto = {
 <span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>**Cost Variance (CV)**</span>
 <span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>The difference between Earned Value and Actual Cost: $CV = EV - AC$. Negative means over budget. See @sec-evm.</span>
 <span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>**Earned Value (EV)**</span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>The budgeted value of work actually completed: $EV = \text{BAC} \times \% \text{complete}$. Also called Budgeted Cost of Work Performed (BCWP). See @sec-evm.</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>**Earned Schedule (ES)**</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>:   The time at which the plan would have earned the value earned so far. Comparing it with today measures schedule performance in time rather than cost. See @sec-evm.</span>
 <span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>**Estimate at Completion (EAC)**</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>The forecast of total project cost at completion, computed from current performance. Three common methods: typical ($EAC = AC + (BAC - EV) / CPI$), atypical ($EAC = AC + BAC - EV$), and combined. See @sec-evm.</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>**Earned Value (EV)**</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>The budgeted value of work actually completed: $EV = \text{BAC} \times \% \text{complete}$. Also called Budgeted Cost of Work Performed (BCWP). See @sec-evm.</span>
 <span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>**Estimate to Complete (ETC)**</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>The expected cost to finish the remaining work: $ETC = EAC - AC$. See @sec-evm.</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>**Estimate at Completion (EAC)**</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>The forecast of total project cost at completion, computed from current performance. Three common methods: typical ($EAC = AC + (BAC - EV) / CPI$), atypical ($EAC = AC + BAC - EV$), and combined. See @sec-evm.</span>
 <span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>**Planned Value (PV)**</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>The budgeted cost for work scheduled to be done by the reporting period: $PV = \text{BAC} \times \% \text{planned}$. Also called Budgeted Cost of Work Scheduled (BCWS). See @sec-evm.</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>**Estimate to Complete (ETC)**</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>The expected cost to finish the remaining work: $ETC = EAC - AC$. See @sec-evm.</span>
 <span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>**Schedule Performance Index (SPI)**</span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>The ratio of Earned Value to Planned Value: $\text{SPI} = EV / PV$. An SPI below 1.0 means the project is behind schedule. See @sec-evm.</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>**Planned Value (PV)**</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>The budgeted cost for work scheduled to be done by the reporting period: $PV = \text{BAC} \times \% \text{planned}$. Also called Budgeted Cost of Work Scheduled (BCWS). See @sec-evm.</span>
 <span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>**Schedule Variance (SV)**</span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>The difference between Earned Value and Planned Value: $SV = EV - PV$. Negative means behind schedule. See @sec-evm.</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>**Schedule Performance Index (SPI)**</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>The ratio of Earned Value to Planned Value: $\text{SPI} = EV / PV$. An SPI below 1.0 means the project is behind schedule. See @sec-evm.</span>
 <span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>**To-Complete Performance Index (TCPI)**</span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>The cost efficiency required on remaining work to meet the Budget at Completion: $\text{TCPI} = (BAC - EV) / (BAC - AC)$. A TCPI above 1.0 means the team must perform better than it has been. See @sec-evm.</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>**Schedule Variance (SV)**</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>The difference between Earned Value and Planned Value: $SV = EV - PV$. Negative means behind schedule. See @sec-evm.</span>
 <span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>**Variance at Completion (VAC)**</span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>The difference between the original budget and the current forecast: $VAC = BAC - EAC$. Negative means the project is forecast to overrun. See @sec-evm.</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>**To-Complete Performance Index (TCPI)**</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>The cost efficiency required on remaining work to meet the Budget at Completion: $\text{TCPI} = (BAC - EV) / (BAC - AC)$. A TCPI above 1.0 means the team must perform better than it has been. See @sec-evm.</span>
 <span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bayesian Inference</span></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>**Bayes' theorem**</span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>The rule for updating probabilities given evidence: $P(H|E) = P(E|H) \cdot P(H) / P(E)$. The foundation of all Bayesian risk updating in this book. See @sec-bayes and @sec-math.</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>**Variance at Completion (VAC)**</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>The difference between the original budget and the current forecast: $VAC = BAC - EAC$. Negative means the project is forecast to overrun. See @sec-evm.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bayesian Inference</span></span>
 <span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>**Conditional probability**</span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>The probability of an event given that another event is known to have occurred: $P(A|B) = P(A \cap B) / P(B)$. See @sec-bayes.</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>**Bayes' theorem**</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>The rule for updating probabilities given evidence: $P(H|E) = P(E|H) \cdot P(H) / P(E)$. The foundation of all Bayesian risk updating in this book. See @sec-bayes and @sec-math.</span>
 <span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>**Likelihood**</span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>The probability of observing the evidence given a hypothesis: $P(E|H)$. In project risk terms, the probability that a root cause would be observable if the risk event occurred (or did not occur). See @sec-bayes.</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>**Conditional probability**</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>The probability of an event given that another event is known to have occurred: $P(A|B) = P(A \cap B) / P(B)$. See @sec-bayes.</span>
 <span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>**Posterior probability**</span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>The updated probability of a hypothesis after observing new evidence: $P(H|E)$. The output of Bayesian updating. Computed by <span class="in">`risk_post_prob()`</span>. See @sec-bayes.</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>**Likelihood**</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>The probability of observing the evidence given a hypothesis: $P(E|H)$. In project risk terms, the probability that a root cause would be observable if the risk event occurred (or did not occur). See @sec-bayes.</span>
 <span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>**Prior probability**</span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>The probability of a hypothesis before observing new evidence, based on historical data or expert judgment. Computed from root-cause probabilities by <span class="in">`risk_prob()`</span>. See @sec-bayes.</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>**Posterior probability**</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>The updated probability of a hypothesis after observing new evidence: $P(H|E)$. The output of Bayesian updating. Computed by <span class="in">`risk_post_prob()`</span>. See @sec-bayes.</span>
 <span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>**Root cause**</span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>An underlying condition or event that can trigger a risk event. Multiple root causes can independently contribute to the same risk. In <span class="in">`PRA`</span>, root causes are modelled as independent with known probabilities. See @sec-bayes.</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>**Prior probability**</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>The probability of a hypothesis before observing new evidence, based on historical data or expert judgment. Computed from root-cause probabilities by <span class="in">`risk_prob()`</span>. See @sec-bayes.</span>
 <span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Curves</span></span>
-<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>**Gompertz model**</span>
-<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>A sigmoidal growth model with an asymmetric S-shape: slow initial growth, rapid acceleration, then deceleration. The inflection point occurs at roughly 37% of the ceiling. Useful when early adoption is very slow. See @sec-sigmoidal.</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>**Root cause**</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>An underlying condition or event that can trigger a risk event. Multiple root causes can independently contribute to the same risk. In <span class="in">`PRA`</span>, root causes are modelled as independent with known probabilities. See @sec-bayes.</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Curves</span></span>
 <span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>**Logistic model**</span>
-<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>A symmetric sigmoidal growth model: $y = K / (1 + e^{-r(t - t_0)})$. Growth accelerates from 0 to $K/2$ then decelerates symmetrically toward the ceiling $K$. See @sec-sigmoidal.</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>**Gompertz model**</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>A sigmoidal growth model with an asymmetric S-shape: slow initial growth, rapid acceleration, then deceleration. The inflection point occurs at roughly 37% of the ceiling. Useful when early adoption is very slow. See @sec-sigmoidal.</span>
 <span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>**Pearl model**</span>
-<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>Functionally identical to the logistic model, a symmetric S-curve with the same formula. Named after Raymond Pearl who applied it to population growth. See @sec-sigmoidal.</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>**Logistic model**</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>A symmetric sigmoidal growth model: $y = K / (1 + e^{-r(t - t_0)})$. Growth accelerates from 0 to $K/2$ then decelerates symmetrically toward the ceiling $K$. See @sec-sigmoidal.</span>
 <span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>**Residual standard error (RSE)**</span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>The standard deviation of the residuals (observed minus fitted values) in a regression model. Lower RSE indicates a better fit. Used to compare logistic, Gompertz, and Pearl model fits. See @sec-sigmoidal.</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>**Pearl model**</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>Functionally identical to the logistic model, a symmetric S-curve with the same formula. Named after Raymond Pearl who applied it to population growth. See @sec-sigmoidal.</span>
 <span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>**Sigmoidal curve**</span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>An S-shaped curve that models bounded growth: starts near zero, accelerates, then levels off at a ceiling. All three learning curve models in this book (Logistic, Pearl, Gompertz) are sigmoidal. See @sec-sigmoidal.</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>**Residual standard error (RSE)**</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>The standard deviation of the residuals (observed minus fitted values) in a regression model. Lower RSE indicates a better fit. Used to compare logistic, Gompertz, and Pearl model fits. See @sec-sigmoidal.</span>
 <span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="fu">## Structural Methods</span></span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>**Bayesian network**</span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>A directed acyclic graph (DAG) in which nodes represent random variables and edges represent conditional dependencies. Used in <span class="in">`PRA`</span> to model how risk events propagate through resources and tasks to project cost. See @sec-network.</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>**Sigmoidal curve**</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>An S-shaped curve that models bounded growth: starts near zero, accelerates, then levels off at a ceiling. All three learning curve models in this book (Logistic, Pearl, Gompertz) are sigmoidal. See @sec-sigmoidal.</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## Structural Methods</span></span>
 <span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>**DAG (Directed Acyclic Graph)**</span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>A graph of nodes and directed edges with no cycles; you cannot return to a starting node by following edges in their directed direction. The required structure for Bayesian networks. See @sec-network.</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>**Bayesian network**</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>A directed acyclic graph (DAG) in which nodes represent random variables and edges represent conditional dependencies. Used in <span class="in">`PRA`</span> to model how risk events propagate through resources and tasks to project cost. See @sec-network.</span>
 <span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>**Design Structure Matrix (DSM)**</span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>A square matrix that encodes task-to-task dependencies. In <span class="in">`PRA`</span>, DSMs are derived from shared resource and risk structures, making hidden coupling between tasks visible and quantifiable. See @sec-dsm.</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>**DAG (Directed Acyclic Graph)**</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>A graph of nodes and directed edges with no cycles; you cannot return to a starting node by following edges in their directed direction. The required structure for Bayesian networks. See @sec-network.</span>
 <span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>**Grandparent DSM**</span>
-<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>A tasks-by-tasks matrix derived from the chain Risk → Resource → Task. Off-diagonal entries count the number of risks shared between each pair of tasks via the intermediate resource layer. Computed by <span class="in">`grandparent_dsm()`</span>. See @sec-dsm.</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>**Design Structure Matrix (DSM)**</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>A square matrix that encodes task-to-task dependencies. In <span class="in">`PRA`</span>, DSMs are derived from shared resource and risk structures, making hidden coupling between tasks visible and quantifiable. See @sec-dsm.</span>
 <span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>**Parent DSM**</span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>A tasks-by-tasks matrix derived directly from the Resource-Task matrix. Off-diagonal entry $P<span class="co">[</span><span class="ot">j,k</span><span class="co">]</span>$ counts the number of resources shared by tasks $j$ and $k$. Computed by <span class="in">`parent_dsm()`</span>. See @sec-dsm.</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>**Grandparent DSM**</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>A tasks-by-tasks matrix derived from the chain Risk → Resource → Task. Off-diagonal entries count the number of risks shared between each pair of tasks via the intermediate resource layer. Computed by <span class="in">`grandparent_dsm()`</span>. See @sec-dsm.</span>
 <span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>**Resource-Task matrix (S)**</span>
-<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>A binary matrix with resources as rows and tasks as columns. Entry $S<span class="co">[</span><span class="ot">i,j</span><span class="co">]</span> = 1$ means resource $i$ is used by task $j$. The primary input to <span class="in">`parent_dsm()`</span>. See @sec-dsm.</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>**Parent DSM**</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>A tasks-by-tasks matrix derived directly from the Resource-Task matrix. Off-diagonal entry $P<span class="co">[</span><span class="ot">j,k</span><span class="co">]</span>$ counts the number of resources shared by tasks $j$ and $k$. Computed by <span class="in">`parent_dsm()`</span>. See @sec-dsm.</span>
 <span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>**Risk-Resource matrix (R)**</span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>A binary matrix with risks as rows and resources as columns. Entry $R<span class="co">[</span><span class="ot">i,j</span><span class="co">]</span> = 1$ means risk $i$ affects resource $j$. Used together with **S** in <span class="in">`grandparent_dsm()`</span>. See @sec-dsm.</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>**Resource-Task matrix (S)**</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>A binary matrix with resources as rows and tasks as columns. Entry $S<span class="co">[</span><span class="ot">i,j</span><span class="co">]</span> = 1$ means resource $i$ is used by task $j$. The primary input to <span class="in">`parent_dsm()`</span>. See @sec-dsm.</span>
 <span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a><span class="fu">## Schedule Risk Analysis</span></span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>**Critical path**</span>
-<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>The chain of activities with zero total float. Any delay to a critical activity delays the project finish by the same amount. See @sec-schedule.</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>**Risk-Resource matrix (R)**</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>A binary matrix with risks as rows and resources as columns. Entry $R<span class="co">[</span><span class="ot">i,j</span><span class="co">]</span> = 1$ means risk $i$ affects resource $j$. Used together with **S** in <span class="in">`grandparent_dsm()`</span>. See @sec-dsm.</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Schedule Risk Analysis</span></span>
 <span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>**Criticality index**</span>
-<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>The proportion of Monte Carlo iterations in which an activity is on the critical path. See @sec-schedule.</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>**Critical path**</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>The chain of activities with zero total float. Any delay to a critical activity delays the project finish by the same amount. See @sec-schedule.</span>
 <span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>**Cruciality index**</span>
-<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>Criticality index multiplied by the rank correlation between the activity's duration and the project finish. Ranks activities by how much they actually move the finish. See @sec-schedule.</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>**Criticality index**</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>The proportion of Monte Carlo iterations in which an activity is on the critical path. See @sec-schedule.</span>
 <span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>**Float (total, free)**</span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>Total float is how far an activity can slip without delaying the project finish; free float is how far it can slip without delaying any successor. See @sec-schedule.</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>**Cruciality index**</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>Criticality index multiplied by the rank correlation between the activity's duration and the project finish. Ranks activities by how much they actually move the finish. See @sec-schedule.</span>
 <span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>**Lag / lead**</span>
-<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>A delay (lag) or overlap (lead, a negative lag) on a precedence link. See @sec-schedule.</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>**Float (total, free)**</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>Total float is how far an activity can slip without delaying the project finish; free float is how far it can slip without delaying any successor. See @sec-schedule.</span>
 <span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>**Merge bias**</span>
-<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>The tendency of a network to finish later than its deterministic plan, because at every merge point the finish is set by whichever converging path runs longest. See @sec-schedule.</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>**Lag / lead**</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>A delay (lag) or overlap (lead, a negative lag) on a precedence link. See @sec-schedule.</span>
 <span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>**Precedence link (FS, SS, FF, SF)**</span>
-<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>A dependency between two activities: finish-to-start, start-to-start, finish-to-finish or start-to-finish. See @sec-schedule.</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>**Merge bias**</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>The tendency of a network to finish later than its deterministic plan, because at every merge point the finish is set by whichever converging path runs longest. See @sec-schedule.</span>
 <span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>**Resource leveling**</span>
-<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>Rescheduling activities so that no resource is used beyond its capacity, usually by delaying lower-priority work. See @sec-schedule.</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>**Precedence link (FS, SS, FF, SF)**</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>A dependency between two activities: finish-to-start, start-to-start, finish-to-finish or start-to-finish. See @sec-schedule.</span>
 <span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>**Risk effect**</span>
-<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>In <span class="in">`PRA`</span>, a link from a node of a risk network to one or more resources that scales their productivity or cost rate when the risk occurs, so the risk reaches every activity using those resources. See @sec-schedule.</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>**Resource leveling**</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>Rescheduling activities so that no resource is used beyond its capacity, usually by delaying lower-priority work. See @sec-schedule.</span>
 <span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>**Schedule sensitivity index (SSI)**</span>
-<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>Criticality index multiplied by the ratio of an activity's duration standard deviation to the project finish standard deviation. See @sec-schedule.</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>**Risk effect**</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>In <span class="in">`PRA`</span>, a link from a node of a risk network to one or more resources that scales their productivity or cost rate when the risk occurs, so the risk reaches every activity using those resources. See @sec-schedule.</span>
 <span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a><span class="fu">## Agentic Framework</span></span>
-<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>**MCP (Model Context Protocol)**</span>
-<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>An open protocol that allows AI clients (such as Claude Desktop or Claude Code) to call external tools, including <span class="in">`PRA`</span> functions, directly from a conversation. See @sec-agent.</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>**Schedule sensitivity index (SSI)**</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>Criticality index multiplied by the ratio of an activity's duration standard deviation to the project finish standard deviation. See @sec-schedule.</span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a><span class="fu">## Agentic Framework</span></span>
 <span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>**Skill (Agent Skill)**</span>
-<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>A <span class="in">`SKILL.md`</span> file that documents, for an AI agent, when to use a method, which tool to call, the argument format, and how to interpret the result. <span class="in">`PRA`</span> bundles one skill per analytical area under <span class="in">`inst/skills/`</span>. See @sec-agent.</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>**MCP (Model Context Protocol)**</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>An open protocol that allows AI clients (such as Claude Desktop or Claude Code) to call external tools, including <span class="in">`PRA`</span> functions, directly from a conversation. See @sec-agent.</span>
 <span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>**Tool call**</span>
-<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>An LLM action where the model selects and invokes an external function (tool) to answer a user query. In <span class="in">`PRA`</span>, an agent calls tools such as <span class="in">`mcs_tool`</span> and <span class="in">`evm_analysis_tool`</span> over the MCP server. See @sec-agent.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>**Skill (Agent Skill)**</span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>A <span class="in">`SKILL.md`</span> file that documents, for an AI agent, when to use a method, which tool to call, the argument format, and how to interpret the result. <span class="in">`PRA`</span> bundles one skill per analytical area under <span class="in">`inst/skills/`</span>. See @sec-agent.</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>**Tool call**</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>An LLM action where the model selects and invokes an external function (tool) to answer a user query. In <span class="in">`PRA`</span>, an agent calls tools such as <span class="in">`mcs_tool`</span> and <span class="in">`evm_analysis_tool`</span> over the MCP server. See @sec-agent.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
