@@ -75,7 +75,7 @@ Real schedules are networks, not task lists: paths run in parallel and merge, wo
 
 ### AI-Assisted Analysis
 
-Chapter @sec-agent introduces the `PRA` agentic layer: an MCP server that exposes every `PRA` function as a tool for AI agents like Claude Code, together with a set of Agent Skills that tell the agent when and how to use each one. Think of it as having a risk analyst on call who always has the EVM formulas at hand.
+Chapter @sec-agent introduces the `PRA` agentic layer: an MCP server that exposes `PRA`'s core analytical functions as tools for AI agents like Claude Code, together with a set of Agent Skills that tell the agent when and how to use each one. Think of it as having a risk analyst on call who always has the EVM formulas at hand.
 
 ## Installing the Package
 

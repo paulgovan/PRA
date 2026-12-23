@@ -4,6 +4,9 @@ template:
 
 navbar:
   components:
+    intro:
+      text: Get started
+      href: articles/get-started.html
     book:
       icon: fa-book
       text: Read the Book
@@ -13,6 +16,19 @@ navbar:
     left: [intro, reference, articles, tutorials, news]
     right: [book, search, github]
 
+articles:
+- title: Tutorial
+  navbar: Tutorial
+  desc: Learn the basics by analyzing a small project from start to finish.
+  contents:
+  - get-started
+- title: Worked examples and background
+  navbar: Worked examples and background
+  desc: Full analyses, with the reasoning and methods behind them.
+  contents:
+  - pra
+  - schedule-risk
+  - network
 
 reference:
 - title: Uncertainty and contingency

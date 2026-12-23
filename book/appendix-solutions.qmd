@@ -135,7 +135,7 @@ print(round(sens, 3))
 *Run `mcs()` for the 3-task project and overlay the SMM normal distribution on the MCS histogram.*
 
 ```{r}
-#| fig-cap: "SMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project; the slight right skew from Task B is the main deviation."
+#| fig-cap: "SMM normal approximation (red curve) overlaid on the MCS histogram. The fit is good for this 3-task project because all three task distributions are symmetric."
 task_distributions <- list(
   list(type = "normal",     mean = 10, sd = 2),
   list(type = "triangular", a = 5, b = 10, c = 15),

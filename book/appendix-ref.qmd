@@ -1,151 +1,124 @@
 # Quick Reference {#sec-ref}
 
-A compact reference to every exported function in the `PRA` package. Arguments marked `*` are required; all others have defaults.
+Every function in the `PRA` package, grouped by method. The tables are generated from the installed package when the book is built, so names and defaults always match the code. An argument shown without a default is required.
 
-## Monte Carlo Simulation
+Follow a function's link for its full help page, which describes each argument and the result. From R, `?mcs` opens the same page.
 
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `mcs(num_sims*, task_dists*, cor_mat)` | `num_sims` number of simulations; `task_dists` list of distribution specs; optional correlation matrix | S3 object of class `mcs` with `$simulations` matrix, `$total_distribution`, percentiles | @sec-mcs |
-| `print.mcs(x)` | `x` an `mcs` object | Console summary of P50/P80/P95 and task means | @sec-mcs |
+```{r}
+#| echo: false
+library(PRA)
 
-**Distribution spec format** (used by `mcs()`, `sensitivity()`, `smm()`):
+# Functions by method, with the chapter that covers each group. Anything the
+# package exports that is not listed here is printed under "Other".
+groups <- list(
+  "Monte Carlo Simulation and Contingency" = list("sec-mcs", c("mcs", "contingency")),
+  "Second Moment Method" = list("sec-smm", "smm"),
+  "Sensitivity and Correlation" = list("sec-sensitivity", c("sensitivity", "cor_matrix")),
+  "Earned Value Management" = list("sec-evm", c(
+    "pv", "ev", "ac", "sv", "cv", "spi", "cpi", "eac", "etc", "vac", "tcpi",
+    "earned_schedule", "earned_value", "cost_baseline"
+  )),
+  "Bayesian Risk" = list("sec-bayes", c(
+    "risk_prob", "risk_post_prob", "cost_pdf", "cost_post_pdf"
+  )),
+  "Learning Curves" = list("sec-sigmoidal", c(
+    "fit_sigmoidal", "predict_sigmoidal", "plot_sigmoidal"
+  )),
+  "Design Structure Matrices" = list("sec-dsm", c("parent_dsm", "grandparent_dsm")),
+  "Probabilistic Networks" = list("sec-network", c(
+    "prob_net", "prob_net_sim", "prob_net_learn", "prob_net_update"
+  )),
+  "Critical Path and Schedule Risk" = list("sec-schedule", c(
+    "project_schedule", "schedule_update", "cpm", "sra", "sra_intervene",
+    "joint_confidence"
+  )),
+  "AI Agents" = list("sec-agent", c("pra_tools", "pra_mcp_server"))
+)
+exported <- getNamespaceExports("PRA")
+exported <- sort(exported[!grepl("^(print|summary|plot|predict)\\.", exported)])
+other <- setdiff(exported, unlist(lapply(groups, `[[`, 2)))
+if (length(other) > 0) groups[["Other"]] <- list(NULL, other)
+
+# Help-page titles, keyed by function name.
+help_pages <- tools::Rd_db("PRA")
+tag <- function(rd, name) {
+  tags <- vapply(rd, function(x) attr(x, "Rd_tag"), character(1))
+  vapply(rd[tags == name], function(x) trimws(paste(unlist(x), collapse = "")), character(1))
+}
+titles <- unlist(lapply(unname(help_pages), function(rd) {
+  alias <- tag(rd, "\\alias")
+  title <- sub("\\.$", "", gsub("\\s+", " ", tag(rd, "\\title")[1]))
+  stats::setNames(rep(title, length(alias)), alias)
+}))
+
+show_args <- function(f) {
+  a <- formals(getExportedValue("PRA", f))
+  if (length(a) == 0) return("none")
+  text <- vapply(names(a), function(n) {
+    default <- paste(deparse(a[[n]]), collapse = " ")
+    if (nzchar(default)) paste(n, "=", default) else n
+  }, character(1))
+  paste0("`", text, "`", collapse = ", ")
+}
+```
+
+```{r}
+#| echo: false
+#| results: asis
+for (g in names(groups)) {
+  chapter <- groups[[g]][[1]]
+  fns <- groups[[g]][[2]]
+  cat("\n\n## ", g, "\n\n", sep = "")
+  if (!is.null(chapter)) cat("See @", chapter, ".\n\n", sep = "")
+  tab <- data.frame(
+    Function = sprintf("[`%s()`](https://paulgovan.github.io/PRA/reference/%s.html)", fns, fns),
+    Purpose = unname(titles[fns]),
+    Arguments = vapply(fns, show_args, character(1))
+  )
+  cat(knitr::kable(tab, format = "pipe", row.names = FALSE), sep = "\n")
+  cat("\n: {tbl-colwidths=\"[37,25,38]\"}\n")
+}
+cat("\n\n")
+```
+
+## Printing, Summarizing and Plotting
+
+Results have `print()`, `summary()` and `plot()` methods. Three plot methods offer several views, chosen with `type`:
+
+| Result of | Views |
+|-----------|-------|
+| `cpm()` | `"gantt"`, `"network"` |
+| `sra()` | `"finish"`, `"cdf"`, `"gantt"`, `"tornado"`, `"cost"`, `"resources"`, `"network"` |
+| `sra_intervene()` | `"finish"`, `"cost"` |
+
+## Distribution Formats
+
+Distributions are lists with a `type`. These work in `mcs()`, `sensitivity()`, the `duration_dists` of `project_schedule()`, and the nodes of `prob_net()`:
 
 ```r
 list(type = "normal",     mean = 10, sd = 2)
-list(type = "triangular", a = 5, b = 10, c = 15)   # a=min, b=mode, c=max
+list(type = "triangular", a = 5, b = 10, c = 15)       # minimum, most likely, maximum
+list(type = "pert",       a = 5, b = 10, c = 15)       # as triangular, less weight on extremes
 list(type = "uniform",    min = 8, max = 12)
+list(type = "lognormal",  meanlog = 2, sdlog = 0.3)    # of the logarithm
 ```
 
----
-
-## Second Moment Method
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `smm(mean*, var*, cor_mat)` | Numeric vectors of task means and variances; optional correlation matrix | S3 object of class `smm` with `$total_mean`, `$total_var`, `$total_sd` | @sec-smm |
-| `print.smm(x)` | `x` an `smm` object | Console summary of total mean, SD, and 95% CI | @sec-smm |
-
----
-
-## Sensitivity Analysis
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `sensitivity(task_dists*, cor_mat)` | Same distribution specs as `mcs()`; optional correlation matrix | Named numeric vector of sensitivity indices (one per task) | @sec-sensitivity |
-
----
-
-## Contingency & Correlation
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `contingency(mcs_result*, phigh, pbase)` | `mcs_result` from `mcs()`; `phigh` target percentile (default 0.95); `pbase` base percentile (default 0.50) | Numeric contingency reserve (phigh quantile minus pbase quantile) | @sec-mcs |
-| `cor_matrix(num_samples, num_vars, dists*)` | `dists` list of sampling functions `function(n) ...`; `num_samples` (default 100); `num_vars` (default 5) | Numeric correlation matrix | @sec-sensitivity |
-
----
-
-## Earned Value Management
-
-All EVM functions accept numeric scalars or vectors as noted.
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `pv(bac*, schedule*, time_period*)` | Budget at completion; cumulative schedule proportions; current period (1-based) | Planned Value | @sec-evm |
-| `ev(bac*, actual_per_complete*)` | Budget at completion; fraction complete (0–1) | Earned Value | @sec-evm |
-| `ac(actual_costs*, time_period*, cumulative)` | Vector of actual costs per period; current period; whether `actual_costs` is already cumulative (default `TRUE`) | Actual Cost | @sec-evm |
-| `sv(ev*, pv*)` | Earned Value; Planned Value | Schedule Variance (EV − PV) | @sec-evm |
-| `cv(ev*, ac*)` | Earned Value; Actual Cost | Cost Variance (EV − AC) | @sec-evm |
-| `spi(ev*, pv*)` | Earned Value; Planned Value | Schedule Performance Index (EV / PV) | @sec-evm |
-| `cpi(ev*, ac*)` | Earned Value; Actual Cost | Cost Performance Index (EV / AC) | @sec-evm |
-| `eac(bac*, method, cpi, ac, ev, spi)` | BAC; `method` = "typical" / "atypical" / "combined" (default "typical"); `cpi` required for typical; `ac`/`ev` required for atypical; `cpi`/`ac`/`ev`/`spi` required for combined | Estimate at Completion | @sec-evm |
-| `etc(bac*, ev*, cpi)` | Budget at Completion; Earned Value; Cost Performance Index | Estimate to Complete | @sec-evm |
-| `tcpi(bac*, ev*, ac*, target, eac)` | BAC, EV, AC; `target` = "bac" or "eac" (default "bac"); `eac` required when `target = "eac"` | To-Complete Performance Index | @sec-evm |
-| `vac(bac*, eac*)` | Budget at Completion; Estimate at Completion | Variance at Completion (BAC − EAC) | @sec-evm |
-| `earned_schedule(schedule*, actual_per_complete*, time_period*)` | Cumulative schedule proportions; fraction complete; current period | S3 object of class `earned_schedule` with `$es`, `$sv_t`, `$spi_t`, `$eac_t` | @sec-evm |
-| `earned_value(x*, at*, percent_complete*, actual_cost*)` | Schedule or `cpm()` result; status time or date; percent complete by activity; actual cost | S3 object of class `earned_value` | @sec-evm |
-| `cost_baseline(x*, by)` | Schedule or `cpm()` result; time step | Data frame of planned cost over time | @sec-evm |
-
----
-
-## Bayesian Risk
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `risk_prob(causes*, given*, not_given*)` | Vectors of prior probabilities, likelihoods if cause present/absent | Prior risk probability (scalar) | @sec-bayes |
-| `risk_post_prob(causes*, given*, not_given*, observed*)` | Same as above plus `observed` vector (1 = observed, 0 = not, NA = unknown) | Posterior risk probability after observations | @sec-bayes |
-
----
-
-## Learning Curves
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `fit_sigmoidal(data*, x_col*, y_col*, model_type*)` | `data` a data frame; `x_col`/`y_col` column names as strings; `model_type` = "logistic" / "gompertz" / "pearl" | Fitted `nls` model object | @sec-sigmoidal |
-| `predict_sigmoidal(fit*, x_range*, model_type*, conf_level)` | Object from `fit_sigmoidal()`; new x values; model type; optional confidence level | Data frame of predictions (with confidence bounds if `conf_level` set) | @sec-sigmoidal |
-| `plot_sigmoidal(fit*, data*, x_col*, y_col*, model_type*, conf_level)` | Object from `fit_sigmoidal()`; original data frame and column names; model type; optional confidence level | Plot of fitted curve with confidence band | @sec-sigmoidal |
-
----
-
-## Design Structure Matrices
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `parent_dsm(S*)` | Resource-Task matrix S (resources × tasks, binary) | S3 object of class `dsm` (`$type` is `"parent"`); `$matrix` is tasks × tasks | @sec-dsm |
-| `grandparent_dsm(S*, R*)` | Resource-Task matrix S; Risk-Resource matrix R (risks × resources, binary) | S3 object of class `dsm` (`$type` is `"grandparent"`); `$matrix` is tasks × tasks | @sec-dsm |
-
-Both constructors return an object of class `dsm`, which has `print()`, `summary()` and `plot()` methods.
-
----
-
-## Probabilistic Networks
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `prob_net(nodes*, links*, distributions*)` | Data frames of nodes (id, label, group) and links (source, target, value); named list of distributions | Graph object (list of nodes, links, distributions) | @sec-network |
-| `prob_net_sim(graph*, num_samples)` | Graph from `prob_net()`; number of simulations (default 10 000) | Named list of sample vectors, one per node | @sec-network |
-| `prob_net_learn(graph*, observations*, num_samples)` | Graph; named list of clamped observations e.g. `list(B = "No")`; sample count | Named list of sample vectors with upstream nodes clamped | @sec-network |
-| `prob_net_update(graph*, remove_links, update_distributions)` | Graph; data frame of edges to remove; named list of replacement distributions | Modified graph object | @sec-network |
-
-**Node distribution types** (used in `distributions` list):
+`prob_net()` nodes have three further types:
 
 ```r
 list(type = "discrete",     values = c(1, 0), probs = c(0.7, 0.3))
-list(type = "normal",       mean = 50000, sd = 10000)
-list(type = "triangular",   a = 1, b = 2, c = 5)      # also "pert"
 list(type = "conditional",  condition = "A",
      true_dist  = list(type = "normal", mean = 80000, sd = 20000),
      false_dist = list(type = "normal", mean = 50000, sd = 10000))
 list(type = "aggregate",    nodes = c("F", "G", "H"))
 ```
 
----
+## Risk Effect Format
 
-## Schedule Risk Analysis
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `project_schedule(activities*, links, duration_dists, resources, productivity_dists, assignments, risks, cor_mat, start_date, time_unit, risk_net, risk_effects, workdays, holidays)` | Activities (id, duration, fixed_cost, start_no_earlier, deadline); links (source, target, type, lag); resources (id, capacity, rate); assignments (activity, resource, units, work); risk register; optional `prob_net` with resource effects | S3 object of class `pra_schedule` | @sec-schedule |
-| `cpm(x*, level)` | Schedule; `level = TRUE` to respect resource capacity | S3 object of class `cpm` with `$activities` (ES, EF, LS, LF, floats, critical), `$finish`, `$critical_path`, `$cost` | @sec-schedule |
-| `schedule_update(x*, status*, progress)` | Schedule; status time or date; data frame of started activities (activity, actual_start, actual_finish, remaining) | The schedule, with only the remaining work left to reschedule | @sec-schedule |
-| `sra(x*, num_sims, level, keep_samples, grid_n, importance)` | Schedule; iterations (default 10 000); leveling flag | S3 object of class `sra` with `$total_distribution`, `$percentiles`, `$activity_stats`, `$risk_stats`, `$risk_net_stats`, `$cost_curve`, `$resource_profile` | @sec-schedule |
-| `sra_intervene(x*, do*, num_sims, level, response_cost)` | Schedule with risks; named list of responses, each a list of risks and the values to force | S3 object of class `sra_intervention` comparing finish and cost with the baseline | @sec-schedule |
-| `joint_confidence(x*, finish, cost, confidence)` | Result of `sra()`; targets, where `finish` may be a `Date` (default the deterministic plan); joint confidence level (default 0.70) | S3 object of class `joint_confidence` with `$prob_finish`, `$prob_cost`, `$prob_joint`, `$pair`, `$frontier` | @sec-schedule |
-| `plot(x, type)` | `type = "finish"`, `"cdf"`, `"gantt"`, `"tornado"`, `"cost"`, `"resources"` or `"network"` for `sra`; `"gantt"` or `"network"` for `cpm` | Base-graphics plot | @sec-schedule |
-
-**Risk effect format** (used in `risk_effects`):
+Used in the `risk_effects` of `project_schedule()` to connect a risk network to resources:
 
 ```r
 list(node = "Labor", resources = c("MEP subcontractor", "Finishing crew"),
      effect = "productivity",                        # or "rate"
      magnitude = list(type = "pert", a = 0.7, b = 0.85, c = 0.95))
 ```
-
----
-
-## Agentic Framework
-
-| Function | Key Arguments | Returns | Chapter |
-|----------|--------------|---------|---------|
-| `pra_tools()` | None | List of `ellmer` tool definitions wrapping the PRA functions | @sec-agent |
-| `pra_mcp_server()` | None | Starts MCP server; register with `claude mcp add` | @sec-agent |
