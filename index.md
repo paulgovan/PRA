@@ -149,7 +149,7 @@ take as little as 20 or as much as 40 time units.
 
 ### AI Agent Interface
 
-PRA exposes all of its analytical functions to AI agents through an MCP
+PRA exposes its core analytical functions to AI agents through an MCP
 server. Start it from an R session, or register it with an
 MCP-compatible client.
 
@@ -199,7 +199,9 @@ list.files(system.file("skills", package = "PRA"))
   [connect PRA to
   Claude](https://paulgovan.github.io/PRA/articles/howto-claude.html)
 - **Understand:** the online book, [Project Risk Analysis: A Practical
-  Guide](https://paulgovan.github.io/PRA/book/)
+  Guide](https://paulgovan.github.io/PRA/book/), and [how PRA compares
+  with other
+  tools](https://paulgovan.github.io/PRA/articles/why-pra.html)
 - **See full analyses:** the [overview of every
   module](https://paulgovan.github.io/PRA/articles/pra.html), a
   [schedule risk case
@@ -209,9 +211,10 @@ list.files(system.file("skills", package = "PRA"))
 - **Look things up:** the [function
   reference](https://paulgovan.github.io/PRA/reference/index.html)
 
-This project was inspired by the book [Data Analysis for Engineering and
-Project Risk Managment](https://doi.org/10.1007/978-3-030-14251-3) by
-Ivan Damnjanovic and Ken Reinschmidt and is highly recommended.
+This project was inspired by the book [Data Analytics for Engineering
+and Construction Project Risk
+Management](https://doi.org/10.1007/978-3-030-14251-3) by Ivan
+Damnjanovic and Ken Reinschmidt and is highly recommended.
 
 ## Code of Conduct
 

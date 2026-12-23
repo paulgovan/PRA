@@ -35,3 +35,4 @@ Full analyses, with the reasoning and methods behind them.
   Networks](https://paulgovan.github.io/PRA/articles/schedule-risk.md):
 - [Causal Networks for Project Portfolio Risk
   Analysis](https://paulgovan.github.io/PRA/articles/network.md):
+- [Why PRA?](https://paulgovan.github.io/PRA/articles/why-pra.md):

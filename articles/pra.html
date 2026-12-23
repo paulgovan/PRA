@@ -49,6 +49,7 @@
     <li><a class="dropdown-item" href="../articles/pra.html">Quantitative Project Risk Analysis with PRA</a></li>
     <li><a class="dropdown-item" href="../articles/schedule-risk.html">Case Study: Schedule Risk Analysis of a Resource-Loaded Project with Causal Networks</a></li>
     <li><a class="dropdown-item" href="../articles/network.html">Causal Networks for Project Portfolio Risk Analysis</a></li>
+    <li><a class="dropdown-item" href="../articles/why-pra.html">Why PRA?</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -109,218 +110,27 @@ open-source R package that unifies the core quantitative methods of
 project risk analysis, schedule and cost uncertainty, earned value
 management, sensitivity and contingency analysis, learning curves, and
 dependency structure analysis, under a single, reproducible API.</p>
-<p>Despite broad industry adoption of quantitative methods, open-source
-tooling for integrated project risk analysis in R remains fragmented.
-Proprietary platforms such as Oracle Primavera Risk Analysis and
-Palisade @RISK provide integrated workflows but impose licensing costs
-and limit reproducibility. Within R, no single package unifies Monte
-Carlo risk analysis, earned value management, noisy-OR risk inference,
-sigmoidal learning curves, and dependency structure analysis under a
-common API. The <strong>mc2d</strong> package <span class="citation">(<a href="#ref-mc2d">Pouillot and Delignette-Muller 2010</a>)</span>
-provides general-purpose two-dimensional Monte Carlo simulation but has
-no project-specific constructs. The <strong>sensitivity</strong> package
-<span class="citation">(<a href="#ref-sensitivity">Iooss et al.
-2024</a>)</span> implements variance-based indices for general functions
-but does not integrate with schedule or cost models. EVM metrics are
-absent from CRAN entirely. Bayesian packages such as
-<strong>rstan</strong> <span class="citation">(<a href="#ref-rstan">Stan
-Development Team 2024</a>)</span> and <strong>brms</strong> <span class="citation">(<a href="#ref-brms">Bürkner 2017</a>)</span> operate
-at a high level of generality and require substantial expertise to apply
-in project risk contexts. For probabilistic networks specifically,
-<strong>bnlearn</strong> <span class="citation">(<a href="#ref-bnlearn">Scutari 2010</a>)</span> and <strong>gRain</strong>
-<span class="citation">(<a href="#ref-gRain">Højsgaard 2012</a>)</span>
-are the established R tools: <strong>bnlearn</strong> provides structure
-and parameter learning along with graph-surgery interventions through
-<code>mutilated()</code>, and <strong>gRain</strong> performs exact
-junction-tree inference. Both are more general and more capable
-inference engines than the sampling-based module of <a href="#sec-network">Probabilistic Networks</a>. However, neither carries
-a project-risk vocabulary of risks, resources, and tasks, and neither
-connects to schedule, cost, or earned value; <strong>PRA</strong>’s
-contribution is that project layer rather than the underlying
-inference.</p>
-<p><strong>PRA</strong> is the first package available on CRAN to
-integrate these project risk analysis methods in a single API. The
-comparison table below covers the closest general-purpose Monte Carlo
-and sensitivity packages and the dominant commercial platform, while a
-broader survey of project-specific R packages is provided below. Where
-the existing ecosystem is fragmented across general-purpose packages,
-none of which are project-specific, <strong>PRA</strong> provides a
-single reproducible, auditable API for the full workflow, integrating
-outputs across modules in a way that the fragmented ecosystem does not.
-For example, MCS results are directly fed into contingency and
-sensitivity analyses, and noisy-OR risk updates can re-parameterize task
-distributions for subsequent simulations. The package targets project
-analysts who work in R and require outputs that are compatible with
-standard reporting pipelines. It is annotated against the rOpenSci
-Statistical Software Review (SRR) general standards <span class="citation">(<a href="#ref-rOpenSciStats2021"><span class="nocase">rOpenSci Statistical Software Peer Review</span>
-2021</a>)</span> and uses minimal hard dependencies:
-<strong>mc2d</strong> <span class="citation">(<a href="#ref-mc2d">Pouillot and Delignette-Muller 2010</a>)</span> for
-triangular distribution families and <strong>minpack.lm</strong> <span class="citation">(<a href="#ref-Elzhov2016">Elzhov et al.
-2016</a>)</span> for nonlinear least-squares fitting.</p>
-<p><strong>PRA</strong> also provides an R implementation of
-probabilistic-network methods for project risk that grounds causal
-networks in the resource-based view, showing that organizational
-capabilities and shared resources, not schedule uncertainty alone, are
-the structural pathways through which risks propagate across project
-tasks <span class="citation">(<a href="#ref-Govan2014">Govan 2014</a>;
-<a href="#ref-Govan2016">Govan and Damnjanovic 2016</a>)</span>. This
-approach is extended with structural network measures that quantify the
-topology of project risk networks <span class="citation">(<a href="#ref-Govan2020">Govan and Damnjanovic 2020</a>)</span>. The <a href="#sec-network">probabilistic network module</a> operationalizes
-these ideas by propagating distributions through the causal chain from
-risks to the total project risk.</p>
-<p><strong>PRA</strong> is the first project risk analysis package to
-expose its core analytical methods as tools callable by LLM agents over
-the Model Context Protocol (MCP). The optional MCP server is activated
-through <code>Suggests</code>-only dependencies; therefore, the
-analytical core incurs no additional runtime cost.</p>
-<p>The following table underscores the primary contribution: no existing
-R package or commercial platform covers the foundational project risk
-workflow that <strong>PRA</strong> unifies. It summarizes how
-<strong>PRA</strong> compares with the most closely related R packages
-and the dominant commercial platform.</p>
-<table class="table">
-<caption>Comparison of PRA with related R packages and commercial tools.
-‘Partial’ = only general-purpose support, requiring custom modeling and
-not project-specific; ‘—’ = not supported.</caption>
-<colgroup>
-<col width="29%">
-<col width="5%">
-<col width="10%">
-<col width="14%">
-<col width="13%">
-<col width="17%">
-<col width="9%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Feature</th>
-<th align="center">PRA</th>
-<th align="center">mc2d</th>
-<th align="center">sensitivity</th>
-<th align="center">rstan/brms</th>
-<th align="center">bnlearn/gRain</th>
-<th align="center">@RISK</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">MCS schedule risk</td>
-<td align="center">Yes</td>
-<td align="center">Partial</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">Yes</td>
-</tr>
-<tr class="even">
-<td align="left">EVM (11 metrics)</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">Yes</td>
-</tr>
-<tr class="odd">
-<td align="left">Noisy-OR updating</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">Yes</td>
-<td align="center">Partial</td>
-<td align="center">—</td>
-</tr>
-<tr class="even">
-<td align="left">Learning curves</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-</tr>
-<tr class="odd">
-<td align="left">Design structure matrices</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-</tr>
-<tr class="even">
-<td align="left">Probabilistic networks</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">Partial</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-</tr>
-<tr class="odd">
-<td align="left">MCP tool server</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-</tr>
-<tr class="even">
-<td align="left">Open-source (CRAN)</td>
-<td align="center">Yes</td>
-<td align="center">Yes</td>
-<td align="center">Yes</td>
-<td align="center">Yes</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-</tr>
-<tr class="odd">
-<td align="left">SRR general standards</td>
-<td align="center">Yes</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-</tr>
-</tbody>
-</table>
-<p>A small number of CRAN packages do target project management
-specifically, but each addresses a single slice of the workflow rather
-than the integrated whole. The <strong>ProjectManagement</strong>
-package <span class="citation">(<a href="#ref-ProjectManagement">Gonçalves-Dosantos et al. 2022</a>)</span>
-is the closest in spirit: it implements deterministic and stochastic
-scheduling, PERT/CPM, critical-path identification, and Monte Carlo
-simulation over activity durations, and so overlaps with
-<strong>PRA</strong>’s own <a href="#sec-schedule-network">schedule
-network analysis</a>, but it does not provide earned value management,
-noisy-OR risk updating, learning curves, dependency structure matrices,
-or probabilistic networks. The <strong>plan</strong> package <span class="citation">(<a href="#ref-plan">Kelley 2023</a>)</span> produces
-Gantt and burn-down charts for project visualization but performs no
-risk quantification. More generally, decision-analysis packages such as
-<strong>decisionSupport</strong> <span class="citation">(<a href="#ref-decisionSupport">Luedeling et al. 2023</a>)</span> apply
-Monte Carlo simulation to cost–benefit models under uncertainty, but are
-not organized around project-schedule or earned-value constructs. None
-of these packages, nor any single package on CRAN, spans the
-foundational project risk workflow that <strong>PRA</strong>
-unifies.</p>
-<p>The gap is not limited to R: open-source tooling for integrated
-project risk analysis remains sparse across languages, and no package in
-another ecosystem matches <strong>PRA</strong>’s combined scope either.
-In Python, <strong>PyCostTools</strong> <span class="citation">(<a href="#ref-PyCostTools">Frank 2023</a>)</span> implements learning-curve
-and cost-estimating-relationship models similar in spirit to PRA’s <a href="#sec-learning">learning curves</a>, but remains a low-adoption
-project without peer-reviewed documentation. The general-purpose
-<strong>PyMC</strong> <span class="citation">(<a href="#ref-PyMC2016">Salvatier et al. 2016</a>)</span> supports
-arbitrary Bayesian models but, unlike PRA’s <a href="#sec-network">probabilistic-network module</a>, has no
-project-risk-specific vocabulary of risks, resources, and tasks. In
-Julia, <strong>MCHammer.jl</strong> <span class="citation">(<a href="#ref-MCHammerJL">Torkia 2023</a>)</span> provides Monte Carlo
-business-risk modeling with correlated sampling and sensitivity tornado
-charts in the style of Crystal Ball and @RISK, but has seen minimal
-maintenance activity in recent years. Design structure matrix tools
-outside R target software and systems architecture rather than project
-risk, and no citable academic survey of open-source project-risk
-software outside R could be located; this survey is therefore drawn
-directly from the individual tools’ own repositories rather than a
-secondary source.</p>
+<p>Its methods accept each other’s results. A Monte Carlo simulation
+feeds directly into contingency analysis, for example, and updated risk
+probabilities can re-parameterize the next simulation.</p>
+<p><strong>PRA</strong> also implements probabilistic-network methods
+for project risk. They ground causal networks in the resource-based
+view, in which organizational capabilities and shared resources, not
+schedule uncertainty alone, are the pathways through which risks
+propagate across project tasks <span class="citation">(<a href="#ref-Govan2014">Govan 2014</a>; <a href="#ref-Govan2016">Govan and
+Damnjanovic 2016</a>)</span>, and extend them with structural measures
+of the topology of project risk networks <span class="citation">(<a href="#ref-Govan2020">Govan and Damnjanovic 2020</a>)</span>. The <a href="#sec-network">probabilistic network module</a> puts these ideas to
+work.</p>
+<p>For how <strong>PRA</strong> compares with other R packages and
+commercial software, and when another tool is the better choice, see <a href="https://paulgovan.github.io/PRA/articles/why-pra.html">Why
+PRA?</a>.</p>
+<p>The package is annotated against the rOpenSci Statistical Software
+Review (SRR) general standards <span class="citation">(<a href="#ref-rOpenSciStats2021"><span class="nocase">rOpenSci Statistical
+Software Peer Review</span> 2021</a>)</span>. Its only hard dependencies
+beyond base R are <strong>mc2d</strong> <span class="citation">(<a href="#ref-mc2d">Pouillot and Delignette-Muller 2010</a>)</span>, for
+the triangular and PERT distributions, and <strong>minpack.lm</strong>
+<span class="citation">(<a href="#ref-Elzhov2016">Elzhov et al.
+2016</a>)</span>, for nonlinear least-squares fitting.</p>
 <p>The package is installed from CRAN in the standard way:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"PRA"</span><span class="op">)</span></span>
@@ -1508,26 +1318,24 @@ resource decoupling decisions.</p>
 <div class="section level2">
 <h2 id="sec-summary">Summary<a class="anchor" aria-label="anchor" href="#sec-summary"></a>
 </h2>
-<p><strong>PRA</strong> is an R package whose primary contribution is
-being the first package to unify the foundational methods of
-quantitative project risk analysis in a single, open-source framework of
-ten integrated analytical modules: SMM, MCS, contingency analysis,
-sensitivity analysis, EVM (11 metrics), noisy-OR risk inference and
-updating, cost risk distributions, sigmoidal learning curves,
-correlation matrix construction, and design structure matrices. The
-eleventh module applies probabilistic network methods to project risk,
-with forward simulation and Bayesian conditioning over a network of
-risks, resources, and tasks. The twelfth runs the critical path method
-and Monte Carlo schedule risk analysis over resource-loaded activity
-networks.</p>
+<p><strong>PRA</strong> is an R package that brings together the
+foundational methods of quantitative project risk analysis in a single,
+open-source framework. Ten modules cover the analytical core: SMM, MCS,
+contingency analysis, sensitivity analysis, EVM (11 metrics), noisy-OR
+risk inference and updating, cost risk distributions, sigmoidal learning
+curves, correlation matrix construction, and design structure matrices.
+The eleventh module applies probabilistic network methods to project
+risk, with forward simulation and Bayesian conditioning over a network
+of risks, resources, and tasks. The twelfth runs the critical path
+method and Monte Carlo schedule risk analysis over resource-loaded
+activity networks.</p>
 <p><strong>PRA</strong> also exposes its core analytical functions as
 tools over the Model Context Protocol, so that LLM agents can drive the
-package without any embedded model, the first project risk analysis
-package to do so. All exported functions are annotated against the
-rOpenSci SRR general standards, with a test suite verifying correctness,
-edge-case handling, and numerical stability across three operating
-systems. The package is licensed under MIT and the source is available
-at <a href="https://github.com/paulgovan/PRA" class="external-link uri">https://github.com/paulgovan/PRA</a>; documentation and a
+package without any embedded model. All exported functions are annotated
+against the rOpenSci SRR general standards, with a test suite verifying
+correctness, edge-case handling, and numerical stability across three
+operating systems. The package is licensed under MIT and the source is
+available at <a href="https://github.com/paulgovan/PRA" class="external-link uri">https://github.com/paulgovan/PRA</a>; documentation and a
 companion online book are at <a href="https://paulgovan.github.io/PRA/" class="uri">https://paulgovan.github.io/PRA/</a>.</p>
 <div class="section level3">
 <h3 id="limitations-and-future-work">Limitations and Future Work<a class="anchor" aria-label="anchor" href="#limitations-and-future-work"></a>
@@ -1582,12 +1390,6 @@ System Decomposition and Integration Problems: A Review and New
 Directions.”</span> <em>IEEE Transactions on Engineering Management</em>
 48 (3): 292–306. <a href="https://doi.org/10.1109/17.946528" class="external-link">https://doi.org/10.1109/17.946528</a>.
 </div>
-<div id="ref-brms" class="csl-entry">
-Bürkner, Paul-Christian. 2017. <span>“<span class="nocase">brms</span>:
-An <span>R</span> Package for Bayesian Multilevel Models Using
-<span>Stan</span>.”</span> <em>Journal of Statistical Software</em> 80
-(1): 1–28. <a href="https://doi.org/10.18637/jss.v080.i01" class="external-link">https://doi.org/10.18637/jss.v080.i01</a>.
-</div>
 <div id="ref-mcptools" class="csl-entry">
 Couch, Simon, Winston Chang, and Charlie Gao. 2025. <em>Mcptools: Model
 Context Protocol Servers and Clients for <span>R</span></em>. <a href="https://CRAN.R-project.org/package=mcptools" class="external-link">https://CRAN.R-project.org/package=mcptools</a>.
@@ -1606,15 +1408,6 @@ in <span>MINPACK</span>, Plus Support for Bounds</em>. <a href="https://CRAN.R-p
 Fleming, Quentin W., and Joel M. Koppelman. 2010. <em>Earned Value
 Project Management</em>. 4th ed. Project Management Institute.
 </div>
-<div id="ref-PyCostTools" class="csl-entry">
-Frank, J. 2023. <em>PyCostTools: <span>P</span>ython Tools for Cost
-Estimating and Learning Curves</em>. <a href="https://github.com/frankij11/PyCostTools" class="external-link">https://github.com/frankij11/PyCostTools</a>.
-</div>
-<div id="ref-ProjectManagement" class="csl-entry">
-Gonçalves-Dosantos, Juan Carlos, Ignacio García-Jurado, and Julián
-Costa. 2022. <em>ProjectManagement: Management of Deterministic and
-Stochastic Projects</em>. <a href="https://CRAN.R-project.org/package=ProjectManagement" class="external-link">https://CRAN.R-project.org/package=ProjectManagement</a>.
-</div>
 <div id="ref-Govan2014" class="csl-entry">
 Govan, Paul. 2014. <span>“Causal Network Methods for Integrated Project
 Portfolio Risk Analysis.”</span> PhD thesis, Texas A&amp;M University.
@@ -1630,27 +1423,9 @@ Measures for Risk Assessment of Construction Projects.”</span>
 <em>ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems,
 Part A: Civil Engineering</em>, ahead of print. <a href="https://doi.org/10.1061/AJRUA6.0001041" class="external-link">https://doi.org/10.1061/AJRUA6.0001041</a>.
 </div>
-<div id="ref-gRain" class="csl-entry">
-Højsgaard, Søren. 2012. <span>“Graphical Independence Networks with the
-<span class="nocase">gRain</span> Package for <span>R</span>.”</span>
-<em>Journal of Statistical Software</em> 46 (10): 1–26. <a href="https://doi.org/10.18637/jss.v046.i10" class="external-link">https://doi.org/10.18637/jss.v046.i10</a>.
-</div>
-<div id="ref-sensitivity" class="csl-entry">
-Iooss, Bertrand, Sébastien Da Veiga, Alexandre Janon, and Gilles Pujol.
-2024. <em>Sensitivity: Global Sensitivity Analysis of Model
-Outputs</em>. <a href="https://CRAN.R-project.org/package=sensitivity" class="external-link">https://CRAN.R-project.org/package=sensitivity</a>.
-</div>
-<div id="ref-plan" class="csl-entry">
-Kelley, Dan. 2023. <em>Plan: Tools for Project Planning</em>. <a href="https://CRAN.R-project.org/package=plan" class="external-link">https://CRAN.R-project.org/package=plan</a>.
-</div>
 <div id="ref-Lipke2003" class="csl-entry">
 Lipke, Walter. 2003. <span>“Schedule Is Different.”</span> <em>The
 Measurable News</em>, 31–34.
-</div>
-<div id="ref-decisionSupport" class="csl-entry">
-Luedeling, Eike, Lutz Goehring, Katja Schiffers, Cory Whitney, and
-Eduardo Fernandez. 2023. <em>decisionSupport: Quantitative Support of
-Decision Making Under Uncertainty</em>. <a href="https://CRAN.R-project.org/package=decisionSupport" class="external-link">https://CRAN.R-project.org/package=decisionSupport</a>.
 </div>
 <div id="ref-jsonlite" class="csl-entry">
 Ooms, Jeroen. 2014. <span>“The Jsonlite Package: A Practical and
@@ -1685,29 +1460,9 @@ Statistical Computing</em>. R Foundation for Statistical Computing. <a href="htt
 2021. <em>Statistical Software Peer Review: Standards and
 Guidelines</em>. <a href="https://stats-devguide.ropensci.org" class="external-link">https://stats-devguide.ropensci.org</a>.
 </div>
-<div id="ref-PyMC2016" class="csl-entry">
-Salvatier, John, Thomas V. Wiecki, and Christopher Fonnesbeck. 2016.
-<span>“Probabilistic Programming in <span>P</span>ython Using
-<span>PyMC3</span>.”</span> <em>PeerJ Computer Science</em> 2: e55.
-</div>
-<div id="ref-bnlearn" class="csl-entry">
-Scutari, Marco. 2010. <span>“Learning <span>B</span>ayesian Networks
-with the <span class="nocase">bnlearn</span> <span>R</span>
-Package.”</span> <em>Journal of Statistical Software</em> 35 (3): 1–22.
-<a href="https://doi.org/10.18637/jss.v035.i03" class="external-link">https://doi.org/10.18637/jss.v035.i03</a>.
-</div>
-<div id="ref-rstan" class="csl-entry">
-Stan Development Team. 2024. <em><span>RStan</span>: The <span>R</span>
-Interface to <span>Stan</span></em>. <a href="https://mc-stan.org/" class="external-link">https://mc-stan.org/</a>.
-</div>
 <div id="ref-Steward1981" class="csl-entry">
 Steward, D. V. 1981. <em>Systems Analysis and Management: Structure,
 Strategy and Design</em>. Petrocelli Books.
-</div>
-<div id="ref-MCHammerJL" class="csl-entry">
-Torkia, Eric. 2023. <em><span class="nocase">MCHammer.jl</span>:
-<span>M</span>onte <span>C</span>arlo Simulation and Business Analysis
-Tools for <span>J</span>ulia</em>. <a href="https://github.com/etorkia/MCHammer.jl" class="external-link">https://github.com/etorkia/MCHammer.jl</a>.
 </div>
 <div id="ref-Vose2008" class="csl-entry">
 Vose, David. 2008. <em>Risk Analysis: A Quantitative Guide</em>. 3rd ed.

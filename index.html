@@ -52,6 +52,7 @@
     <li><a class="dropdown-item" href="articles/pra.html">Quantitative Project Risk Analysis with PRA</a></li>
     <li><a class="dropdown-item" href="articles/schedule-risk.html">Case Study: Schedule Risk Analysis of a Resource-Loaded Project with Causal Networks</a></li>
     <li><a class="dropdown-item" href="articles/network.html">Causal Networks for Project Portfolio Risk Analysis</a></li>
+    <li><a class="dropdown-item" href="articles/why-pra.html">Why PRA?</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -167,7 +168,7 @@ plot of chunk unnamed-chunk-5
 <div class="section level3">
 <h3 id="ai-agent-interface">AI Agent Interface<a class="anchor" aria-label="anchor" href="#ai-agent-interface"></a>
 </h3>
-<p>PRA exposes all of its analytical functions to AI agents through an MCP server. Start it from an R session, or register it with an MCP-compatible client.</p>
+<p>PRA exposes its core analytical functions to AI agents through an MCP server. Start it from an R session, or register it with an MCP-compatible client.</p>
 <p><strong>Register with Claude Code:</strong></p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">claude</span> mcp add <span class="at">-s</span> project pra <span class="at">--</span> Rscript <span class="at">-e</span> <span class="st">"PRA::pra_mcp_server()"</span></span></code></pre></div>
 <p><strong>Register with Claude Desktop</strong> (add to the MCP configuration file):</p>
@@ -193,7 +194,7 @@ plot of chunk unnamed-chunk-5
 <strong>Get a job done:</strong> how to <a href="https://paulgovan.github.io/PRA/articles/howto-contingency.html">set a contingency</a>, <a href="https://paulgovan.github.io/PRA/articles/howto-calendar.html">add a calendar and deadlines</a>, <a href="https://paulgovan.github.io/PRA/articles/howto-progress.html">update a schedule with progress</a>, <a href="https://paulgovan.github.io/PRA/articles/howto-responses.html">compare risk responses</a>, <a href="https://paulgovan.github.io/PRA/articles/howto-late.html">report whether a project is late</a>, or <a href="https://paulgovan.github.io/PRA/articles/howto-claude.html">connect PRA to Claude</a>
 </li>
 <li>
-<strong>Understand:</strong> the online book, <a href="https://paulgovan.github.io/PRA/book/">Project Risk Analysis: A Practical Guide</a>
+<strong>Understand:</strong> the online book, <a href="https://paulgovan.github.io/PRA/book/">Project Risk Analysis: A Practical Guide</a>, and <a href="https://paulgovan.github.io/PRA/articles/why-pra.html">how PRA compares with other tools</a>
 </li>
 <li>
 <strong>See full analyses:</strong> the <a href="https://paulgovan.github.io/PRA/articles/pra.html">overview of every module</a>, a <a href="https://paulgovan.github.io/PRA/articles/schedule-risk.html">schedule risk case study</a>, and <a href="https://paulgovan.github.io/PRA/articles/network.html">causal networks for a portfolio</a>
@@ -202,7 +203,7 @@ plot of chunk unnamed-chunk-5
 <strong>Look things up:</strong> the <a href="https://paulgovan.github.io/PRA/reference/index.html">function reference</a>
 </li>
 </ul>
-<p>This project was inspired by the book <a href="https://doi.org/10.1007/978-3-030-14251-3" class="external-link">Data Analysis for Engineering and Project Risk Managment</a> by Ivan Damnjanovic and Ken Reinschmidt and is highly recommended.</p>
+<p>This project was inspired by the book <a href="https://doi.org/10.1007/978-3-030-14251-3" class="external-link">Data Analytics for Engineering and Construction Project Risk Management</a> by Ivan Damnjanovic and Ken Reinschmidt and is highly recommended.</p>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
